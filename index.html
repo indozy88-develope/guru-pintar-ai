@@ -1,233 +1,321 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GURU PINTAR AI</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: Arial, sans-serif;
-      background: #f1f5f9; color: #172033;
-    }
-    .container {
-      width: min(430px, 92%); margin: 55px auto;
-      background: white; padding: 28px;
-      border-radius: 16px; box-shadow: 0 8px 30px #00000010;
-    }
-    .brand { text-align: center; margin-bottom: 25px; }
-    .brand h1 { color: #176b55; margin-bottom: 5px; font-size: 25px; }
-    .brand p { color: #64748b; font-size: 14px; }
-    input {
-      width: 100%; padding: 13px; margin: 7px 0 14px;
-      border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 15px;
-    }
-    button {
-      width: 100%; padding: 13px; border: 0;
-      border-radius: 8px; background: #176b55;
-      color: white; font-size: 15px; font-weight: bold;
-      cursor: pointer; margin-top: 8px;
-    }
-    button:disabled { opacity: .6; cursor: wait; }
-    .secondary { background: #e2e8f0; color: #172033; }
-    .hidden { display: none; }
-    .switch { text-align: center; margin-top: 18px; font-size: 14px; }
-    .switch a { color: #176b55; cursor: pointer; font-weight: bold; }
-    .message {
-      margin-top: 14px; padding: 12px; border-radius: 8px;
-      background: #f1f5f9; font-size: 14px; line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-    .dashboard { width: min(850px, 94%); }
-    .cards {
-      display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-      gap: 14px; margin-top: 24px;
-    }
-    .card {
-      background: #f8fafc; border: 1px solid #e2e8f0;
-      border-radius: 12px; padding: 20px;
-    }
-    .card h3 { margin-top: 0; color: #176b55; }
-    .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-    .top button { width: auto; padding: 10px 16px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GURU PINTAR AI</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p:#176b55;--pd:#10503f;--ps:#e6f4ef;--bg:#f1f5f9;--bd:#e2e8f0;--t:#172033;--m:#64748b;--err:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card,.panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.auth-card{width:min(430px,100%);padding:28px}.brand{text-align:center;margin-bottom:20px}
+.brand h1{color:var(--p);margin:6px 0 4px;font-size:25px}.brand p{color:var(--m);margin:0;font-size:14px}
+.badge{display:inline-block;background:var(--ps);color:var(--p);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+label{display:block;font-size:13px;font-weight:600;margin:11px 0 4px;color:#334155}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(23,107,85,.12)}
+textarea{min-height:85px;resize:vertical}
+button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:var(--pd)}button:disabled{opacity:.6;cursor:wait}
+button.full{width:100%;margin-top:14px;padding:12px}
+button.sec{background:#e2e8f0;color:var(--t)}button.out{background:#fff;color:var(--p);border:1px solid var(--p)}
+button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-size:13px}
+.switch{text-align:center;margin-top:14px;font-size:14px;color:var(--m)}.switch a{color:var(--p);font-weight:700;cursor:pointer}
+.msg{margin-top:12px;padding:10px 13px;border-radius:8px;background:#f1f5f9;border:1px solid var(--bd);font-size:13.5px}
+.msg.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.msg.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:9px 13px;font-size:13px;margin:10px 0 14px}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.tb-in,.tabs,.main{max-width:1020px;margin:0 auto;padding:0 16px}
+.tb-in{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-in strong{color:var(--p);font-size:17px}.tabs{display:flex;gap:6px;padding-bottom:9px;overflow-x:auto}
+.tab{background:transparent;color:var(--m);padding:7px 13px;font-size:13.5px;white-space:nowrap}
+.tab.active{background:var(--ps);color:var(--p)}.main{margin:20px auto 50px}.panel{margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:19px}.sub{margin:0 0 14px;color:var(--m);font-size:13.5px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.stat{background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px}
+.stat small{color:var(--m)}.stat div{font-size:20px;font-weight:700;color:var(--p);margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.outbox{min-height:330px;font-family:"Courier New",Consolas,monospace;font-size:13.5px;background:#fcfcfd}
+.doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
+.doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
+.toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;font-size:13.5px;z-index:99}
+#printArea{display:none}
+@media print{body{background:#fff}.topbar,.main,.auth-wrap,.toast{display:none!important}#printArea{display:block!important;padding:18px;font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap}}
+</style>
 </head>
 <body>
-
-  <section class="container" id="auth">
-    <div class="brand">
-      <h1>GURU PINTAR AI</h1>
-      <p>Guru Fokus Mengajar, AI Membantu Selebihnya.</p>
-    </div>
-
+<div class="auth-wrap" id="auth">
+  <section class="card auth-card">
+    <div class="brand"><span class="badge">Asisten Digital Guru Indonesia</span><h1>GURU PINTAR AI</h1><p>Guru Fokus Mengajar, AI Membantu Selebihnya.</p></div>
     <div id="loginForm">
-      <h2>Masuk ke Akun</h2>
-      <label>Email</label>
-      <input id="loginEmail" type="email" placeholder="Email guru">
-      <label>Password</label>
-      <input id="loginPassword" type="password" placeholder="Password">
-      <button id="loginBtn" onclick="login()">Masuk</button>
-      <div class="switch">Belum punya akun? <a onclick="showRegister()">Daftar sekarang</a></div>
+      <h2 style="margin:0 0 8px;font-size:18px">Masuk ke Akun</h2>
+      <label>Email</label><input id="loginEmail" type="email" placeholder="Email guru">
+      <label>Password</label><input id="loginPassword" type="password" placeholder="Password">
+      <button class="full" id="loginBtn" onclick="login()">Masuk</button>
+      <div class="switch">Belum punya akun? <a onclick="toggleAuth(true)">Daftar sekarang</a></div>
     </div>
-
     <div id="registerForm" class="hidden">
-      <h2>Daftar Akun Guru</h2>
-      <label>Nama lengkap</label>
-      <input id="fullName" type="text" placeholder="Nama lengkap">
-      <label>Email</label>
-      <input id="registerEmail" type="email" placeholder="Email aktif">
-      <label>Password</label>
-      <input id="registerPassword" type="password" minlength="8" placeholder="Minimal 8 karakter">
-      <button id="registerBtn" onclick="register()">Buat Akun</button>
-      <div class="switch">Sudah punya akun? <a onclick="showLogin()">Masuk</a></div>
+      <h2 style="margin:0 0 8px;font-size:18px">Daftar Akun Guru</h2>
+      <label>Nama lengkap</label><input id="fullName" type="text" placeholder="Contoh: Budi Santoso, S.Pd.">
+      <label>Email</label><input id="registerEmail" type="email" placeholder="Email aktif">
+      <label>Password</label><input id="registerPassword" type="password" minlength="8" placeholder="Minimal 8 karakter">
+      <button class="full" id="registerBtn" onclick="register()">Buat Akun</button>
+      <div class="switch">Sudah punya akun? <a onclick="toggleAuth(false)">Masuk</a></div>
     </div>
-
-    <div id="message" class="message hidden" role="status"></div>
+    <div id="authMsg" class="msg hidden"></div>
   </section>
+</div>
 
-  <section class="container dashboard hidden" id="dashboard">
-    <div class="top">
-      <div>
-        <h2>Dashboard Guru</h2>
-        <p id="welcome"></p>
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="tb-in">
+      <div><strong>GURU PINTAR AI</strong> <span id="hdrSchool" style="color:var(--m);font-size:13px"></span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span id="welcome"></span><button class="sec sm" onclick="logout()">Keluar</button></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-t="beranda" onclick="go('beranda')">Beranda</button>
+      <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
+      <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
+      <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen Saya</button>
+      <button class="tab" data-t="profil" onclick="go('profil')">Profil Mengajar</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="t-beranda">
+      <div class="panel">
+        <h2>Ruang Kerja Guru</h2>
+        <p class="sub">Fokus pada 2 pekerjaan utama: <b>Perangkat Ajar</b> dan <b>Soal &amp; Kisi-kisi</b>. Semua tersimpan aman per akun (Supabase RLS).</p>
+        <div class="g3">
+          <div class="stat"><small>Dokumen Tersimpan</small><div id="stDocs">0</div></div>
+          <div class="stat"><small>Jenjang / Fase</small><div id="stLevel" style="font-size:16px">Belum diatur</div></div>
+          <div class="stat"><small>Mapel Default</small><div id="stSubj" style="font-size:16px">Belum diatur</div></div>
+        </div>
+        <div class="row">
+          <button onclick="go('perangkat')">+ Buat Perangkat Ajar</button>
+          <button class="out" onclick="go('soal')">+ Buat Soal &amp; Kisi-kisi</button>
+          <button class="sec" onclick="go('profil')">Atur Profil Mengajar</button>
+        </div>
       </div>
-      <button class="secondary" onclick="logout()">Keluar</button>
-    </div>
-    <p>Selamat datang di asisten digital pendidikan Indonesia.</p>
-    <div class="cards">
-      <div class="card"><h3>AI Asisten Guru</h3><p>Bantuan pekerjaan dan kebutuhan mengajar.</p></div>
-      <div class="card"><h3>Perangkat Ajar</h3><p>Rancang modul ajar dan bahan pembelajaran.</p></div>
-      <div class="card"><h3>AI Foto Materi</h3><p>Bantu mengolah foto menjadi materi.</p></div>
-      <div class="card"><h3>Soal dan LKPD</h3><p>Persiapkan soal dan lembar kerja.</p></div>
-      <div class="card"><h3>Dokumen Saya</h3><p>Ruang penyimpanan dokumen pribadi.</p></div>
-      <div class="card"><h3>Referensi Kurikulum</h3><p>Referensi pembelajaran dan kurikulum.</p></div>
-    </div>
-    <div id="dashboardMessage" class="message">
-      Fitur-fitur pembelajaran akan kita bangun secara bertahap.
-    </div>
-  </section>
+      <div class="g3">
+        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Modul Ajar / RPP ringkas siap edit, salin, cetak PDF &amp; simpan.</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Kisi-kisi, naskah soal PG/uraian, kunci jawaban &amp; rubrik.</p><button class="sm" onclick="go('soal')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Dokumen Saya</h3><p class="sub">Arsip pribadi guru yang dilindungi Supabase RLS.</p><button class="sm out" onclick="go('dokumen')">Lihat</button></div>
+      </div>
+    </section>
+
+    <section id="t-perangkat" class="hidden">
+      <div class="panel">
+        <h2>Pembuat Perangkat Ajar (Modul Ajar / RPP)</h2>
+        <div class="warn"><b>Privasi (UU PDP):</b> Jangan masukkan nama lengkap, NISN, atau data pribadi siswa.</div>
+        <div class="g2">
+          <div><label>Jenis Dokumen</label><select id="paType"><option>Modul Ajar (Kurikulum Merdeka)</option><option>RPP Ringkas 1 Lembar</option></select></div>
+          <div><label>Alokasi Waktu</label><input id="paTime" value="2 x 40 menit (1 pertemuan)"></div>
+          <div><label>Mata Pelajaran</label><input id="paSubj" placeholder="Contoh: Matematika"></div>
+          <div><label>Kelas / Fase</label><input id="paGrade" placeholder="Contoh: Kelas 7 / Fase D"></div>
+          <div><label>Topik / Materi</label><input id="paTopic" placeholder="Contoh: Bilangan Bulat"></div>
+          <div><label>Model Pembelajaran</label><select id="paMethod"><option>Problem Based Learning (PBL)</option><option>Project Based Learning (PjBL)</option><option>Discovery Learning</option><option>Diskusi Kelompok &amp; Tanya Jawab</option></select></div>
+        </div>
+        <label>Tujuan Pembelajaran (TP)</label><textarea id="paObj" placeholder="Tulis singkat tujuan pembelajaran..."></textarea>
+        <div class="row"><button onclick="genPA()">Susun Draf Perangkat Ajar</button><button class="sec" onclick="paTitle.value='';paOut.value='';editId.modul_ajar=null">Kosongkan</button></div>
+      </div>
+      <div class="panel">
+        <h3>Hasil Draf (Bisa Diedit Langsung)</h3>
+        <label>Judul Dokumen</label><input id="paTitle" placeholder="Judul perangkat ajar">
+        <label>Isi Dokumen</label><textarea id="paOut" class="outbox" placeholder="Hasil draf akan tampil di sini..."></textarea>
+        <div class="row">
+          <button onclick="saveDoc('modul_ajar')">Simpan ke Dokumen Saya</button>
+          <button class="out" onclick="copyBox('paOut')">Salin Teks</button>
+          <button class="sec" onclick="printBox('paTitle','paOut')">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-soal" class="hidden">
+      <div class="panel">
+        <h2>Pembuat Soal, Kisi-kisi &amp; Kunci Jawaban</h2>
+        <div class="warn"><b>Privasi (UU PDP):</b> Hindari nama lengkap siswa atau kasus sensitif sekolah pada contoh soal.</div>
+        <div class="g2">
+          <div><label>Mata Pelajaran</label><input id="sqSubj" placeholder="Contoh: IPA"></div>
+          <div><label>Kelas / Fase</label><input id="sqGrade" placeholder="Contoh: Kelas 5 / Fase C"></div>
+          <div><label>Topik Uji</label><input id="sqTopic" placeholder="Contoh: Rantai Makanan"></div>
+          <div><label>Jenis Soal</label><select id="sqKind"><option>Campuran (PG &amp; Uraian)</option><option>Pilihan Ganda</option><option>Uraian / Esai</option></select></div>
+          <div><label>Jumlah Soal</label><select id="sqCount"><option>5</option><option selected>10</option><option>15</option></select></div>
+          <div><label>Tingkat Kesulitan</label><select id="sqLvl"><option>Campuran (Mudah, Sedang, HOTS)</option><option>Mudah (C1-C2)</option><option>Sedang (C3)</option><option>HOTS (C4-C6)</option></select></div>
+        </div>
+        <label>Indikator / Tujuan (Opsional)</label><textarea id="sqInd" placeholder="Indikator kompetensi yang diukur..."></textarea>
+        <div class="row"><button onclick="genSoal()">Susun Kisi-kisi &amp; Draf Soal</button><button class="sec" onclick="sqTitle.value='';sqOut.value='';editId.soal_evaluasi=null">Kosongkan</button></div>
+      </div>
+      <div class="panel">
+        <h3>Hasil Kisi-kisi &amp; Soal (Bisa Diedit Langsung)</h3>
+        <label>Judul Dokumen</label><input id="sqTitle" placeholder="Judul paket soal">
+        <label>Isi Dokumen</label><textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..."></textarea>
+        <div class="row">
+          <button onclick="saveDoc('soal_evaluasi')">Simpan ke Dokumen Saya</button>
+          <button class="out" onclick="copyBox('sqOut')">Salin Teks</button>
+          <button class="sec" onclick="printBox('sqTitle','sqOut')">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-dokumen" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Dokumen Saya</h2><button class="sec sm" onclick="loadDocs()">Muat Ulang</button></div>
+        <div class="g2" style="margin:10px 0 14px">
+          <input id="dSearch" placeholder="Cari judul dokumen..." oninput="renderDocs()">
+          <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option></select>
+        </div>
+        <div id="docList"></div>
+      </div>
+    </section>
+
+    <section id="t-profil" class="hidden">
+      <div class="panel">
+        <h2>Profil Mengajar Guru</h2>
+        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat agar form otomatis terisi.</p>
+        <div class="g2">
+          <div><label>Nama Lengkap &amp; Gelar</label><input id="pName"></div>
+          <div><label>Nama Sekolah / Madrasah</label><input id="pSchool"></div>
+          <div><label>Jenjang</label><select id="pLevel"><option value="">— Pilih —</option><option>PAUD / TK / RA</option><option>SD / MI</option><option>SMP / MTs</option><option>SMA / MA</option><option>SMK / MAK</option></select></div>
+          <div><label>Kurikulum</label><select id="pCurr"><option>Kurikulum Merdeka</option><option>Kurikulum 2013</option><option>Kurikulum Kemenag / Madrasah</option></select></div>
+          <div><label>Kelas / Fase Default</label><input id="pGrade" placeholder="Contoh: Kelas 7 / Fase D"></div>
+          <div><label>Mata Pelajaran Default</label><input id="pSubj" placeholder="Contoh: Matematika"></div>
+        </div>
+        <div class="row"><button id="saveProfBtn" onclick="saveProfile()">Simpan Profil Mengajar</button></div>
+        <div id="profMsg" class="msg hidden"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="printArea"></div><div id="toast" class="toast hidden"></div>
 
 <script>
-  const SUPABASE_URL = "https://wkqqoycdhqfvvawjjoci.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_5fAh7Wc0T6pivN1c7hHhHg_B4H_lNlx"
+const SUPABASE_URL="https://wkqqoycdhqfvvawjjoci.supabase.co";
+const SUPABASE_KEY="sb_publishable_5fAh7Wc0T6pivN1c7hHhHg_B4H_lNlx";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"",subject:"",curriculum:"Kurikulum Merdeka"},docs=[],editId={modul_ajar:null,soal_evaluasi:null};
+const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2600)};
+const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
+const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
+const go=t=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));["beranda","perangkat","soal","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs();prefill()};
+const pKey=()=>user?"gpai_"+user.id:"gpai_g";
+async function callAIEngine(payload){return null}
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  function message(text) {
-    const el = document.getElementById("message");
-    el.textContent = text;
-    el.classList.remove("hidden");
-  }
-
-  function showLogin() {
-    document.getElementById("loginForm").classList.remove("hidden");
-    document.getElementById("registerForm").classList.add("hidden");
-    document.getElementById("message").classList.add("hidden");
-  }
-
-  function showRegister() {
-    document.getElementById("registerForm").classList.remove("hidden");
-    document.getElementById("loginForm").classList.add("hidden");
-    document.getElementById("message").classList.add("hidden");
-  }
-
-  async function register() {
-    const name = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value;
-
-    if (!name || !email || password.length < 8) {
-      return message("Isi nama, email, dan password minimal 8 karakter.");
-    }
-
-    const btn = document.getElementById("registerBtn");
-    btn.disabled = true;
-    btn.textContent = "Memproses...";
-
-    try {
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: name },
-          emailRedirectTo: window.location.origin
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session) {
-        message("Pendaftaran berhasil. Akun kamu sudah aktif.");
-      } else {
-        message("Pendaftaran berhasil! Silakan periksa email untuk verifikasi akun, lalu masuk.");
-      }
-    } catch (error) {
-      message("Pendaftaran gagal: " + error.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Buat Akun";
-    }
-  }
-
-  async function login() {
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) return message("Isi email dan password terlebih dahulu.");
-
-    const btn = document.getElementById("loginBtn");
-    btn.disabled = true;
-    btn.textContent = "Memeriksa...";
-
-    try {
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await checkSession();
-    } catch (error) {
-      message("Login gagal: " + error.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Masuk";
-    }
-  }
-
-  async function logout() {
-    const { error } = await db.auth.signOut();
-    if (error) return message("Gagal keluar: " + error.message);
-    document.getElementById("dashboard").classList.add("hidden");
-    document.getElementById("auth").classList.remove("hidden");
-    showLogin();
-  }
-
-  async function checkSession() {
-    const { data, error } = await db.auth.getSession();
-    if (error) {
-      message("Tidak dapat memeriksa sesi: " + error.message);
-      return;
-    }
-
-    const session = data.session;
-    if (!session) return;
-
-    const user = session.user;
-    const name = user.user_metadata?.full_name || user.email;
-
-    document.getElementById("welcome").textContent = "Halo, " + name;
-    document.getElementById("auth").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-  }
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && session) {
-      checkSession();
-    }
-  });
-
-  checkSession();
+async function register(){
+  const n=$("fullName").value.trim(),e=$("registerEmail").value.trim(),pw=$("registerPassword").value;
+  if(!n||!e||pw.length<8)return msg("authMsg","Isi nama, email, dan password minimal 8 karakter.","err");
+  const b=$("registerBtn");b.disabled=true;
+  try{
+    const {data,error}=await db.auth.signUp({email:e,password:pw,options:{data:{full_name:n},emailRedirectTo:location.origin+location.pathname}});
+    if(error)throw error;
+    msg("authMsg",data.session?"Pendaftaran berhasil!":"Pendaftaran berhasil! Cek email untuk verifikasi lalu masuk.","ok");
+    if(data.session)await checkSession();
+  }catch(x){msg("authMsg","Gagal daftar: "+x.message,"err")}finally{b.disabled=false}
+}
+async function login(){
+  const e=$("loginEmail").value.trim(),pw=$("loginPassword").value;
+  if(!e||!pw)return msg("authMsg","Isi email dan password.","err");
+  const b=$("loginBtn");b.disabled=true;
+  try{const {error}=await db.auth.signInWithPassword({email:e,password:pw});if(error)throw error;await checkSession()}
+  catch(x){msg("authMsg","Gagal masuk: "+x.message,"err")}finally{b.disabled=false}
+}
+async function logout(){await db.auth.signOut();user=null;docs=[];$("app").classList.add("hidden");$("auth").classList.remove("hidden")}
+async function checkSession(){
+  const {data}=await db.auth.getSession();if(!data.session)return;
+  user=data.session.user;$("auth").classList.add("hidden");$("app").classList.remove("hidden");
+  await loadProfile();await loadDocs();prefill();
+}
+async function loadProfile(){
+  let lp={};try{lp=JSON.parse(localStorage.getItem(pKey())||"{}")}catch{}
+  const {data}=await db.from("profiles").select("id,full_name,school_name,education_level").eq("id",user.id).maybeSingle();
+  prof={full_name:data?.full_name||user.user_metadata?.full_name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"",subject:lp.subject||"",curriculum:lp.curriculum||"Kurikulum Merdeka"};
+  $("pName").value=prof.full_name;$("pSchool").value=prof.school_name;$("pLevel").value=prof.education_level;$("pGrade").value=prof.grade;$("pSubj").value=prof.subject;$("pCurr").value=prof.curriculum;
+  updStats();
+}
+function updStats(){
+  $("welcome").textContent="Halo, "+prof.full_name;
+  $("hdrSchool").textContent=prof.school_name?"• "+prof.school_name:"";
+  $("stDocs").textContent=docs.length;
+  $("stLevel").textContent=prof.education_level||prof.grade||"Belum diatur";
+  $("stSubj").textContent=prof.subject||"Belum diatur";
+}
+function prefill(){
+  if(!$("paSubj").value&&prof.subject)$("paSubj").value=prof.subject;
+  if(!$("paGrade").value&&prof.grade)$("paGrade").value=prof.grade;
+  if(!$("sqSubj").value&&prof.subject)$("sqSubj").value=prof.subject;
+  if(!$("sqGrade").value&&prof.grade)$("sqGrade").value=prof.grade;
+}
+async function saveProfile(){
+  const b=$("saveProfBtn");b.disabled=true;
+  const full_name=$("pName").value.trim(),school_name=$("pSchool").value.trim(),education_level=$("pLevel").value;
+  const grade=$("pGrade").value.trim(),subject=$("pSubj").value.trim(),curriculum=$("pCurr").value;
+  try{
+    const {error}=await db.from("profiles").upsert({id:user.id,full_name,school_name,education_level},{onConflict:"id"});
+    if(error)throw error;
+    localStorage.setItem(pKey(),JSON.stringify({grade,subject,curriculum}));
+    prof={full_name,school_name,education_level,grade,subject,curriculum};updStats();prefill();
+    msg("profMsg","Profil Mengajar berhasil disimpan!","ok");toast("Profil tersimpan");
+  }catch(x){msg("profMsg","Gagal menyimpan: "+x.message,"err")}finally{b.disabled=false}
+}
+function genPA(){
+  const k=$("paType").value,tm=$("paTime").value.trim()||"2 x 40 menit",s=$("paSubj").value.trim()||"[Mapel]",g=$("paGrade").value.trim()||"[Kelas/Fase]",tp=$("paTopic").value.trim()||"[Topik]",m=$("paMethod").value;
+  const ob=$("paObj").value.trim()||`Peserta didik memahami konsep dan penerapan "${tp}".`;
+  const sc=prof.school_name||"[Nama Sekolah]",gr=prof.full_name||"[Nama Guru]",tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  editId.modul_ajar=null;$("paTitle").value=`${k} — ${s} (${tp})`;
+  $("paOut").value=`${k.toUpperCase()} (${prof.curriculum})\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri Pokok      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah melihat contoh "${tp}"?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nC. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m} (±60 menit):\n   - Orientasi masalah terkait "${tp}"\n   - Diskusi kelompok & pengerjaan LKPD\n   - Presentasi & tanggapan\n   - Penguatan konsep oleh guru\n3. Penutup (±10 menit): Refleksi, kesimpulan, umpan balik, doa.\n\nD. ASESMEN\n- Awal: Tanya jawab lisan.\n- Proses: Observasi diskusi & LKPD.\n- Akhir: 2–3 soal evaluasi singkat.\n\nE. PENGAYAAN & REMEDIAL\n- Pengayaan: Studi kasus lanjutan.\n- Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})`;
+  toast("Draf Perangkat Ajar siap diedit!");
+}
+function genSoal(){
+  const s=$("sqSubj").value.trim()||"[Mapel]",g=$("sqGrade").value.trim()||"[Kelas/Fase]",tp=$("sqTopic").value.trim()||"[Topik]",k=$("sqKind").value,n=parseInt($("sqCount").value,10)||10,lv=$("sqLvl").value;
+  const cogs=lv.includes("Mudah")?["C1","C2"]:lv.includes("Sedang")?["C3"]:lv.includes("HOTS")?["C4","C5","C6"]:["C2","C3","C4"];
+  const L=[`KISI-KISI, NASKAH SOAL & KUNCI JAWABAN`,`Sekolah: ${prof.school_name||"-"} | Mapel: ${s} | Kelas: ${g}`,`Topik: ${tp} | Jenis: ${k} (${n} soal) | Level: ${lv}`,`Penyusun: ${prof.full_name||"-"}`,``,`A. KISI-KISI`];
+  const items=[];
+  for(let i=1;i<=n;i++){const cg=cogs[(i-1)%cogs.length],b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";const ind=i===1?`Konsep dasar ${tp}`:i%3===0?`Analisis kasus ${tp}`:`Penerapan ${tp}`;L.push(`${i}. [${cg}|${b}] ${ind}`);items.push({i,cg,b,ind})}
+  L.push(``,`B. NASKAH SOAL`);items.forEach(x=>{L.push(`${x.i}. [${x.cg}] (${x.ind}) Tulis soal di sini...`);if(x.b==="PG")L.push(`   A. ...  B. ...  C. ...  D. ...`);L.push(``)});
+  L.push(`C. KUNCI JAWABAN & SKOR`);items.forEach(x=>L.push(x.b==="PG"?`${x.i}. Kunci: [A/B/C/D] (Skor 1)`:`${x.i}. Poin jawaban benar: [...] (Skor maks 4)`));
+  L.push(``,`Nilai Akhir = (Total Skor / Skor Maksimal) x 100`);
+  editId.soal_evaluasi=null;$("sqTitle").value=`Kisi-kisi & Soal — ${s} (${tp})`;$("sqOut").value=L.join("\n");toast("Kisi-kisi & draf soal siap diedit!");
+}
+async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
+function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");$("printArea").textContent=t;document.title=$(tid).value||"GURU PINTAR AI";window.print();document.title="GURU PINTAR AI"}
+async function saveDoc(type){
+  if(!user)return;const pa=type==="modul_ajar",title=$(pa?"paTitle":"sqTitle").value.trim(),text=$(pa?"paOut":"sqOut").value;
+  if(!title||!text.trim())return toast("Isi judul dan dokumen dulu.");
+  const payload={title,doc_type:type,content:{text,subject:$(pa?"paSubj":"sqSubj").value.trim(),grade:$(pa?"paGrade":"sqGrade").value.trim(),curriculum:prof.curriculum}};
+  try{
+    if(editId[type]){const {error}=await db.from("documents").update(payload).eq("id",editId[type]).eq("user_id",user.id);if(error)throw error}
+    else{const {data,error}=await db.from("documents").insert({...payload,user_id:user.id}).select("id").single();if(error)throw error;editId[type]=data.id}
+    toast("Dokumen tersimpan!");await loadDocs();
+  }catch(x){toast("Gagal simpan: "+x.message)}
+}
+async function loadDocs(){
+  if(!user)return;const {data}=await db.from("documents").select("id,title,doc_type,content,created_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false});
+  docs=data||[];updStats();renderDocs();
+}
+function renderDocs(){
+  const q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value;
+  const list=docs.filter(d=>(f==="all"||d.doc_type===f)&&(!q||(d.title||"").toLowerCase().includes(q)));
+  if(!list.length){$("docList").innerHTML=`<div class="msg">Belum ada dokumen tersimpan.</div>`;return}
+  const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${esc(d.title)}</h4><small>${d.doc_type==="soal_evaluasi"?"Soal & Kisi-kisi":"Perangkat Ajar"} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
+}
+function openDoc(id){
+  const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
+  if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;$("sqSubj").value=c.subject||"";$("sqGrade").value=c.grade||"";$("sqOut").value=t;go("soal")}
+  else{editId.modul_ajar=id;$("paTitle").value=d.title;$("paSubj").value=c.subject||"";$("paGrade").value=c.grade||"";$("paOut").value=t;go("perangkat")}
+}
+async function delDoc(id){
+  const d=docs.find(x=>x.id===id);if(!d||!confirm(`Hapus "${d.title}"?`))return;
+  const {error}=await db.from("documents").delete().eq("id",id).eq("user_id",user.id);
+  if(error)return toast("Gagal hapus: "+error.message);toast("Dokumen dihapus.");await loadDocs();
+}
+db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s)checkSession()});
+checkSession();
 </script>
 </body>
 </html>
-
