@@ -44,7 +44,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 .stat{background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px}
 .stat small{color:var(--m)}.stat div{font-size:20px;font-weight:700;color:var(--p);margin-top:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.outbox{min-height:330px;font-family:"Courier New",Consolas,monospace;font-size:13.5px;background:#fcfcfd}
+.outbox{min-height:340px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
 .doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
 .preview-img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--bd);margin-top:10px;display:block}
@@ -110,7 +110,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         </div>
       </div>
       <div class="g3">
-        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Bab resmi SD/MI terverifikasi, 8 Dimensi Profil Lulusan &amp; manual.</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Bab resmi SD/MI, SMP/MTs &amp; SMA/SMK terverifikasi, 8 Dimensi Profil Lulusan &amp; manual.</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
         <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Jumlah soal bebas (5–100+), kisi-kisi, kunci &amp; rubrik.</p><button class="sm" onclick="go('soal')">Buka</button></div>
         <div class="card"><span class="badge">Aktif</span><h3>AI Foto Materi</h3><p class="sub">Foto buku/soal → ketik ulang, rangkum &amp; bahas pakai AI.</p><button class="sm" onclick="go('foto')">Buka</button></div>
       </div>
@@ -689,10 +689,60 @@ function initDropdowns(){
 
 function safeName(t){return (t||"GURU_PINTAR_AI").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60)}
 function escHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isSepRow(line){return /^\|?[\s:\-\|]+\|?$/.test(line.trim()) && line.includes("-")}
+function cleanAIOutput(text){
+  if(!text)return "";
+  return String(text)
+    .replace(/\r\n/g,"\n")
+    .replace(/^#{1,6}\s*/gm,"")
+    .replace(/\*\*(.*?)\*\*/g,"$1")
+    .replace(/__(.*?)__/g,"$1")
+    .replace(/^[\t ]*[\-\*]\s+/gm,"• ")
+    .split("\n")
+    .filter(l=>!isSepRow(l))
+    .map(l=>{
+      const t=l.trim();
+      if(t.startsWith("|")&&t.endsWith("|")){
+        return t.slice(1,-1).split("|").map(c=>c.trim()).join(" | ");
+      }
+      return l;
+    })
+    .join("\n")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim();
+}
+function textToWordHtml(text){
+  const lines=String(text||"").split("\n");
+  let out="",inTable=false,isHeader=false;
+  const closeTable=()=>{if(inTable){out+="</table><br>";inTable=false;isHeader=false}};
+  lines.forEach(raw=>{
+    const line=raw.trim();
+    if(!line){closeTable();out+="<p style='margin:4pt 0'>&nbsp;</p>";return}
+    if(isSepRow(line))return;
+    const cols=line.split("|").map(c=>c.trim());
+    if(cols.length>=3){
+      if(!inTable){out+="<table border='1' cellspacing='0' cellpadding='5' style='border-collapse:collapse;width:100%;font-size:10.5pt;margin:6pt 0'>";inTable=true;isHeader=true}
+      const tag=isHeader?"th":"td";
+      const bg=isHeader?"background:#e6f4ef;color:#10503f;font-weight:bold;":"";
+      out+="<tr>"+cols.map(c=>`<${tag} style='border:1px solid #94a3b8;padding:4pt 6pt;text-align:left;${bg}'>${escHtml(c)}</${tag}>`).join("")+"</tr>";
+      isHeader=false;
+      return;
+    }
+    closeTable();
+    if(/^[A-Z]\.\s+/.test(line)){
+      out+=`<h2 style='font-size:12pt;color:#176b55;margin:12pt 0 4pt'>${escHtml(line)}</h2>`;
+    }else{
+      out+=`<p style='margin:2pt 0;line-height:1.45'>${escHtml(line)}</p>`;
+    }
+  });
+  closeTable();
+  return out;
+}
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}h1{font-size:14pt;color:#176b55;border-bottom:1.5pt solid #176b55;padding-bottom:4pt}pre{font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap;margin:0}</style></head><body><h1>${escHtml(title)}</h1><pre>${escHtml(text)}</pre></body></html>`;
+  const bodyHtml=textToWordHtml(text);
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;color:#111}h1{font-size:14pt;color:#176b55;border-bottom:1.5pt solid #176b55;padding-bottom:4pt;margin-bottom:10pt}table{border-collapse:collapse;width:100%}</style></head><body><h1>${escHtml(title)}</h1>${bodyHtml}</body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) diunduh!");
@@ -702,30 +752,46 @@ function exportExcel(titleId,outId){
   if(!text.trim())return toast("Belum ada isi dokumen.");
   if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba lagi.");
   const rows=[[title],["Dibuat dengan GURU PINTAR AI"],[],["No","Bagian / Isi"]];let idx=1;
-  text.split("\n").forEach(line=>{const c=line.trim();if(!c)return;const p=c.split("|").map(x=>x.trim());rows.push(p.length>1?p:[idx++,c])});
-  const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:8},{wch:75},{wch:18},{wch:18}];
+  text.split("\n").forEach(line=>{
+    const c=line.trim();if(!c||isSepRow(c))return;
+    const p=c.replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim());
+    rows.push(p.length>=2?p:[idx++,c]);
+  });
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:10},{wch:45},{wch:22},{wch:22},{wch:22},{wch:18}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Guru Pintar AI");XLSX.writeFile(wb,safeName(title)+".xlsx");
   toast("File Excel (.xlsx) diunduh!");
 }
 function exportPPT(titleId,outId){
-  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
+  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=cleanAIOutput($(outId).value);
   if(!text.trim())return toast("Belum ada isi dokumen.");
   if(typeof PptxGenJS==="undefined")return toast("Library PowerPoint sedang dimuat, coba lagi.");
   const pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";pptx.title=title;
   const s1=pptx.addSlide();s1.background={color:"176B55"};
   s1.addText("GURU PINTAR AI",{x:0.7,y:1.0,w:8.6,h:0.4,fontSize:14,bold:true,color:"A7F3D0"});
-  s1.addText(title,{x:0.7,y:1.6,w:8.6,h:1.6,fontSize:28,bold:true,color:"FFFFFF"});
+  s1.addText(title,{x:0.7,y:1.6,w:8.6,h:1.6,fontSize:26,bold:true,color:"FFFFFF"});
   s1.addText(`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"}`,{x:0.7,y:3.5,w:8.6,h:0.5,fontSize:15,color:"E2E8F0"});
   const lines=text.split("\n").map(l=>l.trim()).filter(Boolean),sections=[];let cur={h:"Ringkasan",b:[]};
   lines.forEach(l=>{if(/^[A-Z]\.\s+/.test(l)){if(cur.b.length)sections.push(cur);cur={h:l,b:[]}}else cur.b.push(l)});
   if(cur.b.length)sections.push(cur);
-  sections.forEach(sec=>{for(let i=0;i<sec.b.length;i+=9){const sl=pptx.addSlide();sl.background={color:"F8FAFC"};sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:20,bold:true,color:"176B55"});sl.addText(sec.b.slice(i,i+9).join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:14,color:"172033",valign:"top",lineSpacingMultiple:1.25})}});
+  sections.forEach(sec=>{for(let i=0;i<sec.b.length;i+=8){const sl=pptx.addSlide();sl.background={color:"F8FAFC"};sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:19,bold:true,color:"176B55"});sl.addText(sec.b.slice(i,i+8).join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:13.5,color:"172033",valign:"top",lineSpacingMultiple:1.25})}});
   pptx.writeFile({fileName:safeName(title)+".pptx"});toast("File PowerPoint (.pptx) diunduh!");
 }
 
 async function callAIEngine(payload){
   const {data,error}=await db.functions.invoke("guru-ai",{body:payload});
-  if(error)throw error;return data?.text||null;
+  if(error){
+    let detail=error.message||"Gagal memanggil server AI.";
+    try{
+      if(error.context&&typeof error.context.json==="function"){
+        const j=await error.context.json();
+        if(j?.error)detail=j.error;
+      }
+    }catch(_){}
+    throw new Error(detail);
+  }
+  if(data?.error)throw new Error(data.error);
+  if(!data?.text)throw new Error("Respons AI kosong.");
+  return cleanAIOutput(data.text);
 }
 
 let fotoBase64="",fotoMime="image/jpeg";
@@ -757,8 +823,8 @@ async function processFotoAI(){
     editId.materi_lkpd=null;$("ftTitle").value=`${labelMap[mode]} — ${new Date().toLocaleDateString("id-ID")}`;
     $("ftOut").value=out;toast("Foto berhasil diolah AI!");
   }catch(x){
-    toast("Edge Function guru-ai belum aktif.");
-    $("ftOut").value=`[Info] Edge Function "guru-ai" belum ter-deploy di Supabase atau GEMINI_API_KEY belum diisi.\nDetail: ${x.message}`;
+    toast("Gagal memproses foto.");
+    $("ftOut").value=`[Gagal memproses AI]\nDetail: ${x.message}\n\nTips: Cek koneksi internet, tunggu 1 menit jika baru saja terlalu sering mengirim permintaan (batas gratis Gemini ~15x/menit), atau coba foto yang lebih jelas.`;
   }finally{btn.disabled=false;btn.textContent="Proses Foto dengan AI"}
 }
 
@@ -827,34 +893,60 @@ async function genPA(){
   const k=$("paType").value,tm=getField("paTime")||"2 x 35 menit",s=getField("paSubj")||"[Mapel]",g=getField("paGrade")||"[Kelas/Fase]",tp=getField("paTopic")||"[Topik]",m=$("paMethod").value;
   const ob=$("paObj").value.trim()||`Peserta didik memahami konsep dan penerapan "${tp}".`;
   const sc=prof.school_name||"[Nama Sekolah]",gr=prof.full_name||"[Nama Guru]",tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-  const btn=$("paGenBtn");btn.disabled=true;btn.textContent="Menyusun...";
+  const btn=$("paGenBtn");btn.disabled=true;btn.textContent="Menyusun dengan AI...";
   editId.modul_ajar=null;$("paTitle").value=`${k} — ${s} (${g} • ${tp})`;
   try{
     const aiText=await callAIEngine({task:"perangkat",docType:k,time:tm,subject:s,grade:g,topic:tp,method:m,objective:ob,profile:prof});
-    if(aiText){$("paOut").value=aiText;toast("Perangkat Ajar dibuat oleh AI!");return}
-  }catch(_){}
-  finally{btn.disabled=false;btn.textContent="Susun Perangkat Ajar"}
-  $("paOut").value=`${k.toUpperCase()}\nAcuan: ${prof.curriculum}\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri / Bab      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PENDEKATAN & 8 DIMENSI PROFIL LULUSAN (Permendikdasmen No. 13/2025)\n- Pendekatan: Pembelajaran Mendalam (Berkesadaran, Bermakna, Menggembirakan)\n- Dimensi Fokus: Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi\n\nC. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah menjumpai contoh "${tp}" dalam kehidupan sehari-hari?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nD. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m}:\n   - Memahami: eksplorasi masalah/materi "${tp}"\n   - Mengaplikasi: diskusi kelompok & pengerjaan LKPD\n   - Merefleksi: presentasi, tanggapan, dan penguatan konsep oleh guru\n3. Penutup (±10 menit): Kesimpulan, umpan balik, doa.\n\nE. ASESMEN\n- Awal: Tanya jawab lisan.\n- Proses: Observasi diskusi & LKPD.\n- Akhir: Evaluasi singkat sesuai TP.\n\nF. PENGAYAAN & REMEDIAL\n- Pengayaan: Studi kasus lanjutan.\n- Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})`;
-  toast("Draf template siap diedit!");
+    $("paOut").value=aiText;toast("Perangkat Ajar selesai dibuat AI!");
+    return;
+  }catch(x){
+    toast("AI sedang sibuk — menampilkan template cadangan.");
+    $("paOut").value=`[Info: AI gagal merespons (${x.message}). Di bawah ini adalah template cadangan yang bisa langsung kamu edit atau klik "Susun Perangkat Ajar" lagi.]\n\n${k.toUpperCase()}\nAcuan: ${prof.curriculum}\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri / Bab      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PENDEKATAN & 8 DIMENSI PROFIL LULUSAN (Permendikdasmen No. 13/2025)\n• Pendekatan: Pembelajaran Mendalam (Berkesadaran, Bermakna, Menggembirakan)\n• Dimensi Fokus: Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi\n\nC. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah menjumpai contoh "${tp}" dalam kehidupan sehari-hari?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nD. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m}:\n   • Memahami: eksplorasi masalah/materi "${tp}"\n   • Mengaplikasi: diskusi kelompok & pengerjaan LKPD\n   • Merefleksi: presentasi, tanggapan, dan penguatan konsep oleh guru\n3. Penutup (±10 menit): Kesimpulan, umpan balik, doa.\n\nE. ASESMEN\n• Awal: Tanya jawab lisan.\n• Proses: Observasi diskusi & LKPD.\n• Akhir: Evaluasi singkat sesuai TP.\n\nF. PENGAYAAN & REMEDIAL\n• Pengayaan: Studi kasus lanjutan.\n• Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})`;
+  }finally{btn.disabled=false;btn.textContent="Susun Perangkat Ajar"}
 }
 async function genSoal(){
   const s=getField("sqSubj")||"[Mapel]",g=getField("sqGrade")||"[Kelas/Fase]",tp=getField("sqTopic")||"[Topik]",k=$("sqKind").value,lv=$("sqLvl").value,ind=$("sqInd").value.trim();
   const n=Math.max(1,parseInt(getField("sqCount"),10)||10);
-  const btn=$("sqGenBtn");btn.disabled=true;btn.textContent="Menyusun...";
+  if(n>30)toast("Jumlah soal cukup banyak — AI perlu waktu lebih lama (±20–40 detik).");
+  const btn=$("sqGenBtn");btn.disabled=true;btn.textContent="Menyusun soal...";
   editId.soal_evaluasi=null;$("sqTitle").value=`Kisi-kisi & Soal — ${s} (${g} • ${tp} • ${n} soal)`;
   try{
     const aiText=await callAIEngine({task:"soal",subject:s,grade:g,topic:tp,kind:k,count:n,level:lv,indicator:ind,profile:prof});
-    if(aiText){$("sqOut").value=aiText;toast("Soal & kisi-kisi dibuat oleh AI!");return}
-  }catch(_){}
-  finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
-  const cogs=lv.includes("Mudah")?["C1","C2"]:lv.includes("Sedang")?["C3"]:lv.includes("HOTS")?["C4","C5","C6"]:["C2","C3","C4"];
-  const L=[`KISI-KISI, NASKAH SOAL & KUNCI JAWABAN`,`Sekolah: ${prof.school_name||"-"} | Mapel: ${s} | Kelas: ${g}`,`Topik/Bab: ${tp} | Jenis: ${k} (${n} soal) | Level: ${lv}`,`Penyusun: ${prof.full_name||"-"}`,``,`A. KISI-KISI`];
-  const items=[];
-  for(let i=1;i<=n;i++){const cg=cogs[(i-1)%cogs.length],b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";const idt=i===1?`Konsep dasar ${tp}`:i%3===0?`Analisis kasus ${tp}`:`Penerapan ${tp}`;L.push(`${i}. [${cg}|${b}] ${idt}`);items.push({i,cg,b,idt})}
-  L.push(``,`B. NASKAH SOAL`);items.forEach(x=>{L.push(`${x.i}. [${x.cg}] (${x.idt}) Tulis soal di sini...`);if(x.b==="PG")L.push(`   A. ...  B. ...  C. ...  D. ...`);L.push(``)});
-  L.push(`C. KUNCI JAWABAN & SKOR`);items.forEach(x=>L.push(x.b==="PG"?`${x.i}. Kunci: [A/B/C/D] (Skor 1)`:`${x.i}. Poin jawaban benar: [...] (Skor maks 4)`));
-  L.push(``,`Nilai Akhir = (Total Skor / Skor Maksimal) x 100`);
-  $("sqOut").value=L.join("\n");toast(`Draf ${n} soal siap diedit!`);
+    $("sqOut").value=aiText;toast(`Kisi-kisi & ${n} soal selesai dibuat AI!`);
+    return;
+  }catch(x){
+    toast("AI gagal merespons — lihat info di kotak hasil.");
+    const cogs=lv.includes("Mudah")?["C1","C2"]:lv.includes("Sedang")?["C3"]:lv.includes("HOTS")?["C4","C5","C6"]:["C2","C3","C4"];
+    const L=[
+      `[Info: AI gagal merespons (${x.message}). Silakan coba klik "Susun Kisi-kisi & Soal" lagi atau kurangi jumlah soal per paket (misal 10–20 soal). Di bawah ini adalah draf struktur cadangan.]`,
+      ``,
+      `KISI-KISI, NASKAH SOAL & KUNCI JAWABAN`,
+      `Sekolah: ${prof.school_name||"-"} | Mapel: ${s} | Kelas: ${g}`,
+      `Topik/Bab: ${tp} | Jenis: ${k} (${n} soal) | Level: ${lv}`,
+      `Penyusun: ${prof.full_name||"-"}`,
+      ``,
+      `A. KISI-KISI SOAL`,
+      `No | Level Kognitif | Bentuk Soal | Indikator Soal`
+    ];
+    const items=[];
+    for(let i=1;i<=n;i++){
+      const cg=cogs[(i-1)%cogs.length];
+      const b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";
+      const idt=i===1?`Memahami konsep dasar ${tp}`:i%3===0?`Menganalisis contoh kasus ${tp}`:`Menerapkan konsep ${tp}`;
+      L.push(`${i} | ${cg} | ${b} | ${idt}`);
+      items.push({i,cg,b,idt});
+    }
+    L.push(``,`B. NASKAH SOAL`);
+    items.forEach(x=>{
+      L.push(`${x.i}. (${x.cg} - ${x.b}) ${x.idt}.`);
+      if(x.b==="PG")L.push(`   A. ...\n   B. ...\n   C. ...\n   D. ...`);
+      L.push(``);
+    });
+    L.push(`C. KUNCI JAWABAN & PEDOMAN PENSKORAN`);
+    items.forEach(x=>L.push(x.b==="PG"?`${x.i}. Kunci: [A/B/C/D] (Skor 1)`:`${x.i}. Poin jawaban benar: [...] (Skor maks 4)`));
+    L.push(``,`Nilai Akhir = (Total Skor Perolehan / Skor Maksimal) x 100`);
+    $("sqOut").value=L.join("\n");
+  }finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
 }
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
 function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");$("printArea").textContent=t;document.title=$(tid).value||"GURU PINTAR AI";window.print();document.title="GURU PINTAR AI"}
