@@ -262,11 +262,26 @@ const CLASSES=["Kelas 1 SD / Fase A","Kelas 2 SD / Fase A","Kelas 3 SD / Fase B"
 const SUBJECTS=[
   "PAI & Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Matematika",
   "IPAS","IPA","IPS","Bahasa Inggris","PJOK","Seni dan Budaya (Musik/Rupa/Teater/Tari)",
+  "Sejarah","Fisika","Kimia","Biologi","Ekonomi","Sosiologi","Geografi",
   "Koding & Kecerdasan Artifisial (KKA)","Informatika",
+  "Matematika Tingkat Lanjut","Bahasa Indonesia Tingkat Lanjut",
   "Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam (SKI)","Bahasa Arab","Muatan Lokal"
 ];
 const TIMES=["2 x 35 menit (SD - 1 pertemuan)","3 x 35 menit (SD)","2 x 40 menit (SMP - 1 pertemuan)","3 x 40 menit (SMP)","2 x 45 menit (SMA/SMK - 1 pertemuan)","3 x 45 menit (SMA/SMK)"];
 const COUNTS=["5","10","15","20","25","30","40","50"];
+
+const KKA_FASE_D=[
+  "Berpikir Komputasional (Pengelolaan Data & Pemecahan Masalah Sistematis)",
+  "Literasi Digital (Produksi & Diseminasi Konten Digital)",
+  "Literasi & Etika Kecerdasan Artifisial (Sensor, Kualitas Data, Bias, Halusinasi & Deepfake)",
+  "Pemanfaatan & Pengembangan Kecerdasan Artifisial (Penggunaan Perangkat KA secara Kritis)"
+];
+const KKA_FASE_EF=[
+  "Berpikir Komputasional & Perancangan Algoritma",
+  "Literasi Digital & Keamanan Data",
+  "Literasi & Etika Kecerdasan Artifisial (Privasi, Bias & Dampak Sosial)",
+  "Pemanfaatan & Pengembangan Sistem Kecerdasan Artifisial"
+];
 
 const TOPICS={
   "PAI & Budi Pekerti":{
@@ -294,12 +309,105 @@ const TOPICS={
       "Bab 9: Mengenal Salat Jumat, Duha & Tahajud",
       "Bab 10: Kisah Nabi Muhammad saw. Membangun Kota Madinah"
     ],
+    "Kelas 7 SMP / Fase D":[
+      "Bab 1: Al-Qur'an dan Sunnah sebagai Pedoman Hidup",
+      "Bab 2: Meneladan Nama dan Sifat Allah untuk Kebaikan Hidup (Al-Asma' al-Husna)",
+      "Bab 3: Menghadirkan Salat dan Zikir dalam Kehidupan",
+      "Bab 4: Mengagungkan Allah Swt. dengan Tunduk pada Perintah-Nya",
+      "Bab 5: Damaskus: Pusat Peradaban Timur Islam (661–750 M)",
+      "Bab 6: Alam Semesta sebagai Tanda Kekuasaan Allah Swt.",
+      "Bab 7: Mawas Diri dan Introspeksi dalam Menjalani Kehidupan",
+      "Bab 8: Menghindari Gibah dan Melaksanakan Tabayun",
+      "Bab 9: Rukhṣah: Kemudahan dari Allah Swt. dalam Beribadah",
+      "Bab 10: Andalusia: Kota Peradaban Islam di Barat (756–1031 M)"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Bab 1: Inspirasi Al-Qur'an: Melestarikan Alam, Menjaga Kehidupan",
+      "Bab 2: Meyakini Kitab-Kitab Allah",
+      "Bab 3: Menjadi Pribadi Berintegritas dengan Sifat Amanah dan Jujur",
+      "Bab 4: Salat Gerhana, Istiska, dan Jenazah",
+      "Bab 5: Masa Keemasan Islam Era Daulah Abbasiyah (750–1258 M)",
+      "Bab 6: Inspirasi Al-Qur'an: Indahnya Beragama Secara Moderat",
+      "Bab 7: Meyakini Nabi dan Rasul Allah",
+      "Bab 8: Toleransi Membangun Harmoni Intern dan Antar Umat Beragama",
+      "Bab 9: Menghindari Riba dalam Jual Beli dan Hutang Piutang",
+      "Bab 10: Kontribusi Ilmuwan Muslim Masa Bani Abbasiyah"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Bab 1: Al-Qur'an Menginspirasi: Meraih Kesuksesan dengan Semangat Mencari Ilmu",
+      "Bab 2: Meyakini Hari Akhir dengan Mawas Diri",
+      "Bab 3: Indahnya Etika Pergaulan dan Komunikasi Islami",
+      "Bab 4: Bersyukur dengan Akikah Peduli Sesama dengan Berkurban",
+      "Bab 5: Mengapresiasi Peradaban Daulah Usmani",
+      "Bab 6: Menjadi Khalifatullah Fil 'Ard Penebar Kasih Sayang",
+      "Bab 7: Meraih Ketenangan Jiwa dengan Meyakini Qada dan Qadar",
+      "Bab 8: Dengan Seni Islami, Kehidupan Semakin Harmoni",
+      "Bab 9: Mengenal Imam Madzhab, Ibadah Semakin Mantab",
+      "Bab 10: Peradaban Masa Syafawi dan India Mughal"
+    ],
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Bab 1: Meraih Kesuksesan dengan Kompetisi dalam Kebaikan dan Etos Kerja",
+      "Bab 2: Memahami Hakikat dan Mewujudkan Ketauhidan dengan Syu'abul Iman",
+      "Bab 3: Menghindari Berfoya-Foya, Riya', Sum'ah, Takabur, dan Hasad",
+      "Bab 4: Asuransi, Bank, dan Koperasi Syariah untuk Perekonomian Umat",
+      "Bab 5: Meneladani Peran Ulama Penyebar Ajaran Islam di Indonesia",
+      "Bab 6: Menjauhi Pergaulan Bebas dan Perbuatan Zina",
+      "Bab 7: Hakikat Mencintai Allah Swt.: Khauf, Raja', dan Tawakal",
+      "Bab 8: Menghindari Akhlaq Madzmumah dan Membiasakan Akhlaq Mahmudah",
+      "Bab 9: Menerapkan Al-Kulliyatul Khamsah dalam Kehidupan Sehari-hari",
+      "Bab 10: Peran Tokoh Ulama & Metode Dakwah Wali Songo di Tanah Jawa"
+    ],
+    "Kelas 11 SMA/SMK / Fase F":[
+      "Bab 1: Membiasakan Berpikir Kritis dan Semangat Mencintai Iptek",
+      "Bab 2: Bukti Beriman: Memenuhi Janji, Mensyukuri Nikmat, Memelihara Lisan & Menutupi Aib",
+      "Bab 3: Menghindari Perkelahian Pelajar, Minuman Keras, dan Narkoba",
+      "Bab 4: Menebarkan Islam dengan Santun dan Damai melalui Dakwah, Khutbah, dan Tabligh",
+      "Bab 5: Meneladani Jejak Langkah Ulama Indonesia yang Mendunia",
+      "Bab 6: Menguatkan Kerukunan melalui Toleransi dan Memelihara Kehidupan Manusia",
+      "Bab 7: Menguatkan Iman dengan Menjaga Kehormatan, Ikhlas, Malu, dan Zuhud",
+      "Bab 8: Adab Menggunakan Media Sosial",
+      "Bab 9: Ketentuan Pernikahan dalam Islam",
+      "Bab 10: Peradaban Islam pada Masa Modern"
+    ],
+    "Kelas 12 SMA/SMK / Fase F":[
+      "Bab 1: Sabar dalam Musibah dan Ujian",
+      "Bab 2: Indahnya Kehidupan Bermakna",
+      "Bab 3: Munafik dan Keras Hati Tak Akan Maju",
+      "Bab 4: Kewarisan dalam Islam: Berbagi dalam Kearifan",
+      "Bab 5: Perkembangan Peradaban Islam di Dunia",
+      "Bab 6: Cinta Tanah Air dan Moderasi Beragama",
+      "Bab 7: Ilmu Kalam",
+      "Bab 8: Sikap Inovatif dan Etika dalam Berorganisasi",
+      "Bab 9: Ijtihad",
+      "Bab 10: Peran Organisasi Islam di Indonesia"
+    ],
     "default":["Al-Qur'an & Hadis","Akidah & Asmaul Husna","Akhlak & Adab","Fikih Ibadah","Sejarah Peradaban Islam"]
   },
   "Pendidikan Pancasila":{
     "Kelas 1 SD / Fase A":["Bab 1: Aku dan Teman-Temanku","Bab 2: Aku Patuh Pada Aturan","Bab 3: Aku Mengenal Indonesia","Bab 4: Aku dan Lingkunganku"],
     "Kelas 2 SD / Fase A":["Bab 1: Aku Patuh Aturan","Bab 2: Aku Berperilaku Pancasila","Bab 3: Aku dan Teman-Temanku","Bab 4: Aku Peduli Lingkungan"],
-    "default":["Nilai-nilai Pancasila","Aturan, Norma, Hak & Kewajiban","Bhinneka Tunggal Ika","NKRI & Gotong Royong"]
+    "Kelas 7 SMP / Fase D":[
+      "Bab 1: Sejarah Kelahiran Pancasila",
+      "Penerapan Pancasila dalam Kehidupan Bermasyarakat, Berbangsa & Bernegara",
+      "Norma, Aturan & Keadilan",
+      "Bhinneka Tunggal Ika & Keberagaman",
+      "Wilayah & Gotong Royong dalam NKRI"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Pancasila sebagai Dasar Negara dan Pandangan Hidup Bangsa",
+      "Sejarah Perumusan dan Pengesahan UUD NRI Tahun 1945",
+      "Peraturan Perundang-undangan yang Berlaku di Indonesia",
+      "Pelestarian Tradisi, Kearifan Lokal, dan Budaya",
+      "Identifikasi Wilayah Negara Kesatuan Republik Indonesia"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Bab 1: Hubungan Pancasila dengan UUD NRI 1945, Bhinneka Tunggal Ika, dan NKRI",
+      "Bab 2: Hak dan Kewajiban Warga Negara",
+      "Kemerdekaan Berpendapat & Demokrasi Pancasila",
+      "Tradisi, Kearifan Lokal & Budaya Nasional",
+      "Menjaga Keutuhan NKRI"
+    ],
+    "default":["Nilai-nilai Pancasila","Aturan, Norma, Hak & Kewajiban","UUD NRI Tahun 1945","Bhinneka Tunggal Ika","NKRI & Gotong Royong"]
   },
   "IPAS":{
     "Kelas 3 SD / Fase B":["Bab 1: Mari Kenali Hewan di Sekitar Kita","Bab 2: Ayo Mengenal Siklus pada Makhluk Hidup","Bab 3: Hidup Bersama Alam","Bab 4: Berkenalan dengan Energi"],
@@ -308,19 +416,230 @@ const TOPICS={
     "Kelas 6 SD / Fase C":["Bab 1: Bagaimana Tubuh Kita Bergerak?","Bab 5: Menjelajahi Bumi dan Antariksa","Bab 6: Gawat! Benarkah Energi di Bumi akan Habis","Bab 7: Bumi Kita Terancam Bahaya"],
     "default":["Makhluk Hidup & Ekosistem","Zat, Gaya & Energi","Bumi & Antariksa","Budaya, Ekonomi & Lingkungan"]
   },
+  "IPA":{
+    "Kelas 7 SMP / Fase D":[
+      "Bab 1: Hakikat Ilmu Sains dan Metode Ilmiah",
+      "Bab 2: Zat dan Perubahannya",
+      "Bab 3: Suhu, Kalor, dan Pemuaian",
+      "Bab 4: Gerak dan Gaya",
+      "Bab 5: Klasifikasi Makhluk Hidup",
+      "Bab 6: Ekologi dan Keanekaragaman Hayati Indonesia",
+      "Bab 7: Bumi dan Tata Surya"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Bab 1: Pengenalan Sel",
+      "Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup",
+      "Bab 3: Usaha, Energi, dan Pesawat Sederhana",
+      "Bab 4: Getaran, Gelombang, dan Cahaya",
+      "Bab 5: Unsur, Senyawa, dan Campuran",
+      "Bab 6: Struktur Bumi dan Perkembangannya"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Bab 1: Pertumbuhan dan Perkembangan",
+      "Bab 2: Sistem Koordinasi, Reproduksi, dan Homeostasis Manusia",
+      "Bab 3: Tekanan",
+      "Bab 4: Listrik, Magnet, dan Sumber Energi Alternatif",
+      "Bab 5: Reaksi-Reaksi Kimia dan Dinamikanya",
+      "Bab 6: Pewarisan Sifat dan Bioteknologi",
+      "Bab 7: Isu-Isu Lingkungan"
+    ],
+    "default":["Hakikat Sains & Pengukuran","Zat & Perubahannya","Gaya, Gerak & Energi","Ekosistem","Sistem Tubuh Manusia"]
+  },
+  "IPS":{
+    "Kelas 7 SMP / Fase D":[
+      "Tema 1: Kehidupan Sosial dan Kondisi Lingkungan Sekitar",
+      "Tema 2: Keberagaman Lingkungan Sekitar",
+      "Tema 3: Potensi Ekonomi Lingkungan",
+      "Tema 4: Pemberdayaan Masyarakat"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Tema 1: Kondisi Geografis dan Pelestarian Sumber Daya Alam",
+      "Tema 2: Kemajemukan Masyarakat Indonesia",
+      "Tema 3: Nasionalisme dan Jati Diri Bangsa",
+      "Tema 4: Pembangunan Perekonomian Indonesia"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Tema 1: Manusia dan Perubahan",
+      "Tema 2: Perkembangan Ekonomi Digital",
+      "Tema 3: Tantangan Pembangunan Indonesia",
+      "Tema 4: Kerja Sama Dunia"
+    ],
+    "default":["Kondisi Geografis Indonesia","Interaksi Sosial","Kegiatan Ekonomi","Sejarah & Perubahan Sosial"]
+  },
+  "Matematika":{
+    "Kelas 7 SMP / Fase D":[
+      "Bab 1: Bilangan Bulat",
+      "Bab 2: Bilangan Rasional",
+      "Bab 3: Rasio",
+      "Bab 4: Bentuk Aljabar",
+      "Bab 5: Kesebangunan",
+      "Bab 6: Data dan Diagram"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Bab 1: Bilangan Berpangkat",
+      "Bab 2: Teorema Pythagoras",
+      "Bab 3: Persamaan & Pertidaksamaan Linier Satu Variabel",
+      "Bab 4: Relasi dan Fungsi",
+      "Bab 5: Persamaan Garis Lurus",
+      "Bab 6: Statistika"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Bab 1: Sistem Persamaan Linear Dua Variabel",
+      "Bab 2: Bangun Ruang",
+      "Bab 3: Transformasi Geometri",
+      "Bab 4: Peluang dan Pemilihan Sampel"
+    ],
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Bab 1: Eksponen dan Logaritma",
+      "Bab 2: Barisan dan Deret",
+      "Bab 3: Perbandingan Trigonometri",
+      "Bab 4: Sistem Persamaan dan Pertidaksamaan Linear",
+      "Bab 5: Fungsi Kuadrat",
+      "Bab 6: Statistika",
+      "Bab 7: Peluang"
+    ],
+    "Kelas 11 SMA/SMK / Fase F":[
+      "Komposisi Fungsi dan Fungsi Invers",
+      "Lingkaran (Busur, Tali Busur & Garis Singgung)",
+      "Statistika (Diagram Pencar, Regresi Linier & Korelasi)"
+    ],
+    "Kelas 12 SMA/SMK / Fase F":[
+      "Transformasi Fungsi",
+      "Busur dan Juring Lingkaran",
+      "Kombinatorik dan Peluang"
+    ],
+    "default":["Bilangan & Operasi Hitung","Aljabar & Persamaan","Pengukuran & Geometri","Analisis Data & Peluang"]
+  },
+  "Matematika Tingkat Lanjut":{
+    "Kelas 11 SMA/SMK / Fase F":["Bilangan Kompleks","Polinomial","Matriks","Transformasi Geometri","Fungsi dan Pemodelan"],
+    "Kelas 12 SMA/SMK / Fase F":["Geometri Analitik","Limit Fungsi Aljabar & Trigonometri","Turunan & Aplikasinya","Integral Tak Tentu, Tentu & Aplikasinya"],
+    "default":["Bilangan Kompleks","Polinomial & Matriks","Geometri Analitik","Kalkulus (Limit, Turunan, Integral)"]
+  },
+  "Bahasa Indonesia":{
+    "Kelas 7 SMP / Fase D":[
+      "Bab 1: Jelajah Nusantara (Teks Deskripsi)",
+      "Bab 2: Berkelana di Dunia Imajinasi (Puisi Rakyat & Cerita Fantasi)",
+      "Bab 3: Hal yang Menarik bagi Tubuh (Teks Prosedur)",
+      "Bab 4: Aksi Nyata Para Pelindung Bumi (Teks Berita)",
+      "Bab 5: Membuka Gerbang Dunia (Teks Tanggapan)",
+      "Bab 6: Sampaikan Melalui Surat (Surat Pribadi & Resmi)"
+    ],
+    "Kelas 8 SMP / Fase D":[
+      "Bab 1: Menulis Teks Laporan Hasil Observasi: Peristiwa-Peristiwa yang Diamati",
+      "Bab 2: Menulis Iklan dan Slogan: Menyampaikan Ide dengan Kata dan Gambar",
+      "Bab 3: Menulis Artikel Ilmiah Populer: Dunia yang Bersahabat",
+      "Bab 4: Mengulas Karya Fiksi: Kisah-Kisah Favoritku",
+      "Bab 5: Menciptakan Puisi: Mengungkapkan Isi Hati",
+      "Bab 6: Menulis Teks Pidato: Menabur Pesan-Pesan Kebaikan"
+    ],
+    "Kelas 9 SMP / Fase D":[
+      "Bab 1: Demi Keluarga (Teks Deskripsi)",
+      "Bab 2: Buku-Buku Berbicara (Teks Prosedur)",
+      "Bab 3: Komunikasi Ujung Jari (Teks Rekon)",
+      "Bab 4: Dari Hobi Menjadi Pundi-Pundi (Teks Eksplanasi)",
+      "Bab 5: Menuju Laut (Teks Laporan)",
+      "Bab 6: Merencanakan Masa Depan (Teks Argumentasi)"
+    ],
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Teks Laporan Hasil Observasi",
+      "Teks Anekdot",
+      "Hikayat / Cerita Rakyat",
+      "Teks Negosiasi",
+      "Teks Biografi",
+      "Puisi"
+    ],
+    "default":["Membaca Pemahaman & Ide Pokok","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Argumentasi & Diskusi","Kaidah Kebahasaan"]
+  },
+  "Bahasa Indonesia Tingkat Lanjut":{
+    "default":["Teks Eksplanasi & Argumentasi Kompleks","Apresiasi & Analisis Sastra","Karya Tulis Ilmiah","Diskusi & Debat Akademik"]
+  },
+  "Fisika":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Hakikat Fisika & Metode Ilmiah",
+      "Besaran dan Pengukuran",
+      "Penjumlahan Vektor",
+      "Gerak Lurus & Gerak Parabola",
+      "Gerak Melingkar Beraturan",
+      "Hukum Newton tentang Gerak & Gravitasi",
+      "Usaha, Energi, dan Hukum Kekekalan Energi",
+      "Impuls dan Momentum Linier"
+    ],
+    "default":["Mekanika & Kinematika","Dinamika, Usaha & Energi","Fluida, Suhu & Termodinamika","Getaran, Gelombang & Optik","Listrik, Magnet & Fisika Modern"]
+  },
+  "Kimia":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Hakikat & Metode Ilmu Kimia",
+      "Perkembangan Model Atom & Struktur Atom",
+      "Konfigurasi Elektron & Sistem Periodik Unsur",
+      "Ikatan Kimia (Ion & Kovalen) dan Bentuk Molekul",
+      "Interaksi Antarmolekul",
+      "Larutan Elektrolit & Non-Elektrolit",
+      "Reaksi Reduksi dan Oksidasi (Redoks)"
+    ],
+    "default":["Struktur Atom & Sistem Periodik","Ikatan Kimia & Stoikiometri","Termokimia, Laju Reaksi & Kesetimbangan","Asam-Basa & Larutan","Redoks, Elektrokimia & Senyawa Karbon"]
+  },
+  "Biologi":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Ruang Lingkup Biologi",
+      "Keanekaragaman Hayati & Klasifikasi Makhluk Hidup",
+      "Virus",
+      "Bakteri & Protista",
+      "Ekosistem & Perubahan Lingkungan"
+    ],
+    "default":["Keanekaragaman Hayati & Ekologi","Sel & Jaringan","Sistem Organ Tubuh Manusia","Metabolisme & Genetika","Evolusi & Bioteknologi"]
+  },
+  "Ekonomi":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Bab 1: Konsep Ilmu Ekonomi",
+      "Bab 2: Masalah Ekonomi dalam Sistem Ekonomi",
+      "Bab 3: Peran Pelaku Ekonomi dalam Kegiatan Ekonomi",
+      "Bab 4: Keseimbangan dan Struktur Pasar",
+      "Bab 5: Lembaga Jasa Keuangan dalam Perekonomian",
+      "Bab 6: Bank Sentral, Sistem Pembayaran, dan Alat Pembayaran",
+      "Bab 7: Badan Usaha dalam Perekonomian Indonesia"
+    ],
+    "default":["Konsep Dasar Ilmu Ekonomi","Pasar, Permintaan & Penawaran","Lembaga Keuangan & Bank Sentral","Pendapatan Nasional & Kebijakan Fiskal/Moneter","Akuntansi & Perdagangan Internasional"]
+  },
+  "Sosiologi":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Bab 1: Kajian Sosiologi",
+      "Bab 2: Sosiologi sebagai Ilmu yang Berparadigma Ganda",
+      "Bab 3: Penelitian Sosial",
+      "Bab 4: Interaksi Sosial",
+      "Bab 5: Struktur Sosial",
+      "Bab 6: Nilai, Norma, dan Sosialisasi",
+      "Bab 7: Penyimpangan dan Pengendalian Sosial",
+      "Bab 8: Lembaga Sosial"
+    ],
+    "default":["Pengantar & Penelitian Sosial","Interaksi & Struktur Sosial","Nilai, Norma, Sosialisasi & Lembaga Sosial","Kelompok Sosial & Konflik","Perubahan Sosial & Globalisasi"]
+  },
+  "Geografi":{
+    "Kelas 10 SMA/SMK / Fase E":[
+      "Pengetahuan Dasar Geografi",
+      "Peta, Penginderaan Jauh & Sistem Informasi Geografis (SIG)",
+      "Penelitian Geografi",
+      "Fenomena Geosfer (Litosfer, Atmosfer, Hidrosfer, Biosfer & Antroposfer)"
+    ],
+    "default":["Konsep Dasar Geografi & Peta/SIG","Dinamika Geosfer","Posisi Strategis Indonesia sebagai Poros Maritim","Konsep Wilayah & Tata Ruang","Interaksi Keruangan & Kerja Sama Negara"]
+  },
+  "Sejarah":{
+    "default":["Konsep Dasar Ilmu Sejarah","Peradaban Awal & Kerajaan Nusantara","Kolonialisme, Imperialisme & Pergerakan Nasional","Proklamasi & Revolusi Kemerdekaan","Demokrasi Liberal/Terpimpin, Orde Baru & Reformasi"]
+  },
   "Koding & Kecerdasan Artifisial (KKA)":{
     "Kelas 5 SD / Fase C":["Berpikir Komputasional & Pemecahan Masalah Multi-langkah","Konsep Dasar Teknologi Digital & Keamanan Informasi Pribadi","Pengenalan KA & Etika Dasar Penggunaan KA","Mengenali Pola & Klasifikasi oleh Sistem KA"],
     "Kelas 6 SD / Fase C":["Pemanfaatan Algoritma Sederhana & Representasi Simbol","Internet Aman, Produktif & Konten Digital Positif","Perbedaan Mesin Cerdas vs Non-cerdas & Etika KA","Simulasi Prediksi Pola & Pengaruh Data Input"],
+    "Kelas 7 SMP / Fase D":KKA_FASE_D,
+    "Kelas 8 SMP / Fase D":KKA_FASE_D,
+    "Kelas 9 SMP / Fase D":KKA_FASE_D,
+    "Kelas 10 SMA/SMK / Fase E":KKA_FASE_EF,
+    "Kelas 11 SMA/SMK / Fase F":KKA_FASE_EF,
+    "Kelas 12 SMA/SMK / Fase F":KKA_FASE_EF,
     "default":["Berpikir Komputasional","Literasi Digital","Literasi & Etika KA","Pemanfaatan & Pengembangan KA"]
   },
-  "Matematika":{"default":["Bilangan & Operasi Hitung","Aljabar & Persamaan","Pengukuran & Geometri","Analisis Data & Peluang"]},
-  "Bahasa Indonesia":{"default":["Membaca Pemahaman & Ide Pokok","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Argumentasi & Diskusi","Kaidah Kebahasaan"]},
-  "IPA":{"default":["Hakikat Sains & Pengukuran","Zat & Perubahannya","Gaya, Gerak & Energi","Ekosistem","Sistem Tubuh Manusia"]},
-  "IPS":{"default":["Kondisi Geografis Indonesia","Interaksi Sosial","Kegiatan Ekonomi","Sejarah & Perubahan Sosial"]},
-  "Bahasa Inggris":{"default":["Greeting & Self Introduction","Daily Activities","Describing People & Places","Narrative / Recount / Procedure Text"]},
+  "Bahasa Inggris":{"default":["Greeting & Self Introduction","Daily Activities","Describing People & Places","Narrative / Recount / Procedure Text","Exposition & Argumentative Text"]},
   "PJOK":{"default":["Gerak Lokomotor & Manipulatif","Permainan Bola Besar & Kecil","Kebugaran Jasmani","Senam & Hidup Sehat"]},
   "Seni dan Budaya (Musik/Rupa/Teater/Tari)":{"default":["Seni Rupa","Seni Musik","Seni Tari","Seni Teater","Prakarya"]},
-  "Informatika":{"default":["Berpikir Komputasional","Sistem Komputer","Jaringan & Keamanan Digital","Algoritma & Data"]},
+  "Informatika":{"default":["Berpikir Komputasional","Sistem Komputer","Jaringan & Keamanan Digital","Algoritma & Pemrograman","Analisis Data & Dampak Sosial"]},
   "Al-Qur'an Hadis":{"default":["Membaca & Menghafal Surah Pilihan","Tajwid Dasar","Hadis Akhlak & Ibadah"]},
   "Akidah Akhlak":{"default":["Kalimat Tayyibah","Asmaul Husna","Rukun Iman","Adab Sehari-hari"]},
   "Fikih":{"default":["Taharah","Salat Fardu & Sunnah","Zakat, Infak & Sedekah","Puasa Ramadan","Haji & Kurban"]},
