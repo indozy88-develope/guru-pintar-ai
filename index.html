@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f9fc">
+<title>GURU PINTAR AI — Asisten Digital Guru Indonesia</title>
+<style>
+:root {
+  --navy:#17365d;
+  --blue:#2563eb;
+  --bg:#f5f7fb;
+  --muted:#64748b;
+  --border:#e5eaf1;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:#172033;
+}
+header {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand { font-size:20px; font-weight:800; color:var(--navy); }
+.brand span { color:var(--blue); }
+.profile { color:var(--muted); font-size:13px; }
+main { max-width:1120px; margin:auto; padding:38px 22px; }
+.welcome h1 { font-size:28px; margin:0 0 8px; }
+.welcome p { color:var(--muted); margin:0; line-height:1.6; }
+.assistant {
+  background:linear-gradient(120deg,#17365d,#2563eb);
+  color:white;
+  border-radius:18px;
+  padding:27px;
+  margin:28px 0;
+}
+.assistant h2 { margin:0 0 8px; }
+.assistant p { color:#dbeafe; line-height:1.5; }
+.search {
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+.search input {
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  font-size:14px;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:13px 18px;
+  background:#fff;
+  color:var(--navy);
+  font-weight:bold;
+  cursor:pointer;
+}
+.section-title { margin:32px 0 16px; font-size:20px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:21px;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover {
+  border-color:#93b4f5;
+  transform:translateY(-2px);
+}
+.card .emoji { font-size:27px; }
+.card h3 { margin:13px 0 8px; font-size:17px; }
+.card p { color:var(--muted); font-size:13px; line-height:1.6; margin:0; }
+.note {
+  margin-top:28px;
+  padding:18px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+footer { text-align:center; padding:28px; color:var(--muted); font-size:12px; }
+@media(max-width:700px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  main { padding:28px 15px; }
+  .search { flex-direction:column; }
+  .search button { width:100%; }
+  .welcome h1 { font-size:23px; }
+}
+@media(max-width:430px) {
+  .grid { grid-template-columns:1fr; }
+  .profile { display:none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GURU PINTAR <span>AI</span></div>
+  <div class="profile">Asisten Digital Guru Indonesia</div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>Selamat datang di GURU PINTAR AI</h1>
+    <p>Guru Fokus Mengajar, AI Membantu Selebihnya.</p>
+    <p>Ruang kerja digital untuk membantu persiapan dan pekerjaan guru.</p>
+  </section>
+
+  <section class="assistant">
+    <h2>AI Asisten Guru</h2>
+    <p>Apa yang ingin Anda kerjakan hari ini?</p>
+    <div class="search">
+      <input id="prompt" placeholder="Contoh: Buatkan modul ajar Matematika kelas 5...">
+      <button onclick="sendPrompt()">Kirim</button>
+    </div>
+  </section>
+
+  <h2 class="section-title">Layanan Utama</h2>
+  <section class="grid">
+    <article class="card" onclick="selectFeature('Studio Perangkat Ajar')">
+      <div class="emoji">📚</div>
+      <h3>Perangkat Ajar</h3>
+      <p>Buat modul ajar, RPP, TP, ATP, dan bahan pembelajaran.</p>
+    </article>
+    <article class="card" onclick="selectFeature('AI Foto Materi')">
+      <div class="emoji">📷</div>
+      <h3>AI Foto Materi</h3>
+      <p>Ubah foto catatan dan dokumen menjadi teks yang dapat diedit.</p>
+    </article>
+    <article class="card" onclick="selectFeature('Soal dan LKPD')">
+      <div class="emoji">📝</div>
+      <h3>Soal dan LKPD</h3>
+      <p>Buat soal, kisi-kisi, kunci jawaban, dan lembar kerja.</p>
+    </article>
+    <article class="card" onclick="selectFeature('Dokumen Saya')">
+      <div class="emoji">📁</div>
+      <h3>Dokumen Saya</h3>
+      <p>Simpan dan kelola hasil pekerjaan pembelajaran.</p>
+    </article>
+    <article class="card" onclick="selectFeature('Referensi Kurikulum')">
+      <div class="emoji">📖</div>
+      <h3>Referensi Kurikulum</h3>
+      <p>Temukan referensi kurikulum dan sumber resmi pendidikan.</p>
+    </article>
+    <article class="card" onclick="selectFeature('Profil Guru')">
+      <div class="emoji">👩‍🏫</div>
+      <h3>Profil Guru</h3>
+      <p>Atur jenjang, kelas, mata pelajaran, dan identitas Anda.</p>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Catatan pengembangan:</strong> Ini adalah prototipe tampilan awal.
+    Fitur AI, akun pengguna, penyimpanan, dan ekspor dokumen akan dihubungkan
+    pada tahap pengembangan berikutnya.
+  </div>
+</main>
+
+<footer>GURU PINTAR AI · Asisten Digital Guru Indonesia</footer>
+
+<script>
+function sendPrompt() {
+  const value = document.getElementById('prompt').value.trim();
+  if (!value) {
+    alert('Silakan tuliskan kebutuhan Anda terlebih dahulu.');
+    return;
+  }
+  alert('Permintaan diterima untuk prototipe: ' + value +
+    '\nFitur AI akan dihubungkan pada tahap berikutnya.');
+}
+function selectFeature(name) {
+  alert(name + ' akan segera dikembangkan.');
+}
+</script>
+</body>
+</html>
