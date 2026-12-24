@@ -20,7 +20,7 @@ label{display:block;font-size:13px;font-weight:600;margin:11px 0 4px;color:#3341
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#fff}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(23,107,85,.12)}
 .manual-in{margin-top:6px;background:#f8fafc;border-style:dashed;border-color:var(--p)}
-textarea{min-height:85px;resize:vertical}
+textarea{min-height:82px;resize:vertical}
 button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 14px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
 button:hover{background:var(--pd)}button:disabled{opacity:.6;cursor:wait}
 button.full{width:100%;margin-top:14px;padding:12px}
@@ -31,8 +31,9 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 .msg{margin-top:12px;padding:10px 13px;border-radius:8px;background:#f1f5f9;border:1px solid var(--bd);font-size:13.5px}
 .msg.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.msg.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
 .warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:9px 13px;font-size:13px;margin:10px 0 14px}
+.info{background:#f0f9ff;border:1px solid #bae6fd;color:#075985;border-radius:9px;padding:9px 13px;font-size:13px;margin-top:10px}
 .topbar{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
-.tb-in,.tabs,.main{max-width:1020px;margin:0 auto;padding:0 16px}
+.tb-in,.tabs,.main{max-width:1040px;margin:0 auto;padding:0 16px}
 .tb-in{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tb-in strong{color:var(--p);font-size:17px}.tabs{display:flex;gap:6px;padding-bottom:9px;overflow-x:auto}
 .tab{background:transparent;color:var(--m);padding:7px 13px;font-size:13.5px;white-space:nowrap}
@@ -46,6 +47,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 .outbox{min-height:330px;font-family:"Courier New",Consolas,monospace;font-size:13.5px;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
 .doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
+.preview-img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--bd);margin-top:10px;display:block}
 .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;font-size:13.5px;z-index:99}
 #printArea{display:none}
 @media print{body{background:#fff}.topbar,.main,.auth-wrap,.toast{display:none!important}#printArea{display:block!important;padding:18px;font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap}}
@@ -84,6 +86,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       <button class="tab active" data-t="beranda" onclick="go('beranda')">Beranda</button>
       <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
       <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
+      <button class="tab" data-t="foto" onclick="go('foto')">AI Foto Materi</button>
       <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen Saya</button>
       <button class="tab" data-t="profil" onclick="go('profil')">Profil Mengajar</button>
     </nav>
@@ -93,22 +96,23 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
     <section id="t-beranda">
       <div class="panel">
         <h2>Ruang Kerja Guru</h2>
-        <p class="sub">Fokus pada 2 pekerjaan utama: <b>Perangkat Ajar</b> dan <b>Soal &amp; Kisi-kisi</b>. Bisa diunduh ke <b>Word, Excel, PowerPoint, &amp; PDF</b>.</p>
+        <p class="sub">Fokus pada 3 pekerjaan utama: <b>Perangkat Ajar</b>, <b>Soal &amp; Kisi-kisi</b>, dan <b>AI Foto Materi</b>. Unduh ke <b>Word, Excel, PPT &amp; PDF</b>.</p>
         <div class="g3">
           <div class="stat"><small>Dokumen Tersimpan</small><div id="stDocs">0</div></div>
           <div class="stat"><small>Jenjang / Fase</small><div id="stLevel" style="font-size:16px">Belum diatur</div></div>
           <div class="stat"><small>Mapel Default</small><div id="stSubj" style="font-size:16px">Belum diatur</div></div>
         </div>
         <div class="row">
-          <button onclick="go('perangkat')">+ Buat Perangkat Ajar</button>
-          <button class="out" onclick="go('soal')">+ Buat Soal &amp; Kisi-kisi</button>
-          <button class="sec" onclick="go('profil')">Atur Profil Mengajar</button>
+          <button onclick="go('perangkat')">+ Perangkat Ajar</button>
+          <button class="out" onclick="go('soal')">+ Soal &amp; Kisi-kisi</button>
+          <button class="out" onclick="go('foto')">+ AI Foto Materi</button>
+          <button class="sec" onclick="go('profil')">Profil Mengajar</button>
         </div>
       </div>
       <div class="g3">
-        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Pilih kelas, mapel &amp; topik langsung klik (atau manual).</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Unduh siap edit ke Word, Excel, PPT, atau PDF.</p><button class="sm" onclick="go('soal')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>Dokumen Saya</h3><p class="sub">Arsip pribadi guru (aman dengan Supabase RLS).</p><button class="sm out" onclick="go('dokumen')">Lihat</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Pilih kelas, mapel &amp; topik langsung klik atau manual.</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Jumlah soal bebas (5–100+), kisi-kisi, kunci &amp; rubrik.</p><button class="sm" onclick="go('soal')">Buka</button></div>
+        <div class="card"><span class="badge">Baru</span><h3>AI Foto Materi</h3><p class="sub">Foto buku/soal → ketik ulang, rangkum &amp; bahas pakai AI.</p><button class="sm" onclick="go('foto')">Buka</button></div>
       </div>
     </section>
 
@@ -124,20 +128,20 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
           <div><label>Topik / Materi</label><select id="paTopicSel" onchange="toggleManual('paTopic')"></select><input id="paTopicMan" class="manual-in hidden" placeholder="Tulis topik / materi manual..."></div>
           <div><label>Model Pembelajaran</label><select id="paMethod"><option>Problem Based Learning (PBL)</option><option>Project Based Learning (PjBL)</option><option>Discovery Learning</option><option>Diskusi Kelompok &amp; Tanya Jawab</option></select></div>
         </div>
-        <label>Tujuan Pembelajaran (TP)</label><textarea id="paObj" placeholder="Opsional — kosongkan jika ingin dibuatkan otomatis dari topik..."></textarea>
-        <div class="row"><button onclick="genPA()">Susun Draf Perangkat Ajar</button><button class="sec" onclick="paTitle.value='';paOut.value='';paObj.value='';editId.modul_ajar=null">Kosongkan</button></div>
+        <label>Tujuan Pembelajaran (TP)</label><textarea id="paObj" placeholder="Opsional — kosongkan jika ingin dibuatkan otomatis..."></textarea>
+        <div class="row"><button id="paGenBtn" onclick="genPA()">Susun Perangkat Ajar</button><button class="sec" onclick="clearPA()">Kosongkan</button></div>
       </div>
       <div class="panel">
         <h3>Hasil Draf (Bisa Diedit Langsung)</h3>
         <label>Judul Dokumen</label><input id="paTitle" placeholder="Judul perangkat ajar">
         <label>Isi Dokumen</label><textarea id="paOut" class="outbox" placeholder="Hasil draf akan tampil di sini..."></textarea>
         <div class="row">
-          <button onclick="saveDoc('modul_ajar')">Simpan ke Dokumen Saya</button>
+          <button onclick="saveDoc('modul_ajar')">Simpan</button>
           <button class="out" onclick="copyBox('paOut')">Salin</button>
-          <button class="docw" onclick="exportWord('paTitle','paOut')">Word (.doc)</button>
-          <button class="xls" onclick="exportExcel('paTitle','paOut')">Excel (.xlsx)</button>
-          <button class="ppt" onclick="exportPPT('paTitle','paOut')">PPT (.pptx)</button>
-          <button class="sec" onclick="printBox('paTitle','paOut')">PDF / Cetak</button>
+          <button class="docw" onclick="exportWord('paTitle','paOut')">Word</button>
+          <button class="xls" onclick="exportExcel('paTitle','paOut')">Excel</button>
+          <button class="ppt" onclick="exportPPT('paTitle','paOut')">PPT</button>
+          <button class="sec" onclick="printBox('paTitle','paOut')">PDF</button>
         </div>
       </div>
     </section>
@@ -151,23 +155,67 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
           <div><label>Mata Pelajaran</label><select id="sqSubjSel" onchange="onSubjChange('sq')"></select><input id="sqSubjMan" class="manual-in hidden" placeholder="Tulis mata pelajaran manual..."></div>
           <div><label>Topik Uji</label><select id="sqTopicSel" onchange="toggleManual('sqTopic')"></select><input id="sqTopicMan" class="manual-in hidden" placeholder="Tulis topik uji manual..."></div>
           <div><label>Jenis Soal</label><select id="sqKind"><option>Campuran (PG &amp; Uraian)</option><option>Pilihan Ganda</option><option>Uraian / Esai</option></select></div>
-          <div><label>Jumlah Soal</label><select id="sqCount"><option>5</option><option selected>10</option><option>15</option></select></div>
+          <div><label>Jumlah Soal (Bebas)</label><select id="sqCountSel" onchange="toggleManual('sqCount')"></select><input id="sqCountMan" type="number" min="1" max="200" class="manual-in hidden" placeholder="Masukkan angka, misal: 35 atau 60"></div>
           <div><label>Tingkat Kesulitan</label><select id="sqLvl"><option>Campuran (Mudah, Sedang, HOTS)</option><option>Mudah (C1-C2)</option><option>Sedang (C3)</option><option>HOTS (C4-C6)</option></select></div>
         </div>
         <label>Indikator / Tujuan (Opsional)</label><textarea id="sqInd" placeholder="Indikator kompetensi yang diukur..."></textarea>
-        <div class="row"><button onclick="genSoal()">Susun Kisi-kisi &amp; Draf Soal</button><button class="sec" onclick="sqTitle.value='';sqOut.value='';sqInd.value='';editId.soal_evaluasi=null">Kosongkan</button></div>
+        <div class="row"><button id="sqGenBtn" onclick="genSoal()">Susun Kisi-kisi &amp; Soal</button><button class="sec" onclick="clearSQ()">Kosongkan</button></div>
       </div>
       <div class="panel">
         <h3>Hasil Kisi-kisi &amp; Soal (Bisa Diedit Langsung)</h3>
         <label>Judul Dokumen</label><input id="sqTitle" placeholder="Judul paket soal">
         <label>Isi Dokumen</label><textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..."></textarea>
         <div class="row">
-          <button onclick="saveDoc('soal_evaluasi')">Simpan ke Dokumen Saya</button>
+          <button onclick="saveDoc('soal_evaluasi')">Simpan</button>
           <button class="out" onclick="copyBox('sqOut')">Salin</button>
-          <button class="docw" onclick="exportWord('sqTitle','sqOut')">Word (.doc)</button>
-          <button class="xls" onclick="exportExcel('sqTitle','sqOut')">Excel (.xlsx)</button>
-          <button class="ppt" onclick="exportPPT('sqTitle','sqOut')">PPT (.pptx)</button>
-          <button class="sec" onclick="printBox('sqTitle','sqOut')">PDF / Cetak</button>
+          <button class="docw" onclick="exportWord('sqTitle','sqOut')">Word</button>
+          <button class="xls" onclick="exportExcel('sqTitle','sqOut')">Excel</button>
+          <button class="ppt" onclick="exportPPT('sqTitle','sqOut')">PPT</button>
+          <button class="sec" onclick="printBox('sqTitle','sqOut')">PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-foto" class="hidden">
+      <div class="panel">
+        <h2>AI Foto Materi (Ketik Ulang &amp; Kerjakan)</h2>
+        <p class="sub">Foto halaman buku paket, LKS, atau soal dari kamera HP / galeri. Gambar otomatis dikompres agar hemat kuota &amp; cepat.</p>
+        <div class="warn"><b>Privasi (UU PDP):</b> Jangan memfoto rapor, daftar nilai, kartu pelajar, atau lembar yang memuat nama lengkap/NISN siswa.</div>
+        <div class="g2">
+          <div>
+            <label>Pilih Foto / Ambil Kamera</label>
+            <input id="ftFile" type="file" accept="image/*" capture="environment" onchange="handleImageUpload(event)">
+            <img id="ftPreview" class="preview-img hidden" alt="Pratinjau foto materi">
+          </div>
+          <div>
+            <label>Apa yang Ingin Dilakukan AI?</label>
+            <select id="ftMode">
+              <option value="transcribe">Ketik ulang rapi (OCR saja)</option>
+              <option value="solve">Ketik ulang + kerjakan &amp; bahas soal</option>
+              <option value="summarize">Ketik ulang + rangkum jadi materi ajar</option>
+              <option value="quiz">Buat soal latihan baru dari foto ini</option>
+            </select>
+            <label>Catatan Tambahan (Opsional)</label>
+            <textarea id="ftNote" placeholder="Contoh: Kerjakan nomor 1–5 saja, jelaskan dengan bahasa sederhana untuk kelas 3 SD..."></textarea>
+            <div class="row">
+              <button id="ftBtn" onclick="processFotoAI()">Proses Foto dengan AI</button>
+              <button class="sec" onclick="clearFoto()">Reset</button>
+            </div>
+            <div class="info">Fitur ini terhubung ke Supabase Edge Function <b><code>guru-ai</code></b> (Gemini Flash/Flash-Lite gratis, API key aman di server).</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Hasil Baca &amp; Olahan AI (Bisa Diedit Langsung)</h3>
+        <label>Judul Dokumen</label><input id="ftTitle" placeholder="Contoh: Ketik Ulang Materi Halaman 12">
+        <label>Hasil Teks</label><textarea id="ftOut" class="outbox" placeholder="Hasil ketik ulang / pembahasan AI akan tampil di sini..."></textarea>
+        <div class="row">
+          <button onclick="saveDoc('materi_lkpd')">Simpan</button>
+          <button class="out" onclick="copyBox('ftOut')">Salin</button>
+          <button class="docw" onclick="exportWord('ftTitle','ftOut')">Word</button>
+          <button class="xls" onclick="exportExcel('ftTitle','ftOut')">Excel</button>
+          <button class="ppt" onclick="exportPPT('ftTitle','ftOut')">PPT</button>
+          <button class="sec" onclick="printBox('ftTitle','ftOut')">PDF</button>
         </div>
       </div>
     </section>
@@ -177,7 +225,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Dokumen Saya</h2><button class="sec sm" onclick="loadDocs()">Muat Ulang</button></div>
         <div class="g2" style="margin:10px 0 14px">
           <input id="dSearch" placeholder="Cari judul dokumen..." oninput="renderDocs()">
-          <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option></select>
+          <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option><option value="materi_lkpd">AI Foto Materi</option></select>
         </div>
         <div id="docList"></div>
       </div>
@@ -186,14 +234,14 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
     <section id="t-profil" class="hidden">
       <div class="panel">
         <h2>Profil Mengajar Guru</h2>
-        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat agar dropdown otomatis sesuai.</p>
+        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat (bisa pilih daftar atau tulis manual).</p>
         <div class="g2">
           <div><label>Nama Lengkap &amp; Gelar</label><input id="pName"></div>
           <div><label>Nama Sekolah / Madrasah</label><input id="pSchool"></div>
-          <div><label>Jenjang</label><select id="pLevel"><option value="">— Pilih —</option><option>PAUD / TK / RA</option><option>SD / MI</option><option>SMP / MTs</option><option>SMA / MA</option><option>SMK / MAK</option></select></div>
+          <div><label>Jenjang</label><select id="pLevel"><option value="">— Pilih —</option><option>PAUD / TK / RA</option><option>SD / MI</option><option>SMP / MTs</option><option>SMA / MA</option><option>SMK / MAK</option><option>SLB / Lainnya</option></select></div>
           <div><label>Kurikulum</label><select id="pCurr"><option>Kurikulum Merdeka</option><option>Kurikulum 2013</option><option>Kurikulum Kemenag / Madrasah</option></select></div>
-          <div><label>Kelas / Fase Default</label><select id="pGrade"></select></div>
-          <div><label>Mata Pelajaran Default</label><select id="pSubj"></select></div>
+          <div><label>Kelas / Fase Default</label><select id="pGradeSel" onchange="toggleManual('pGrade')"></select><input id="pGradeMan" class="manual-in hidden" placeholder="Tulis kelas / fase manual..."></div>
+          <div><label>Mata Pelajaran Default</label><select id="pSubjSel" onchange="toggleManual('pSubj')"></select><input id="pSubjMan" class="manual-in hidden" placeholder="Tulis mapel manual..."></div>
         </div>
         <div class="row"><button id="saveProfBtn" onclick="saveProfile()">Simpan Profil Mengajar</button></div>
         <div id="profMsg" class="msg hidden"></div>
@@ -210,23 +258,11 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const MAN="__MANUAL__";
 
-const CLASSES=[
-  "Kelas 1 SD / Fase A","Kelas 2 SD / Fase A",
-  "Kelas 3 SD / Fase B","Kelas 4 SD / Fase B",
-  "Kelas 5 SD / Fase C","Kelas 6 SD / Fase C",
-  "Kelas 7 SMP / Fase D","Kelas 8 SMP / Fase D","Kelas 9 SMP / Fase D",
-  "Kelas 10 SMA/SMK / Fase E","Kelas 11 SMA/SMK / Fase F","Kelas 12 SMA/SMK / Fase F"
-];
-const SUBJECTS=[
-  "PAI & Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Matematika",
-  "IPAS","IPA","IPS","Bahasa Inggris","PJOK","Seni Budaya","Informatika",
-  "Bahasa Arab","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam (SKI)"
-];
-const TIMES=[
-  "2 x 35 menit (SD - 1 pertemuan)","3 x 35 menit (SD)",
-  "2 x 40 menit (SMP - 1 pertemuan)","3 x 40 menit (SMP)",
-  "2 x 45 menit (SMA/SMK - 1 pertemuan)","3 x 45 menit (SMA/SMK)"
-];
+const CLASSES=["Kelas 1 SD / Fase A","Kelas 2 SD / Fase A","Kelas 3 SD / Fase B","Kelas 4 SD / Fase B","Kelas 5 SD / Fase C","Kelas 6 SD / Fase C","Kelas 7 SMP / Fase D","Kelas 8 SMP / Fase D","Kelas 9 SMP / Fase D","Kelas 10 SMA/SMK / Fase E","Kelas 11 SMA/SMK / Fase F","Kelas 12 SMA/SMK / Fase F"];
+const SUBJECTS=["PAI & Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Matematika","IPAS","IPA","IPS","Bahasa Inggris","PJOK","Seni Budaya","Informatika","Bahasa Arab","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam (SKI)"];
+const TIMES=["2 x 35 menit (SD - 1 pertemuan)","3 x 35 menit (SD)","2 x 40 menit (SMP - 1 pertemuan)","3 x 40 menit (SMP)","2 x 45 menit (SMA/SMK - 1 pertemuan)","3 x 45 menit (SMA/SMK)"];
+const COUNTS=["5","10","15","20","25","30","40","50"];
+
 const TOPICS={
   "PAI & Budi Pekerti":{
     "Kelas 1 SD / Fase A":["Rukun Islam & Syahadat","Mengenal Huruf Hijaiyah","Bersuci (Wudu & Tayamum)","Kisah Nabi Adam a.s. & Muhammad saw.","Kasih Sayang & Sopan Santun"],
@@ -238,55 +274,55 @@ const TOPICS={
     "Kelas 7 SMP / Fase D":["Al-Qur'an & Sunnah Pedoman Hidup","Asmaul Husna & Meneladani Sifat Allah","Salat & Zikir Mencegah Perbuatan Keji","Sujud Syukur, Sahwi & Tilawah","Bani Umayyah di Damaskus"],
     "Kelas 8 SMP / Fase D":["Iman kepada Kitab Allah","Amanah, Jujur & Integritas","Salat Gerhana, Istiska & Jenazah","Masa Keemasan Bani Abbasiyah","Toleransi & Menghindari Pergaulan Bebas"],
     "Kelas 9 SMP / Fase D":["Iman kepada Hari Akhir","Qada & Qadar dalam Kehidupan","Etika Pergaulan & Berbakti","Kurban & Akikah","Sejarah Peradaban Islam di Nusantara"],
-    "Kelas 10 SMA/SMK / Fase E":["Kompetisi dalam Kebaikan & Etos Kerja","Syabul Iman (Cabang Keimanan)","Menghindari Foya-foya, Riya & Takabur","Asuransi, Bank & Koperasi Syariah","Masuknya Islam ke Indonesia"],
-    "Kelas 11 SMA/SMK / Fase F":["Berpikir Kritis & Mencintai Iptek","Bukti Beriman: Menepati Janji & Menjaga Lisan","Peran Ulama & Penyebar Islam Nusantara","Pernikahan dalam Islam","Peradaban Islam Masa Modern"],
+    "Kelas 10 SMA/SMK / Fase E":["Kompetisi dalam Kebaikan & Etos Kerja","Syabul Iman","Menghindari Foya-foya, Riya & Takabur","Asuransi, Bank & Koperasi Syariah","Masuknya Islam ke Indonesia"],
+    "Kelas 11 SMA/SMK / Fase F":["Berpikir Kritis & Mencintai Iptek","Menepati Janji & Menjaga Lisan","Peran Ulama Nusantara","Pernikahan dalam Islam","Peradaban Islam Masa Modern"],
     "Kelas 12 SMA/SMK / Fase F":["Sabar dalam Menghadapi Musibah","Cinta Tanah Air & Moderasi Beragama","Kewarisan (Mawaris) dalam Islam","Perkembangan Islam di Dunia"],
-    "default":["Al-Qur'an & Hadis Pilihan","Akidah & Asmaul Husna","Akhlak Mulia & Adab Sehari-hari","Fikih Ibadah","Sejarah & Kisah Teladan Nabi"]
+    "default":["Al-Qur'an & Hadis Pilihan","Akidah & Asmaul Husna","Akhlak Mulia & Adab","Fikih Ibadah","Sejarah & Kisah Teladan Nabi"]
   },
   "Matematika":{
-    "Kelas 1 SD / Fase A":["Bilangan 1–20","Penjumlahan & Pengurangan Sederhana","Bentuk Bangun Datar","Pengukuran Panjang Tidak Baku"],
+    "Kelas 1 SD / Fase A":["Bilangan 1–20","Penjumlahan & Pengurangan Sederhana","Bangun Datar","Pengukuran Panjang"],
     "Kelas 2 SD / Fase A":["Bilangan sampai 100","Penjumlahan & Pengurangan","Waktu & Jam","Bangun Datar & Pola"],
     "Kelas 3 SD / Fase B":["Bilangan Cacah sampai 1.000","Penjumlahan & Pengurangan Bersusun","Perkalian & Pembagian Dasar","Pengukuran Panjang & Berat","Bangun Datar & Keliling","Tabel & Piktogram"],
-    "Kelas 4 SD / Fase B":["Bilangan Cacah sampai 10.000","Pecahan Sederhana & Desimal","Pola Gambar & Pola Bilangan","Luas & Volume Sederhana","Diagram Batang"],
+    "Kelas 4 SD / Fase B":["Bilangan Cacah sampai 10.000","Pecahan Sederhana & Desimal","Pola Gambar & Bilangan","Luas & Volume Sederhana","Diagram Batang"],
     "Kelas 5 SD / Fase C":["Bilangan Cacah sampai 100.000","KPK & FPB","Operasi Pecahan","Keliling & Luas Bangun Datar","Sudut & Data"],
     "Kelas 6 SD / Fase C":["Pecahan & Desimal Lanjutan","Rasio & Perbandingan","Kubus, Balok & Visualisasi Spasial","Peluang Sederhana"],
     "Kelas 7 SMP / Fase D":["Bilangan Bulat & Operasinya","Bilangan Rasional & Pecahan","Rasio & Proporsi","Bentuk Aljabar","Persamaan Linear Satu Variabel","Garis, Sudut & Bangun Datar"],
     "Kelas 8 SMP / Fase D":["Bilangan Berpangkat & Akar","Teorema Pythagoras","Persamaan Linear & SPLDV","Relasi & Fungsi","Statistika Dasar"],
-    "Kelas 9 SMP / Fase D":["SPLDV Lanjutan","Bangun Ruang (Tabung, Kerucut, Bola)","Transformasi Geometri","Peluang & Pengambilan Sampel"],
-    "default":["Bilangan & Operasi Hitung","Aljabar & Persamaan","Pengukuran & Geometri","Analisis Data & Peluang"]
+    "Kelas 9 SMP / Fase D":["SPLDV Lanjutan","Bangun Ruang (Tabung, Kerucut, Bola)","Transformasi Geometri","Peluang & Sampel"],
+    "default":["Bilangan & Operasi Hitung","Aljabar & Persamaan","Pengukuran & Geometri","Data & Peluang"]
   },
   "Bahasa Indonesia":{
-    "Kelas 1 SD / Fase A":["Mengenal Huruf & Suku Kata","Membaca & Menulis Kata Sederhana","Kalimat Perkenalan & Sopan Santun"],
-    "Kelas 2 SD / Fase A":["Mengenal Perasaan & Kalimat Berita","Teks Cerita Pendek & Tanda Titik/Tanya","Menulis Pengalaman Sederhana"],
-    "Kelas 3 SD / Fase B":["Ide Pokok & Gagasan Pendukung","Kalimat Efektif & Tanda Baca","Teks Cerita, Tokoh & Watak","Puisi Anak & Menulis Pengalaman","Wawancara Sederhana"],
-    "Kelas 4 SD / Fase B":["Kalimat Transitif & Intransitif","Teks Deskripsi & Petunjuk","Ide Pokok Paragraf","Menulis Surat / Laporan Pengamatan"],
+    "Kelas 1 SD / Fase A":["Huruf & Suku Kata","Membaca & Menulis Kata","Kalimat Perkenalan"],
+    "Kelas 2 SD / Fase A":["Mengenal Perasaan & Kalimat Berita","Teks Cerita Pendek & Tanda Baca","Pengalaman Sederhana"],
+    "Kelas 3 SD / Fase B":["Ide Pokok & Gagasan Pendukung","Kalimat Efektif & Tanda Baca","Teks Cerita, Tokoh & Watak","Puisi Anak","Wawancara Sederhana"],
+    "Kelas 4 SD / Fase B":["Kalimat Transitif & Intransitif","Teks Deskripsi & Petunjuk","Ide Pokok Paragraf","Laporan Pengamatan"],
     "Kelas 5 SD / Fase C":["Kata Sifat, Sinonim & Antonim","Teks Fiksi & Nonfiksi","Surat Pribadi & Eksplanasi","Ringkasan & Presentasi"],
-    "Kelas 6 SD / Fase C":["Teks Biografi & Kisah Inspiratif","Kalimat Langsung & Tidak Langsung","Teks Argumentasi & Pidato","Laporan Hasil Pengamatan"],
-    "default":["Membaca Pemahaman & Ide Pokok","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Teks Argumentasi & Diskusi","Kaidah Kebahasaan & Ejaan"]
+    "Kelas 6 SD / Fase C":["Teks Biografi","Kalimat Langsung & Tidak Langsung","Teks Argumentasi & Pidato","Laporan Pengamatan"],
+    "default":["Membaca Pemahaman","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Argumentasi & Diskusi","Kaidah Kebahasaan"]
   },
   "IPAS":{
-    "Kelas 3 SD / Fase B":["Panca Indra & Tubuh Hewan","Siklus Hidup Makhluk Hidup","Wujud Zat & Perubahannya","Energi di Sekitar Kita","Denah & Lingkungan Sekitar","Tradisi & Keragaman Budaya"],
-    "Kelas 4 SD / Fase B":["Tumbuhan & Fotosintesis","Gaya di Sekitar Kita","Perubahan Bentuk Energi","Sejarah Daerah & Keragaman Budaya","Kegiatan Ekonomi & Uang"],
-    "Kelas 5 SD / Fase C":["Cahaya, Bunyi & Sifatnya","Ekosistem & Rantai Makanan","Magnet & Listrik","Sistem Pernapasan & Pencernaan","Kondisi Geografis Indonesia"],
-    "Kelas 6 SD / Fase C":["Sistem Gerak & Saraf","Sejarah Kemerdekaan Indonesia","Bumi, Tata Surya & Rotasi","Energi Terbarukan & Lingkungan"],
-    "default":["Makhluk Hidup & Ekosistem","Zat, Gaya & Energi","Bumi & Lingkungan","Keragaman Budaya & Ekonomi"]
+    "Kelas 3 SD / Fase B":["Panca Indra & Tubuh Hewan","Siklus Hidup Makhluk Hidup","Wujud Zat & Perubahannya","Energi di Sekitar Kita","Denah & Lingkungan","Tradisi & Keragaman Budaya"],
+    "Kelas 4 SD / Fase B":["Tumbuhan & Fotosintesis","Gaya di Sekitar Kita","Perubahan Bentuk Energi","Sejarah Daerah & Keragaman","Kegiatan Ekonomi & Uang"],
+    "Kelas 5 SD / Fase C":["Cahaya, Bunyi & Sifatnya","Ekosistem & Rantai Makanan","Magnet & Listrik","Pernapasan & Pencernaan","Geografis Indonesia"],
+    "Kelas 6 SD / Fase C":["Sistem Gerak & Saraf","Sejarah Kemerdekaan Indonesia","Bumi, Tata Surya & Rotasi","Energi Terbarukan"],
+    "default":["Makhluk Hidup & Ekosistem","Zat, Gaya & Energi","Bumi & Lingkungan","Budaya & Ekonomi"]
   },
-  "IPA":{"default":["Hakikat Sains & Pengukuran","Zat, Wujud & Perubahannya","Suhu, Kalor & Pemuaian","Gaya, Gerak & Energi","Klasifikasi & Ekosistem","Sistem Tubuh Manusia","Listrik, Magnet & Teknologi"]},
-  "IPS":{"default":["Kondisi Geografis Indonesia","Interaksi Sosial & Lembaga","Kegiatan Ekonomi & Pasar","Perubahan Sosial & Globalisasi","Sejarah Indonesia"]},
-  "Pendidikan Pancasila":{"default":["Pancasila dalam Kehidupan Sehari-hari","Aturan, Hak & Kewajiban","Bhinneka Tunggal Ika & Keragaman","Gotong Royong & Musyawarah","NKRI & Cinta Tanah Air"]},
-  "Bahasa Inggris":{"default":["Greeting & Self Introduction","Daily Activities & Simple Present","Describing People, Things & Places","Narrative / Recount Text","Procedure Text & Short Functional Text"]},
-  "PJOK":{"default":["Gerak Lokomotor, Nonlokomotor & Manipulatif","Permainan Bola Besar & Bola Kecil","Kebugaran Jasmani","Senam Lantai & Gerak Berirama","Pola Hidup Sehat & P3K"]},
-  "Seni Budaya":{"default":["Unsur Rupa & Menggambar Ekspresif","Seni Musik & Pola Irama","Seni Tari Daerah","Seni Teater & Ekspresi","Karya Seni dari Bahan Alam/Daur Ulang"]},
-  "Informatika":{"default":["Berpikir Komputasional","Teknologi Informasi & Komunikasi","Sistem Komputer & Jaringan","Analisis Data Sederhana","Algoritma & Pemrograman Dasar","Etika & Keamanan Digital"]},
-  "Bahasa Arab":{"default":["Ta'aruf (Perkenalan)","Al-Adawatul Madrasiyyah (Alat Sekolah)","Al-Usrah (Keluarga)","Al-Mihnah (Profesi)","Al-A'mal Al-Yaumiyyah (Kegiatan Sehari-hari)"]},
-  "Akidah Akhlak":{"default":["Kalimat Tayyibah","Asmaul Husna","Rukun Iman","Adab kepada Orang Tua, Guru & Teman","Kisah Keteladanan Nabi & Rasul"]},
-  "Fikih":{"default":["Taharah (Wudu, Tayamum & Mandi)","Salat Fardu & Sunnah","Zakat, Infak & Sedekah","Puasa & Hikmahnya","Haji, Umrah & Kurban"]},
-  "Sejarah Kebudayaan Islam (SKI)":{"default":["Dakwah Nabi Muhammad saw. Periode Makkah","Hijrah & Periode Madinah","Khulafaur Rasyidin","Dinasti Umayyah & Abbasiyah","Wali Songo & Islam di Nusantara"]}
+  "IPA":{"default":["Hakikat Sains & Pengukuran","Zat & Perubahannya","Suhu, Kalor & Pemuaian","Gaya, Gerak & Energi","Ekosistem","Sistem Tubuh Manusia","Listrik & Magnet"]},
+  "IPS":{"default":["Geografis Indonesia","Interaksi Sosial","Kegiatan Ekonomi & Pasar","Globalisasi","Sejarah Indonesia"]},
+  "Pendidikan Pancasila":{"default":["Pancasila dalam Kehidupan","Aturan, Hak & Kewajiban","Bhinneka Tunggal Ika","Gotong Royong & Musyawarah","NKRI & Cinta Tanah Air"]},
+  "Bahasa Inggris":{"default":["Greeting & Self Introduction","Daily Activities & Simple Present","Describing People & Places","Narrative / Recount Text","Procedure Text"]},
+  "PJOK":{"default":["Gerak Lokomotor & Manipulatif","Permainan Bola Besar & Kecil","Kebugaran Jasmani","Senam Lantai & Berirama","Pola Hidup Sehat & P3K"]},
+  "Seni Budaya":{"default":["Unsur Rupa & Menggambar","Seni Musik & Pola Irama","Seni Tari Daerah","Seni Teater","Karya Bahan Alam/Daur Ulang"]},
+  "Informatika":{"default":["Berpikir Komputasional","TIK Dasar","Sistem Komputer & Jaringan","Analisis Data","Algoritma & Pemrograman","Keamanan Digital"]},
+  "Bahasa Arab":{"default":["Ta'aruf (Perkenalan)","Alat Sekolah","Keluarga (Al-Usrah)","Profesi (Al-Mihnah)","Kegiatan Sehari-hari"]},
+  "Akidah Akhlak":{"default":["Kalimat Tayyibah","Asmaul Husna","Rukun Iman","Adab kepada Orang Tua & Guru","Kisah Teladan Nabi"]},
+  "Fikih":{"default":["Taharah (Wudu & Tayamum)","Salat Fardu & Sunnah","Zakat, Infak & Sedekah","Puasa Ramadan","Haji, Umrah & Kurban"]},
+  "Sejarah Kebudayaan Islam (SKI)":{"default":["Dakwah Periode Makkah","Hijrah & Periode Madinah","Khulafaur Rasyidin","Umayyah & Abbasiyah","Wali Songo & Islam Nusantara"]}
 };
 
 function fillSelect(id,items,manualLabel,selected=""){
   const el=$(id);
-  el.innerHTML=items.map(v=>`<option value="${v.replace(/"/g,'&quot;')}">${v}</option>`).join("")
+  el.innerHTML=items.map(v=>`<option value="${String(v).replace(/"/g,'&quot;')}">${v}</option>`).join("")
     +(manualLabel?`<option value="${MAN}">${manualLabel}</option>`:"");
   if(selected&&items.includes(selected))el.value=selected;
 }
@@ -303,12 +339,13 @@ function setField(prefix,val){
   if([...sel.options].some(o=>o.value===val)){sel.value=val;$(prefix+"Man").classList.add("hidden")}
   else{sel.value=MAN;$(prefix+"Man").value=val;$(prefix+"Man").classList.remove("hidden")}
 }
-function loadTopicOptions(p){
+function loadTopicOptions(p,selectedTopic=""){
   const grade=getField(p+"Grade"),subj=getField(p+"Subj");
   const bySubj=TOPICS[subj];
   const list=bySubj?(bySubj[grade]||bySubj.default||[]):["Pengenalan Konsep Dasar","Latihan & Penerapan Kontekstual","Proyek / Studi Kasus"];
   fillSelect(p+"TopicSel",list,"＋ Tulis topik manual...");
-  toggleManual(p+"Topic");
+  if(selectedTopic)setField(p+"Topic",selectedTopic);
+  else toggleManual(p+"Topic");
 }
 function onGradeChange(p){
   toggleManual(p+"Grade");
@@ -323,9 +360,10 @@ function onGradeChange(p){
 }
 function onSubjChange(p){toggleManual(p+"Subj");loadTopicOptions(p)}
 function initDropdowns(){
-  fillSelect("pGrade",CLASSES,"");
-  fillSelect("pSubj",SUBJECTS,"");
+  fillSelect("pGradeSel",CLASSES,"＋ Tulis kelas / fase manual...","Kelas 3 SD / Fase B");
+  fillSelect("pSubjSel",SUBJECTS,"＋ Tulis mapel manual...","PAI & Budi Pekerti");
   fillSelect("paTimeSel",TIMES,"＋ Tulis alokasi waktu manual...");
+  fillSelect("sqCountSel",COUNTS,"＋ Tulis jumlah manual (bebas)...","10");
   ["pa","sq"].forEach(p=>{
     fillSelect(p+"GradeSel",CLASSES,"＋ Tulis kelas / fase manual...","Kelas 3 SD / Fase B");
     fillSelect(p+"SubjSel",SUBJECTS,"＋ Tulis mapel manual...","PAI & Budi Pekerti");
@@ -336,79 +374,91 @@ function initDropdowns(){
 // ===== EKSPOR WORD, EXCEL, PPT =====
 function safeName(t){return (t||"GURU_PINTAR_AI").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60)}
 function escHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}h1{font-size:14pt;color:#176b55;border-bottom:1.5pt solid #176b55;padding-bottom:4pt}pre{font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap;margin:0}</style></head><body><h1>${escHtml(title)}</h1><pre>${escHtml(text)}</pre></body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  toast("File Word (.doc) diunduh!");
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) diunduh!");
 }
-
 function exportExcel(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
-  if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba 2 detik lagi.");
-  const rows=[[title],["Dibuat dengan GURU PINTAR AI"],[],["No","Bagian / Isi"]];
-  let idx=1;
-  text.split("\n").forEach(line=>{
-    const clean=line.trim();
-    if(!clean)return;
-    const parts=clean.split("|").map(p=>p.trim());
-    if(parts.length>1)rows.push(parts);
-    else rows.push([idx++,clean]);
-  });
-  const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws["!cols"]=[{wch:8},{wch:75},{wch:18},{wch:18}];
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,"Guru Pintar AI");
-  XLSX.writeFile(wb,safeName(title)+".xlsx");
+  if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba lagi.");
+  const rows=[[title],["Dibuat dengan GURU PINTAR AI"],[],["No","Bagian / Isi"]];let idx=1;
+  text.split("\n").forEach(line=>{const c=line.trim();if(!c)return;const p=c.split("|").map(x=>x.trim());rows.push(p.length>1?p:[idx++,c])});
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:8},{wch:75},{wch:18},{wch:18}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Guru Pintar AI");XLSX.writeFile(wb,safeName(title)+".xlsx");
   toast("File Excel (.xlsx) diunduh!");
 }
-
 function exportPPT(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
-  if(typeof PptxGenJS==="undefined")return toast("Library PowerPoint sedang dimuat, coba 2 detik lagi.");
-  const pptx=new PptxGenJS();
-  pptx.layout="LAYOUT_16x9";
-  pptx.title=title;
-  const s1=pptx.addSlide();
-  s1.background={color:"176B55"};
+  if(typeof PptxGenJS==="undefined")return toast("Library PowerPoint sedang dimuat, coba lagi.");
+  const pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";pptx.title=title;
+  const s1=pptx.addSlide();s1.background={color:"176B55"};
   s1.addText("GURU PINTAR AI",{x:0.7,y:1.0,w:8.6,h:0.4,fontSize:14,bold:true,color:"A7F3D0"});
   s1.addText(title,{x:0.7,y:1.6,w:8.6,h:1.6,fontSize:28,bold:true,color:"FFFFFF"});
   s1.addText(`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"}`,{x:0.7,y:3.5,w:8.6,h:0.5,fontSize:15,color:"E2E8F0"});
-  const lines=text.split("\n").map(l=>l.trim()).filter(Boolean);
-  const sections=[];let cur={h:"Ringkasan",b:[]};
-  lines.forEach(l=>{
-    if(/^[A-Z]\.\s+/.test(l)){if(cur.b.length)sections.push(cur);cur={h:l,b:[]}}
-    else cur.b.push(l);
-  });
+  const lines=text.split("\n").map(l=>l.trim()).filter(Boolean),sections=[];let cur={h:"Ringkasan",b:[]};
+  lines.forEach(l=>{if(/^[A-Z]\.\s+/.test(l)){if(cur.b.length)sections.push(cur);cur={h:l,b:[]}}else cur.b.push(l)});
   if(cur.b.length)sections.push(cur);
-  sections.forEach(sec=>{
-    for(let i=0;i<sec.b.length;i+=9){
-      const chunk=sec.b.slice(i,i+9);
-      const sl=pptx.addSlide();
-      sl.background={color:"F8FAFC"};
-      sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});
-      sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:20,bold:true,color:"176B55"});
-      sl.addText(chunk.join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:14,color:"172033",valign:"top",lineSpacingMultiple:1.25});
-    }
-  });
-  pptx.writeFile({fileName:safeName(title)+".pptx"});
-  toast("File PowerPoint (.pptx) diunduh!");
+  sections.forEach(sec=>{for(let i=0;i<sec.b.length;i+=9){const sl=pptx.addSlide();sl.background={color:"F8FAFC"};sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:20,bold:true,color:"176B55"});sl.addText(sec.b.slice(i,i+9).join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:14,color:"172033",valign:"top",lineSpacingMultiple:1.25})}});
+  pptx.writeFile({fileName:safeName(title)+".pptx"});toast("File PowerPoint (.pptx) diunduh!");
+}
+
+// ===== AI EDGE FUNCTION =====
+async function callAIEngine(payload){
+  const {data,error}=await db.functions.invoke("guru-ai",{body:payload});
+  if(error)throw error;
+  return data?.text||null;
+}
+
+// ===== AI FOTO MATERI =====
+let fotoBase64="",fotoMime="image/jpeg";
+function handleImageUpload(ev){
+  const file=ev.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1280,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL("image/jpeg",0.82);
+      fotoBase64=dataUrl.split(",")[1];fotoMime="image/jpeg";
+      $("ftPreview").src=dataUrl;$("ftPreview").classList.remove("hidden");
+      toast("Foto siap diproses (sudah dikompres otomatis).");
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearFoto(){fotoBase64="";$("ftFile").value="";$("ftPreview").classList.add("hidden");$("ftNote").value="";$("ftTitle").value="";$("ftOut").value="";editId.materi_lkpd=null}
+async function processFotoAI(){
+  if(!fotoBase64)return toast("Pilih atau ambil foto materi terlebih dahulu.");
+  const mode=$("ftMode").value,note=$("ftNote").value.trim(),btn=$("ftBtn");
+  btn.disabled=true;btn.textContent="Memproses AI...";
+  try{
+    const labelMap={transcribe:"Ketik Ulang Rapi",solve:"Pembahasan & Jawaban",summarize:"Rangkuman Materi",quiz:"Soal Latihan dari Foto"};
+    const out=await callAIEngine({task:"photo",mode,note,imageBase64:fotoBase64,mimeType:fotoMime,profile:prof});
+    if(!out)throw new Error("Respons AI kosong.");
+    editId.materi_lkpd=null;$("ftTitle").value=`${labelMap[mode]} — ${new Date().toLocaleDateString("id-ID")}`;
+    $("ftOut").value=out;toast("Foto berhasil diolah AI!");
+  }catch(x){
+    toast("Edge Function guru-ai belum aktif.");
+    $("ftOut").value=`[Info] Edge Function "guru-ai" belum ter-deploy di Supabase atau GEMINI_API_KEY belum diisi.\nDetail: ${x.message}\n\nSetelah Edge Function guru-ai di-deploy, tombol ini otomatis mengetik ulang dan mengolah foto memakai Gemini gratis.`;
+  }finally{btn.disabled=false;btn.textContent="Proses Foto dengan AI"}
 }
 
 // ===== AUTH & SUPABASE =====
-let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka"},docs=[],editId={modul_ajar:null,soal_evaluasi:null};
+let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka"},docs=[],editId={modul_ajar:null,soal_evaluasi:null,materi_lkpd:null};
 const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2800)};
 const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
 const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
-const go=t=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));["beranda","perangkat","soal","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs();prefill()};
+const go=t=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));["beranda","perangkat","soal","foto","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs()};
 const pKey=()=>user?"gpai_"+user.id:"gpai_g";
-async function callAIEngine(payload){return null}
 
 async function register(){
   const n=$("fullName").value.trim(),e=$("registerEmail").value.trim(),pw=$("registerPassword").value;
@@ -438,8 +488,8 @@ async function loadProfile(){
   let lp={};try{lp=JSON.parse(localStorage.getItem(pKey())||"{}")}catch{}
   const {data}=await db.from("profiles").select("id,full_name,school_name,education_level").eq("id",user.id).maybeSingle();
   prof={full_name:data?.full_name||user.user_metadata?.full_name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"Kelas 3 SD / Fase B",subject:lp.subject||"PAI & Budi Pekerti",curriculum:lp.curriculum||"Kurikulum Merdeka"};
-  $("pName").value=prof.full_name;$("pSchool").value=prof.school_name;$("pLevel").value=prof.education_level;$("pGrade").value=prof.grade;$("pSubj").value=prof.subject;$("pCurr").value=prof.curriculum;
-  updStats();
+  $("pName").value=prof.full_name;$("pSchool").value=prof.school_name;$("pLevel").value=prof.education_level;$("pCurr").value=prof.curriculum;
+  setField("pGrade",prof.grade);setField("pSubj",prof.subject);updStats();
 }
 function updStats(){
   $("welcome").textContent="Halo, "+prof.full_name;
@@ -449,16 +499,12 @@ function updStats(){
   $("stSubj").textContent=prof.subject||"Belum diatur";
 }
 function prefill(){
-  ["pa","sq"].forEach(p=>{
-    if(prof.grade)setField(p+"Grade",prof.grade);
-    if(prof.subject)setField(p+"Subj",prof.subject);
-    loadTopicOptions(p);
-  });
+  ["pa","sq"].forEach(p=>{if(prof.grade)setField(p+"Grade",prof.grade);if(prof.subject)setField(p+"Subj",prof.subject);loadTopicOptions(p)});
 }
 async function saveProfile(){
   const b=$("saveProfBtn");b.disabled=true;
   const full_name=$("pName").value.trim(),school_name=$("pSchool").value.trim(),education_level=$("pLevel").value;
-  const grade=$("pGrade").value,subject=$("pSubj").value,curriculum=$("pCurr").value;
+  const grade=getField("pGrade"),subject=getField("pSubj"),curriculum=$("pCurr").value;
   try{
     const {error}=await db.from("profiles").upsert({id:user.id,full_name,school_name,education_level},{onConflict:"id"});
     if(error)throw error;
@@ -467,31 +513,54 @@ async function saveProfile(){
     msg("profMsg","Profil Mengajar berhasil disimpan!","ok");toast("Profil tersimpan");
   }catch(x){msg("profMsg","Gagal menyimpan: "+x.message,"err")}finally{b.disabled=false}
 }
-function genPA(){
+function clearPA(){$("paTitle").value="";$("paOut").value="";$("paObj").value="";editId.modul_ajar=null}
+function clearSQ(){$("sqTitle").value="";$("sqOut").value="";$("sqInd").value="";editId.soal_evaluasi=null}
+
+async function genPA(){
   const k=$("paType").value,tm=getField("paTime")||"2 x 35 menit",s=getField("paSubj")||"[Mapel]",g=getField("paGrade")||"[Kelas/Fase]",tp=getField("paTopic")||"[Topik]",m=$("paMethod").value;
   const ob=$("paObj").value.trim()||`Peserta didik memahami konsep dan penerapan "${tp}".`;
   const sc=prof.school_name||"[Nama Sekolah]",gr=prof.full_name||"[Nama Guru]",tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  const btn=$("paGenBtn");btn.disabled=true;btn.textContent="Menyusun...";
   editId.modul_ajar=null;$("paTitle").value=`${k} — ${s} (${g} • ${tp})`;
+  try{
+    const aiText=await callAIEngine({task:"perangkat",docType:k,time:tm,subject:s,grade:g,topic:tp,method:m,objective:ob,profile:prof});
+    if(aiText){$("paOut").value=aiText;toast("Perangkat Ajar dibuat oleh AI!");return}
+  }catch(_){}
+  finally{btn.disabled=false;btn.textContent="Susun Perangkat Ajar"}
   $("paOut").value=`${k.toUpperCase()} (${prof.curriculum})\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri Pokok      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah melihat atau mengalami contoh "${tp}"?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nC. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m}:\n   - Orientasi masalah terkait "${tp}"\n   - Diskusi kelompok & pengerjaan LKPD\n   - Presentasi & tanggapan\n   - Penguatan konsep oleh guru\n3. Penutup (±10 menit): Refleksi, kesimpulan, umpan balik, doa.\n\nD. ASESMEN\n- Awal: Tanya jawab lisan.\n- Proses: Observasi diskusi & LKPD.\n- Akhir: 2–3 soal evaluasi singkat.\n\nE. PENGAYAAN & REMEDIAL\n- Pengayaan: Studi kasus lanjutan.\n- Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})`;
-  toast("Draf Perangkat Ajar siap diedit!");
+  toast("Draf template siap diedit!");
 }
-function genSoal(){
-  const s=getField("sqSubj")||"[Mapel]",g=getField("sqGrade")||"[Kelas/Fase]",tp=getField("sqTopic")||"[Topik]",k=$("sqKind").value,n=parseInt($("sqCount").value,10)||10,lv=$("sqLvl").value;
+
+async function genSoal(){
+  const s=getField("sqSubj")||"[Mapel]",g=getField("sqGrade")||"[Kelas/Fase]",tp=getField("sqTopic")||"[Topik]",k=$("sqKind").value,lv=$("sqLvl").value,ind=$("sqInd").value.trim();
+  const n=Math.max(1,parseInt(getField("sqCount"),10)||10);
+  const btn=$("sqGenBtn");btn.disabled=true;btn.textContent="Menyusun...";
+  editId.soal_evaluasi=null;$("sqTitle").value=`Kisi-kisi & Soal — ${s} (${g} • ${tp} • ${n} soal)`;
+  try{
+    const aiText=await callAIEngine({task:"soal",subject:s,grade:g,topic:tp,kind:k,count:n,level:lv,indicator:ind,profile:prof});
+    if(aiText){$("sqOut").value=aiText;toast("Soal & kisi-kisi dibuat oleh AI!");return}
+  }catch(_){}
+  finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
   const cogs=lv.includes("Mudah")?["C1","C2"]:lv.includes("Sedang")?["C3"]:lv.includes("HOTS")?["C4","C5","C6"]:["C2","C3","C4"];
   const L=[`KISI-KISI, NASKAH SOAL & KUNCI JAWABAN`,`Sekolah: ${prof.school_name||"-"} | Mapel: ${s} | Kelas: ${g}`,`Topik: ${tp} | Jenis: ${k} (${n} soal) | Level: ${lv}`,`Penyusun: ${prof.full_name||"-"}`,``,`A. KISI-KISI`];
   const items=[];
-  for(let i=1;i<=n;i++){const cg=cogs[(i-1)%cogs.length],b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";const ind=i===1?`Konsep dasar ${tp}`:i%3===0?`Analisis kasus ${tp}`:`Penerapan ${tp}`;L.push(`${i}. [${cg}|${b}] ${ind}`);items.push({i,cg,b,ind})}
-  L.push(``,`B. NASKAH SOAL`);items.forEach(x=>{L.push(`${x.i}. [${x.cg}] (${x.ind}) Tulis soal di sini...`);if(x.b==="PG")L.push(`   A. ...  B. ...  C. ...  D. ...`);L.push(``)});
+  for(let i=1;i<=n;i++){const cg=cogs[(i-1)%cogs.length],b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";const idt=i===1?`Konsep dasar ${tp}`:i%3===0?`Analisis kasus ${tp}`:`Penerapan ${tp}`;L.push(`${i}. [${cg}|${b}] ${idt}`);items.push({i,cg,b,idt})}
+  L.push(``,`B. NASKAH SOAL`);items.forEach(x=>{L.push(`${x.i}. [${x.cg}] (${x.idt}) Tulis soal di sini...`);if(x.b==="PG")L.push(`   A. ...  B. ...  C. ...  D. ...`);L.push(``)});
   L.push(`C. KUNCI JAWABAN & SKOR`);items.forEach(x=>L.push(x.b==="PG"?`${x.i}. Kunci: [A/B/C/D] (Skor 1)`:`${x.i}. Poin jawaban benar: [...] (Skor maks 4)`));
   L.push(``,`Nilai Akhir = (Total Skor / Skor Maksimal) x 100`);
-  editId.soal_evaluasi=null;$("sqTitle").value=`Kisi-kisi & Soal — ${s} (${g} • ${tp})`;$("sqOut").value=L.join("\n");toast("Kisi-kisi & draf soal siap diedit!");
+  $("sqOut").value=L.join("\n");toast(`Draf ${n} soal siap diedit!`);
 }
+
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
 function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");$("printArea").textContent=t;document.title=$(tid).value||"GURU PINTAR AI";window.print();document.title="GURU PINTAR AI"}
+
 async function saveDoc(type){
-  if(!user)return;const pa=type==="modul_ajar",title=$(pa?"paTitle":"sqTitle").value.trim(),text=$(pa?"paOut":"sqOut").value;
+  if(!user)return;
+  const map={modul_ajar:["paTitle","paOut","pa"],soal_evaluasi:["sqTitle","sqOut","sq"],materi_lkpd:["ftTitle","ftOut",null]};
+  const [tid,oid,p]=map[type];
+  const title=$(tid).value.trim(),text=$(oid).value;
   if(!title||!text.trim())return toast("Isi judul dan dokumen dulu.");
-  const payload={title,doc_type:type,content:{text,subject:getField(pa?"paSubj":"sqSubj"),grade:getField(pa?"paGrade":"sqGrade"),curriculum:prof.curriculum}};
+  const payload={title,doc_type:type,content:{text,subject:p?getField(p+"Subj"):"",grade:p?getField(p+"Grade"):"",topic:p?getField(p+"Topic"):"",curriculum:prof.curriculum}};
   try{
     if(editId[type]){const {error}=await db.from("documents").update(payload).eq("id",editId[type]).eq("user_id",user.id);if(error)throw error}
     else{const {data,error}=await db.from("documents").insert({...payload,user_id:user.id}).select("id").single();if(error)throw error;editId[type]=data.id}
@@ -506,12 +575,14 @@ function renderDocs(){
   const q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value;
   const list=docs.filter(d=>(f==="all"||d.doc_type===f)&&(!q||(d.title||"").toLowerCase().includes(q)));
   if(!list.length){$("docList").innerHTML=`<div class="msg">Belum ada dokumen tersimpan.</div>`;return}
-  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${d.doc_type==="soal_evaluasi"?"Soal & Kisi-kisi":"Perangkat Ajar"} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
+  const lbl=t=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":"Perangkat Ajar";
+  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${lbl(d.doc_type)} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
 }
 function openDoc(id){
   const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
-  if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq");$("sqOut").value=t;go("soal")}
-  else{editId.modul_ajar=id;$("paTitle").value=d.title;setField("paGrade",c.grade);setField("paSubj",c.subject);loadTopicOptions("pa");$("paOut").value=t;go("perangkat")}
+  if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq",c.topic||"");$("sqOut").value=t;go("soal")}
+  else if(d.doc_type==="materi_lkpd"){editId.materi_lkpd=id;$("ftTitle").value=d.title;$("ftOut").value=t;go("foto")}
+  else{editId.modul_ajar=id;$("paTitle").value=d.title;setField("paGrade",c.grade);setField("paSubj",c.subject);loadTopicOptions("pa",c.topic||"");$("paOut").value=t;go("perangkat")}
 }
 async function delDoc(id){
   const d=docs.find(x=>x.id===id);if(!d||!confirm(`Hapus "${d.title}"?`))return;
