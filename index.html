@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GURU PINTAR AI</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
 <style>
 :root{--p:#176b55;--pd:#10503f;--ps:#e6f4ef;--bg:#f1f5f9;--bd:#e2e8f0;--t:#172033;--m:#64748b;--err:#b91c1c}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
@@ -19,10 +21,11 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(23,107,85,.12)}
 .manual-in{margin-top:6px;background:#f8fafc;border-style:dashed;border-color:var(--p)}
 textarea{min-height:85px;resize:vertical}
-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 14px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
 button:hover{background:var(--pd)}button:disabled{opacity:.6;cursor:wait}
 button.full{width:100%;margin-top:14px;padding:12px}
 button.sec{background:#e2e8f0;color:var(--t)}button.out{background:#fff;color:var(--p);border:1px solid var(--p)}
+button.docw{background:#1d4ed8}button.xls{background:#15803d}button.ppt{background:#c2410c}
 button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-size:13px}
 .switch{text-align:center;margin-top:14px;font-size:14px;color:var(--m)}.switch a{color:var(--p);font-weight:700;cursor:pointer}
 .msg{margin-top:12px;padding:10px 13px;border-radius:8px;background:#f1f5f9;border:1px solid var(--bd);font-size:13.5px}
@@ -39,7 +42,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
 .stat{background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px}
 .stat small{color:var(--m)}.stat div{font-size:20px;font-weight:700;color:var(--p);margin-top:4px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .outbox{min-height:330px;font-family:"Courier New",Consolas,monospace;font-size:13.5px;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
 .doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
@@ -90,7 +93,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
     <section id="t-beranda">
       <div class="panel">
         <h2>Ruang Kerja Guru</h2>
-        <p class="sub">Fokus pada 2 pekerjaan utama: <b>Perangkat Ajar</b> dan <b>Soal &amp; Kisi-kisi</b>. Semua tersimpan aman per akun (Supabase RLS).</p>
+        <p class="sub">Fokus pada 2 pekerjaan utama: <b>Perangkat Ajar</b> dan <b>Soal &amp; Kisi-kisi</b>. Bisa diunduh ke <b>Word, Excel, PowerPoint, &amp; PDF</b>.</p>
         <div class="g3">
           <div class="stat"><small>Dokumen Tersimpan</small><div id="stDocs">0</div></div>
           <div class="stat"><small>Jenjang / Fase</small><div id="stLevel" style="font-size:16px">Belum diatur</div></div>
@@ -103,9 +106,9 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         </div>
       </div>
       <div class="g3">
-        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Pilih kelas, mapel &amp; topik langsung klik (atau tulis manual).</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Kisi-kisi, naskah soal PG/uraian, kunci jawaban &amp; rubrik.</p><button class="sm" onclick="go('soal')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>Dokumen Saya</h3><p class="sub">Arsip pribadi guru yang dilindungi Supabase RLS.</p><button class="sm out" onclick="go('dokumen')">Lihat</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Pilih kelas, mapel &amp; topik langsung klik (atau manual).</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Unduh siap edit ke Word, Excel, PPT, atau PDF.</p><button class="sm" onclick="go('soal')">Buka</button></div>
+        <div class="card"><span class="badge">Aktif</span><h3>Dokumen Saya</h3><p class="sub">Arsip pribadi guru (aman dengan Supabase RLS).</p><button class="sm out" onclick="go('dokumen')">Lihat</button></div>
       </div>
     </section>
 
@@ -130,8 +133,11 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         <label>Isi Dokumen</label><textarea id="paOut" class="outbox" placeholder="Hasil draf akan tampil di sini..."></textarea>
         <div class="row">
           <button onclick="saveDoc('modul_ajar')">Simpan ke Dokumen Saya</button>
-          <button class="out" onclick="copyBox('paOut')">Salin Teks</button>
-          <button class="sec" onclick="printBox('paTitle','paOut')">Cetak / Simpan PDF</button>
+          <button class="out" onclick="copyBox('paOut')">Salin</button>
+          <button class="docw" onclick="exportWord('paTitle','paOut')">Word (.doc)</button>
+          <button class="xls" onclick="exportExcel('paTitle','paOut')">Excel (.xlsx)</button>
+          <button class="ppt" onclick="exportPPT('paTitle','paOut')">PPT (.pptx)</button>
+          <button class="sec" onclick="printBox('paTitle','paOut')">PDF / Cetak</button>
         </div>
       </div>
     </section>
@@ -157,8 +163,11 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         <label>Isi Dokumen</label><textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..."></textarea>
         <div class="row">
           <button onclick="saveDoc('soal_evaluasi')">Simpan ke Dokumen Saya</button>
-          <button class="out" onclick="copyBox('sqOut')">Salin Teks</button>
-          <button class="sec" onclick="printBox('sqTitle','sqOut')">Cetak / Simpan PDF</button>
+          <button class="out" onclick="copyBox('sqOut')">Salin</button>
+          <button class="docw" onclick="exportWord('sqTitle','sqOut')">Word (.doc)</button>
+          <button class="xls" onclick="exportExcel('sqTitle','sqOut')">Excel (.xlsx)</button>
+          <button class="ppt" onclick="exportPPT('sqTitle','sqOut')">PPT (.pptx)</button>
+          <button class="sec" onclick="printBox('sqTitle','sqOut')">PDF / Cetak</button>
         </div>
       </div>
     </section>
@@ -177,7 +186,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
     <section id="t-profil" class="hidden">
       <div class="panel">
         <h2>Profil Mengajar Guru</h2>
-        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat agar pilihan dropdown langsung sesuai.</p>
+        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat agar dropdown otomatis sesuai.</p>
         <div class="g2">
           <div><label>Nama Lengkap &amp; Gelar</label><input id="pName"></div>
           <div><label>Nama Sekolah / Madrasah</label><input id="pSchool"></div>
@@ -220,39 +229,59 @@ const TIMES=[
 ];
 const TOPICS={
   "PAI & Budi Pekerti":{
-    "Kelas 1 SD / Fase A":["Rukun Islam & Syahadat","Mengenal Huruf Hijaiyah","Bersuci (Wudu & Tayamum)","Kisah Nabi Adam a.s. & Nabi Muhammad saw.","Perilaku Kasih Sayang & Sopan Santun"],
-    "Kelas 2 SD / Fase A":["Surah An-Nas & Al-Falaq","Asmaul Husna (Al-Hafiz, Al-Wali)","Azan, Iqamah & Salat Fardu","Akhlak kepada Orang Tua & Guru","Kisah Nabi Nuh a.s. & Nabi Ibrahim a.s."],
+    "Kelas 1 SD / Fase A":["Rukun Islam & Syahadat","Mengenal Huruf Hijaiyah","Bersuci (Wudu & Tayamum)","Kisah Nabi Adam a.s. & Muhammad saw.","Kasih Sayang & Sopan Santun"],
+    "Kelas 2 SD / Fase A":["Surah An-Nas & Al-Falaq","Asmaul Husna (Al-Hafiz, Al-Wali)","Azan, Iqamah & Salat Fardu","Akhlak kepada Orang Tua & Guru","Kisah Nabi Nuh a.s. & Ibrahim a.s."],
     "Kelas 3 SD / Fase B":["Surah Al-Ma'un / Al-Kausar","Asmaul Husna (Al-Kabir, Al-Adhim)","Berbakti kepada Orang Tua & Hormat Guru","Salat Rawatib / Zikir & Doa Sesudah Salat","Puasa Ramadan & Hikmahnya","Kisah Masa Kecil Nabi Muhammad saw."],
-    "Kelas 4 SD / Fase B":["Surah Al-Hujurat ayat 13 (Keragaman)","Asmaul Husna (Al-Malik, Al-Aziz, Al-Quddus)","Tanda-Tanda Balig","Kisah Hijrah Nabi Muhammad saw. ke Madinah","Salat Jumat, Duha & Tahajud"],
-    "Kelas 5 SD / Fase C":["Surah Al-Ma'un & Menyayangi Anak Yatim","Asmaul Husna (Al-Qawiyyu, Al-Qayyum)","Hidup Damai dengan Saling Menghargai","Zakat, Infak & Sedekah","Kisah Fathu Makkah & Haji Wada"],
+    "Kelas 4 SD / Fase B":["Surah Al-Hujurat ayat 13 (Keragaman)","Asmaul Husna (Al-Malik, Al-Aziz, Al-Quddus)","Tanda-Tanda Balig","Kisah Hijrah ke Madinah","Salat Jumat, Duha & Tahajud"],
+    "Kelas 5 SD / Fase C":["Surah Al-Ma'un & Anak Yatim","Asmaul Husna (Al-Qawiyyu, Al-Qayyum)","Saling Menghargai & Keragaman","Zakat, Infak & Sedekah","Fathu Makkah & Haji Wada"],
     "Kelas 6 SD / Fase C":["Surah Ad-Duha","Asmaul Husna (Al-Ghaffar, Al-Afuww)","Qada dan Qadar","Halal dan Haram","Jasa Khulafaur Rasyidin"],
-    "default":["Al-Qur'an & Hadis Pilihan","Akidah & Asmaul Husna","Akhlak Mulia & Adab Sehari-hari","Fikih Ibadah (Salat, Puasa, Zakat)","Sejarah Peradaban & Kisah Teladan Nabi"]
+    "Kelas 7 SMP / Fase D":["Al-Qur'an & Sunnah Pedoman Hidup","Asmaul Husna & Meneladani Sifat Allah","Salat & Zikir Mencegah Perbuatan Keji","Sujud Syukur, Sahwi & Tilawah","Bani Umayyah di Damaskus"],
+    "Kelas 8 SMP / Fase D":["Iman kepada Kitab Allah","Amanah, Jujur & Integritas","Salat Gerhana, Istiska & Jenazah","Masa Keemasan Bani Abbasiyah","Toleransi & Menghindari Pergaulan Bebas"],
+    "Kelas 9 SMP / Fase D":["Iman kepada Hari Akhir","Qada & Qadar dalam Kehidupan","Etika Pergaulan & Berbakti","Kurban & Akikah","Sejarah Peradaban Islam di Nusantara"],
+    "Kelas 10 SMA/SMK / Fase E":["Kompetisi dalam Kebaikan & Etos Kerja","Syabul Iman (Cabang Keimanan)","Menghindari Foya-foya, Riya & Takabur","Asuransi, Bank & Koperasi Syariah","Masuknya Islam ke Indonesia"],
+    "Kelas 11 SMA/SMK / Fase F":["Berpikir Kritis & Mencintai Iptek","Bukti Beriman: Menepati Janji & Menjaga Lisan","Peran Ulama & Penyebar Islam Nusantara","Pernikahan dalam Islam","Peradaban Islam Masa Modern"],
+    "Kelas 12 SMA/SMK / Fase F":["Sabar dalam Menghadapi Musibah","Cinta Tanah Air & Moderasi Beragama","Kewarisan (Mawaris) dalam Islam","Perkembangan Islam di Dunia"],
+    "default":["Al-Qur'an & Hadis Pilihan","Akidah & Asmaul Husna","Akhlak Mulia & Adab Sehari-hari","Fikih Ibadah","Sejarah & Kisah Teladan Nabi"]
   },
   "Matematika":{
-    "Kelas 3 SD / Fase B":["Bilangan Cacah sampai 1.000","Penjumlahan & Pengurangan Bersusun","Perkalian & Pembagian Dasar","Pengukuran Panjang & Berat","Bangun Datar & Unsur-unsurnya","Penyajian Data Sederhana (Tabel/Piktogram)"],
-    "Kelas 7 SMP / Fase D":["Bilangan Bulat & Operasinya","Bilangan Rasional & Pecahan","Rasio & Proporsi","Bentuk Aljabar","Persamaan & Pertidaksamaan Linear","Garis & Sudut","Bangun Datar & Statistika"],
-    "default":["Bilangan & Operasi Hitung","Aljabar & Pola Bilangan","Pengukuran & Geometri","Analisis Data & Peluang"]
+    "Kelas 1 SD / Fase A":["Bilangan 1–20","Penjumlahan & Pengurangan Sederhana","Bentuk Bangun Datar","Pengukuran Panjang Tidak Baku"],
+    "Kelas 2 SD / Fase A":["Bilangan sampai 100","Penjumlahan & Pengurangan","Waktu & Jam","Bangun Datar & Pola"],
+    "Kelas 3 SD / Fase B":["Bilangan Cacah sampai 1.000","Penjumlahan & Pengurangan Bersusun","Perkalian & Pembagian Dasar","Pengukuran Panjang & Berat","Bangun Datar & Keliling","Tabel & Piktogram"],
+    "Kelas 4 SD / Fase B":["Bilangan Cacah sampai 10.000","Pecahan Sederhana & Desimal","Pola Gambar & Pola Bilangan","Luas & Volume Sederhana","Diagram Batang"],
+    "Kelas 5 SD / Fase C":["Bilangan Cacah sampai 100.000","KPK & FPB","Operasi Pecahan","Keliling & Luas Bangun Datar","Sudut & Data"],
+    "Kelas 6 SD / Fase C":["Pecahan & Desimal Lanjutan","Rasio & Perbandingan","Kubus, Balok & Visualisasi Spasial","Peluang Sederhana"],
+    "Kelas 7 SMP / Fase D":["Bilangan Bulat & Operasinya","Bilangan Rasional & Pecahan","Rasio & Proporsi","Bentuk Aljabar","Persamaan Linear Satu Variabel","Garis, Sudut & Bangun Datar"],
+    "Kelas 8 SMP / Fase D":["Bilangan Berpangkat & Akar","Teorema Pythagoras","Persamaan Linear & SPLDV","Relasi & Fungsi","Statistika Dasar"],
+    "Kelas 9 SMP / Fase D":["SPLDV Lanjutan","Bangun Ruang (Tabung, Kerucut, Bola)","Transformasi Geometri","Peluang & Pengambilan Sampel"],
+    "default":["Bilangan & Operasi Hitung","Aljabar & Persamaan","Pengukuran & Geometri","Analisis Data & Peluang"]
   },
   "Bahasa Indonesia":{
-    "Kelas 3 SD / Fase B":["Ide Pokok & Gagasan Pendukung","Menulis Kalimat Efektif & Tanda Baca","Teks Cerita & Tokoh Watak","Menulis Pengalaman & Puisi Anak","Wawancara Sederhana"],
-    "default":["Membaca Pemahaman & Ide Pokok","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Menulis Paragraf & Kaidah Kebahasaan","Presentasi & Diskusi"]
+    "Kelas 1 SD / Fase A":["Mengenal Huruf & Suku Kata","Membaca & Menulis Kata Sederhana","Kalimat Perkenalan & Sopan Santun"],
+    "Kelas 2 SD / Fase A":["Mengenal Perasaan & Kalimat Berita","Teks Cerita Pendek & Tanda Titik/Tanya","Menulis Pengalaman Sederhana"],
+    "Kelas 3 SD / Fase B":["Ide Pokok & Gagasan Pendukung","Kalimat Efektif & Tanda Baca","Teks Cerita, Tokoh & Watak","Puisi Anak & Menulis Pengalaman","Wawancara Sederhana"],
+    "Kelas 4 SD / Fase B":["Kalimat Transitif & Intransitif","Teks Deskripsi & Petunjuk","Ide Pokok Paragraf","Menulis Surat / Laporan Pengamatan"],
+    "Kelas 5 SD / Fase C":["Kata Sifat, Sinonim & Antonim","Teks Fiksi & Nonfiksi","Surat Pribadi & Eksplanasi","Ringkasan & Presentasi"],
+    "Kelas 6 SD / Fase C":["Teks Biografi & Kisah Inspiratif","Kalimat Langsung & Tidak Langsung","Teks Argumentasi & Pidato","Laporan Hasil Pengamatan"],
+    "default":["Membaca Pemahaman & Ide Pokok","Teks Narasi & Deskripsi","Teks Prosedur & Eksplanasi","Teks Argumentasi & Diskusi","Kaidah Kebahasaan & Ejaan"]
   },
   "IPAS":{
-    "Kelas 3 SD / Fase B":["Panca Indra & Bagian Tubuh Hewan","Siklus Hidup Makhluk Hidup","Wujud Zat & Perubahannya","Energi di Sekitar Kita","Denah, Arah Mata Angin & Lingkungan Sekitar","Tradisi & Keragaman Budaya Daerah"],
-    "default":["Makhluk Hidup & Ekosistem","Zat, Energi & Perubahannya","Bumi, Tata Surya & Cuaca","Keragaman Budaya & Ekonomi Daerah"]
+    "Kelas 3 SD / Fase B":["Panca Indra & Tubuh Hewan","Siklus Hidup Makhluk Hidup","Wujud Zat & Perubahannya","Energi di Sekitar Kita","Denah & Lingkungan Sekitar","Tradisi & Keragaman Budaya"],
+    "Kelas 4 SD / Fase B":["Tumbuhan & Fotosintesis","Gaya di Sekitar Kita","Perubahan Bentuk Energi","Sejarah Daerah & Keragaman Budaya","Kegiatan Ekonomi & Uang"],
+    "Kelas 5 SD / Fase C":["Cahaya, Bunyi & Sifatnya","Ekosistem & Rantai Makanan","Magnet & Listrik","Sistem Pernapasan & Pencernaan","Kondisi Geografis Indonesia"],
+    "Kelas 6 SD / Fase C":["Sistem Gerak & Saraf","Sejarah Kemerdekaan Indonesia","Bumi, Tata Surya & Rotasi","Energi Terbarukan & Lingkungan"],
+    "default":["Makhluk Hidup & Ekosistem","Zat, Gaya & Energi","Bumi & Lingkungan","Keragaman Budaya & Ekonomi"]
   },
-  "IPA":{
-    "default":["Hakikat Sains & Pengukuran","Zat, Wujud & Perubahannya","Ekosistem & Rantai Makanan","Gaya, Gerak & Energi","Sistem Tubuh Manusia"]
-  },
-  "IPS":{
-    "default":["Kondisi Geografis Indonesia","Interaksi Sosial & Lembaga","Kegiatan Ekonomi & Pasar","Sejarah & Perkembangan Masyarakat"]
-  },
-  "Pendidikan Pancasila":{
-    "default":["Pancasila sebagai Dasar Negara & Nilai Kehidupan","Aturan, Hak & Kewajiban","Bhinneka Tunggal Ika & Keragaman","Gotong Royong & Musyawarah"]
-  },
-  "Bahasa Inggris":{
-    "default":["Greeting & Self Introduction","Daily Activities & Simple Present","Describing People, Things & Places","Procedural Text / Short Functional Text"]
-  }
+  "IPA":{"default":["Hakikat Sains & Pengukuran","Zat, Wujud & Perubahannya","Suhu, Kalor & Pemuaian","Gaya, Gerak & Energi","Klasifikasi & Ekosistem","Sistem Tubuh Manusia","Listrik, Magnet & Teknologi"]},
+  "IPS":{"default":["Kondisi Geografis Indonesia","Interaksi Sosial & Lembaga","Kegiatan Ekonomi & Pasar","Perubahan Sosial & Globalisasi","Sejarah Indonesia"]},
+  "Pendidikan Pancasila":{"default":["Pancasila dalam Kehidupan Sehari-hari","Aturan, Hak & Kewajiban","Bhinneka Tunggal Ika & Keragaman","Gotong Royong & Musyawarah","NKRI & Cinta Tanah Air"]},
+  "Bahasa Inggris":{"default":["Greeting & Self Introduction","Daily Activities & Simple Present","Describing People, Things & Places","Narrative / Recount Text","Procedure Text & Short Functional Text"]},
+  "PJOK":{"default":["Gerak Lokomotor, Nonlokomotor & Manipulatif","Permainan Bola Besar & Bola Kecil","Kebugaran Jasmani","Senam Lantai & Gerak Berirama","Pola Hidup Sehat & P3K"]},
+  "Seni Budaya":{"default":["Unsur Rupa & Menggambar Ekspresif","Seni Musik & Pola Irama","Seni Tari Daerah","Seni Teater & Ekspresi","Karya Seni dari Bahan Alam/Daur Ulang"]},
+  "Informatika":{"default":["Berpikir Komputasional","Teknologi Informasi & Komunikasi","Sistem Komputer & Jaringan","Analisis Data Sederhana","Algoritma & Pemrograman Dasar","Etika & Keamanan Digital"]},
+  "Bahasa Arab":{"default":["Ta'aruf (Perkenalan)","Al-Adawatul Madrasiyyah (Alat Sekolah)","Al-Usrah (Keluarga)","Al-Mihnah (Profesi)","Al-A'mal Al-Yaumiyyah (Kegiatan Sehari-hari)"]},
+  "Akidah Akhlak":{"default":["Kalimat Tayyibah","Asmaul Husna","Rukun Iman","Adab kepada Orang Tua, Guru & Teman","Kisah Keteladanan Nabi & Rasul"]},
+  "Fikih":{"default":["Taharah (Wudu, Tayamum & Mandi)","Salat Fardu & Sunnah","Zakat, Infak & Sedekah","Puasa & Hikmahnya","Haji, Umrah & Kurban"]},
+  "Sejarah Kebudayaan Islam (SKI)":{"default":["Dakwah Nabi Muhammad saw. Periode Makkah","Hijrah & Periode Madinah","Khulafaur Rasyidin","Dinasti Umayyah & Abbasiyah","Wali Songo & Islam di Nusantara"]}
 };
 
 function fillSelect(id,items,manualLabel,selected=""){
@@ -267,15 +296,11 @@ function toggleManual(prefix){
   man.classList.toggle("hidden",!show);
   if(show)man.focus();
 }
-function getField(prefix){
-  const sel=$(prefix+"Sel").value;
-  return sel===MAN?$(prefix+"Man").value.trim():sel;
-}
+function getField(prefix){const sel=$(prefix+"Sel").value;return sel===MAN?$(prefix+"Man").value.trim():sel}
 function setField(prefix,val){
   if(!val)return;
   const sel=$(prefix+"Sel");
-  const has=[...sel.options].some(o=>o.value===val);
-  if(has){sel.value=val;$(prefix+"Man").classList.add("hidden")}
+  if([...sel.options].some(o=>o.value===val)){sel.value=val;$(prefix+"Man").classList.add("hidden")}
   else{sel.value=MAN;$(prefix+"Man").value=val;$(prefix+"Man").classList.remove("hidden")}
 }
 function loadTopicOptions(p){
@@ -296,10 +321,7 @@ function onGradeChange(p){
   }
   loadTopicOptions(p);
 }
-function onSubjChange(p){
-  toggleManual(p+"Subj");
-  loadTopicOptions(p);
-}
+function onSubjChange(p){toggleManual(p+"Subj");loadTopicOptions(p)}
 function initDropdowns(){
   fillSelect("pGrade",CLASSES,"");
   fillSelect("pSubj",SUBJECTS,"");
@@ -311,8 +333,77 @@ function initDropdowns(){
   });
 }
 
+// ===== EKSPOR WORD, EXCEL, PPT =====
+function safeName(t){return (t||"GURU_PINTAR_AI").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60)}
+function escHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function exportWord(titleId,outId){
+  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
+  if(!text.trim())return toast("Belum ada isi dokumen.");
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}h1{font-size:14pt;color:#176b55;border-bottom:1.5pt solid #176b55;padding-bottom:4pt}pre{font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap;margin:0}</style></head><body><h1>${escHtml(title)}</h1><pre>${escHtml(text)}</pre></body></html>`;
+  const blob=new Blob(["\ufeff",html],{type:"application/msword"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  toast("File Word (.doc) diunduh!");
+}
+
+function exportExcel(titleId,outId){
+  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
+  if(!text.trim())return toast("Belum ada isi dokumen.");
+  if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba 2 detik lagi.");
+  const rows=[[title],["Dibuat dengan GURU PINTAR AI"],[],["No","Bagian / Isi"]];
+  let idx=1;
+  text.split("\n").forEach(line=>{
+    const clean=line.trim();
+    if(!clean)return;
+    const parts=clean.split("|").map(p=>p.trim());
+    if(parts.length>1)rows.push(parts);
+    else rows.push([idx++,clean]);
+  });
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  ws["!cols"]=[{wch:8},{wch:75},{wch:18},{wch:18}];
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,"Guru Pintar AI");
+  XLSX.writeFile(wb,safeName(title)+".xlsx");
+  toast("File Excel (.xlsx) diunduh!");
+}
+
+function exportPPT(titleId,outId){
+  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
+  if(!text.trim())return toast("Belum ada isi dokumen.");
+  if(typeof PptxGenJS==="undefined")return toast("Library PowerPoint sedang dimuat, coba 2 detik lagi.");
+  const pptx=new PptxGenJS();
+  pptx.layout="LAYOUT_16x9";
+  pptx.title=title;
+  const s1=pptx.addSlide();
+  s1.background={color:"176B55"};
+  s1.addText("GURU PINTAR AI",{x:0.7,y:1.0,w:8.6,h:0.4,fontSize:14,bold:true,color:"A7F3D0"});
+  s1.addText(title,{x:0.7,y:1.6,w:8.6,h:1.6,fontSize:28,bold:true,color:"FFFFFF"});
+  s1.addText(`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"}`,{x:0.7,y:3.5,w:8.6,h:0.5,fontSize:15,color:"E2E8F0"});
+  const lines=text.split("\n").map(l=>l.trim()).filter(Boolean);
+  const sections=[];let cur={h:"Ringkasan",b:[]};
+  lines.forEach(l=>{
+    if(/^[A-Z]\.\s+/.test(l)){if(cur.b.length)sections.push(cur);cur={h:l,b:[]}}
+    else cur.b.push(l);
+  });
+  if(cur.b.length)sections.push(cur);
+  sections.forEach(sec=>{
+    for(let i=0;i<sec.b.length;i+=9){
+      const chunk=sec.b.slice(i,i+9);
+      const sl=pptx.addSlide();
+      sl.background={color:"F8FAFC"};
+      sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});
+      sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:20,bold:true,color:"176B55"});
+      sl.addText(chunk.join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:14,color:"172033",valign:"top",lineSpacingMultiple:1.25});
+    }
+  });
+  pptx.writeFile({fileName:safeName(title)+".pptx"});
+  toast("File PowerPoint (.pptx) diunduh!");
+}
+
+// ===== AUTH & SUPABASE =====
 let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka"},docs=[],editId={modul_ajar:null,soal_evaluasi:null};
-const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2600)};
+const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2800)};
 const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
 const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
 const go=t=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));["beranda","perangkat","soal","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs();prefill()};
@@ -415,8 +506,7 @@ function renderDocs(){
   const q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value;
   const list=docs.filter(d=>(f==="all"||d.doc_type===f)&&(!q||(d.title||"").toLowerCase().includes(q)));
   if(!list.length){$("docList").innerHTML=`<div class="msg">Belum ada dokumen tersimpan.</div>`;return}
-  const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${esc(d.title)}</h4><small>${d.doc_type==="soal_evaluasi"?"Soal & Kisi-kisi":"Perangkat Ajar"} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
+  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${d.doc_type==="soal_evaluasi"?"Soal & Kisi-kisi":"Perangkat Ajar"} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
 }
 function openDoc(id){
   const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
