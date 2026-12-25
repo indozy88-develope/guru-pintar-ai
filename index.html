@@ -44,6 +44,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 .stat{background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px}
 .stat small{color:var(--m)}.stat div{font-size:20px;font-weight:700;color:var(--p);margin-top:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.preview-box{min-height:260px;max-height:560px;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;padding:14px 16px;background:#fff;font-size:13.5px;line-height:1.55}.preview-box h2{font-size:15px;color:var(--p);margin:14px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:3px}.preview-box p{margin:3px 0}.preview-box table{border-collapse:collapse;width:100%;min-width:680px;margin:8px 0 12px;font-size:12.5px}.preview-box th{background:var(--ps);color:var(--pd);font-weight:700;border:1px solid #94a3b8;padding:6px 8px;text-align:left}.preview-box td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top}.preview-box tr:nth-child(even) td{background:#f8fafc}.view-tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:8px;margin-bottom:8px}.view-tabs button{padding:5px 11px;font-size:12.5px;background:transparent;color:var(--m)}.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .outbox{min-height:340px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
 .doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
@@ -162,9 +163,17 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         <div class="row"><button id="sqGenBtn" onclick="genSoal()">Susun Kisi-kisi &amp; Soal</button><button class="sec" onclick="clearSQ()">Kosongkan</button></div>
       </div>
       <div class="panel">
-        <h3>Hasil Kisi-kisi &amp; Soal (Bisa Diedit Langsung)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">Hasil Kisi-kisi &amp; Soal</h3>
+          <div class="view-tabs">
+            <button id="sqBtnPreview" type="button" onclick="setViewMode('sq','preview')">Pratinjau Tabel</button>
+            <button id="sqBtnEdit" type="button" class="active" onclick="setViewMode('sq','edit')">Edit Teks</button>
+          </div>
+        </div>
         <label>Judul Dokumen</label><input id="sqTitle" placeholder="Judul paket soal">
-        <label>Isi Dokumen</label><textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..."></textarea>
+        <label>Isi Dokumen</label>
+        <div id="sqPreview" class="preview-box hidden"></div>
+        <textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..." oninput="if(!$('sqPreview').classList.contains('hidden'))renderPreview('sq')"></textarea>
         <div class="row">
           <button onclick="saveDoc('soal_evaluasi')">Simpan</button>
           <button class="out" onclick="copyBox('sqOut')">Salin</button>
@@ -886,8 +895,25 @@ async function saveProfile(){
     msg("profMsg","Profil Mengajar berhasil disimpan!","ok");toast("Profil tersimpan");
   }catch(x){msg("profMsg","Gagal menyimpan: "+x.message,"err")}finally{b.disabled=false}
 }
+function renderPreview(prefix){
+  const text=$(prefix+"Out").value||"";
+  const box=$(prefix+"Preview");
+  if(!box)return;
+  box.innerHTML=text.trim()?textToWordHtml(text):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
+}
+function setViewMode(prefix,mode){
+  const pv=$(prefix+"Preview"),ed=$(prefix+"Out");
+  const bp=$(prefix+"BtnPreview"),be=$(prefix+"BtnEdit");
+  if(!pv||!ed)return;
+  const showPrev=mode==="preview";
+  if(showPrev)renderPreview(prefix);
+  pv.classList.toggle("hidden",!showPrev);
+  ed.classList.toggle("hidden",showPrev);
+  if(bp)bp.classList.toggle("active",showPrev);
+  if(be)be.classList.toggle("active",!showPrev);
+}
 function clearPA(){$("paTitle").value="";$("paOut").value="";$("paObj").value="";editId.modul_ajar=null}
-function clearSQ(){$("sqTitle").value="";$("sqOut").value="";$("sqInd").value="";editId.soal_evaluasi=null}
+function clearSQ(){$("sqTitle").value="";$("sqOut").value="";$("sqInd").value="";editId.soal_evaluasi=null;renderPreview("sq");setViewMode("sq","edit")}
 
 async function genPA(){
   const k=$("paType").value,tm=getField("paTime")||"2 x 35 menit",s=getField("paSubj")||"[Mapel]",g=getField("paGrade")||"[Kelas/Fase]",tp=getField("paTopic")||"[Topik]",m=$("paMethod").value;
@@ -911,34 +937,37 @@ async function genSoal(){
   const btn=$("sqGenBtn");btn.disabled=true;btn.textContent="Menyusun soal...";
   editId.soal_evaluasi=null;$("sqTitle").value=`Kisi-kisi & Soal — ${s} (${g} • ${tp} • ${n} soal)`;
   try{
-    const aiText=await callAIEngine({task:"soal",subject:s,grade:g,topic:tp,kind:k,count:n,level:lv,indicator:ind,profile:prof});
-    $("sqOut").value=aiText;toast(`Kisi-kisi & ${n} soal selesai dibuat AI!`);
+    const aiText=await callAIEngine({task:"soal",subject:s,grade:g,topic:tp,kind:k,count:n,level:lv,indicator:ind,profile:prof,format:"kisi_resmi_7kolom"});
+    $("sqOut").value=aiText;
+    setViewMode("sq","preview");
+    toast(`Kisi-kisi & ${n} soal selesai dibuat AI!`);
     return;
   }catch(x){
     toast("AI gagal merespons — lihat info di kotak hasil.");
-    const cogs=lv.includes("Mudah")?["C1","C2"]:lv.includes("Sedang")?["C3"]:lv.includes("HOTS")?["C4","C5","C6"]:["C2","C3","C4"];
+    const levels=lv.includes("Mudah")?["L1 (Mudah)"]:lv.includes("Sedang")?["L2 (Sedang)"]:lv.includes("HOTS")?["L3 (HOTS)"]:["L1 (Mudah)","L2 (Sedang)","L3 (HOTS)"];
     const L=[
-      `[Info: AI gagal merespons (${x.message}). Silakan coba klik "Susun Kisi-kisi & Soal" lagi atau kurangi jumlah soal per paket (misal 10–20 soal). Di bawah ini adalah draf struktur cadangan.]`,
+      `[Info: AI gagal merespons (${x.message}). Silakan klik "Susun Kisi-kisi & Soal" lagi atau kurangi jumlah soal per paket (misal 10–20 soal). Di bawah ini adalah draf struktur resmi cadangan.]`,
       ``,
       `KISI-KISI, NASKAH SOAL & KUNCI JAWABAN`,
-      `Sekolah: ${prof.school_name||"-"} | Mapel: ${s} | Kelas: ${g}`,
-      `Topik/Bab: ${tp} | Jenis: ${k} (${n} soal) | Level: ${lv}`,
-      `Penyusun: ${prof.full_name||"-"}`,
+      `Satuan Pendidikan: ${prof.school_name||"-"} | Mata Pelajaran: ${s} | Kelas / Fase: ${g}`,
+      `Topik / Bab: ${tp} | Bentuk: ${k} (${n} soal) | Level: ${lv}`,
+      `Penyusun: ${prof.full_name||"-"} | Kurikulum: ${prof.curriculum}`,
       ``,
       `A. KISI-KISI SOAL`,
-      `No | Level Kognitif | Bentuk Soal | Indikator Soal`
+      `No | Tujuan Pembelajaran (TP) | Materi | Indikator Soal | Level Kognitif | Bentuk Soal | No. Soal`
     ];
     const items=[];
     for(let i=1;i<=n;i++){
-      const cg=cogs[(i-1)%cogs.length];
+      const lvl=levels[(i-1)%levels.length];
       const b=k.includes("Uraian / Esai")?"Uraian":k.includes("Campuran")?(i<=Math.ceil(n*.7)?"PG":"Uraian"):"PG";
-      const idt=i===1?`Memahami konsep dasar ${tp}`:i%3===0?`Menganalisis contoh kasus ${tp}`:`Menerapkan konsep ${tp}`;
-      L.push(`${i} | ${cg} | ${b} | ${idt}`);
-      items.push({i,cg,b,idt});
+      const tpTxt=i===1?`Memahami konsep dasar ${tp}`:i%3===0?`Menganalisis penerapan ${tp}`:`Menerapkan konsep ${tp}`;
+      const idt=i===1?`Disajikan pertanyaan, peserta didik dapat memahami konsep dasar ${tp}.`:i%3===0?`Disajikan kasus, peserta didik dapat menganalisis ${tp}.`:`Disajikan ilustrasi, peserta didik dapat menerapkan ${tp}.`;
+      L.push(`${i} | ${tpTxt} | ${tp} | ${idt} | ${lvl} | ${b} | ${i}`);
+      items.push({i,lvl,b,idt});
     }
     L.push(``,`B. NASKAH SOAL`);
     items.forEach(x=>{
-      L.push(`${x.i}. (${x.cg} - ${x.b}) ${x.idt}.`);
+      L.push(`${x.i}. (${x.lvl} - ${x.b}) ${x.idt}`);
       if(x.b==="PG")L.push(`   A. ...\n   B. ...\n   C. ...\n   D. ...`);
       L.push(``);
     });
@@ -946,6 +975,7 @@ async function genSoal(){
     items.forEach(x=>L.push(x.b==="PG"?`${x.i}. Kunci: [A/B/C/D] (Skor 1)`:`${x.i}. Poin jawaban benar: [...] (Skor maks 4)`));
     L.push(``,`Nilai Akhir = (Total Skor Perolehan / Skor Maksimal) x 100`);
     $("sqOut").value=L.join("\n");
+    setViewMode("sq","preview");
   }finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
 }
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
@@ -975,7 +1005,7 @@ function renderDocs(){
 }
 function openDoc(id){
   const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
-  if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq",c.topic||"");$("sqOut").value=t;go("soal")}
+  if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq",c.topic||"");$("sqOut").value=t;setViewMode("sq","preview");go("soal")}
   else if(d.doc_type==="materi_lkpd"){editId.materi_lkpd=id;$("ftTitle").value=d.title;$("ftOut").value=t;go("foto")}
   else{editId.modul_ajar=id;$("paTitle").value=d.title;setField("paGrade",c.grade);setField("paSubj",c.subject);loadTopicOptions("pa",c.topic||"");$("paOut").value=t;go("perangkat")}
 }
