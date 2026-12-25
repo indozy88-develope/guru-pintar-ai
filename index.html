@@ -15,7 +15,7 @@
   --r:18px;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{margin:0;overflow-x:hidden}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;-webkit-font-smoothing:antialiased}
 .hidden{display:none!important}
 .icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
 .icon-lg{width:22px;height:22px}
@@ -94,7 +94,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 /* Bento Grid */
 .bento-top{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-bottom:16px}
 .bento-bot{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-.bcard{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
+.bcard{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;transition:box-shadow .18s,transform .18s}
 .bcard:hover{box-shadow:var(--shadow-h);transform:translateY(-2px)}
 .bcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .bcard-title{display:flex;align-items:center;gap:10px}
@@ -164,11 +164,23 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 .bnav{display:none}
 #printArea{display:none}
 
+.mob-prof-btn{display:none}
 @media(max-width:960px){
   .bento-top{grid-template-columns:1fr 1fr}
   .bento-top .bcard:first-child{grid-column:1 / -1}
   .bento-bot{grid-template-columns:1fr}
+}
+@media(max-width:860px){
   .nav-pills{display:none}
+  .mob-prof-btn{display:inline-flex}
+  .main{margin:16px auto 96px}
+  .toast{bottom:82px}
+  .bnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+    border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;box-shadow:0 -4px 20px rgba(15,23,42,.06)
+  }
 }
 @media(max-width:720px){
   .g2,.g3,.bento-top{grid-template-columns:1fr}
@@ -178,12 +190,6 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   .main{margin:14px auto 96px;padding:0 12px}
   .panel,.card,.bcard{padding:17px;border-radius:16px}
   .toast{bottom:80px;left:16px;right:16px;text-align:center}
-  .bnav{
-    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
-    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
-    border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    justify-content:space-around;box-shadow:0 -4px 20px rgba(15,23,42,.06)
-  }
   .bnav-btn{
     flex:1;flex-direction:column;gap:3px;background:transparent;color:var(--m);
     padding:6px 4px;font-size:10.5px;font-weight:600;border-radius:10px
@@ -251,6 +257,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       </nav>
       <div class="tb-user">
         <span class="user-chip" id="welcome">Guru</span>
+        <button class="out sm mob-prof-btn" onclick="go('profil')" title="Profil Mengajar" aria-label="Profil Mengajar">Profil</button>
         <button class="sec sm" onclick="logout()">Keluar</button>
       </div>
     </div>
@@ -302,10 +309,10 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
             </div>
           </div>
           <div class="mini-grid">
-            <div class="mini-tile" onclick="go('perangkat')">Modul Ajar</div>
-            <div class="mini-tile" onclick="go('perangkat')">RPP 1 Lembar</div>
-            <div class="mini-tile" onclick="go('perangkat')">Deep Learning</div>
-            <div class="mini-tile" onclick="go('perangkat')">8 Dimensi Lulusan</div>
+            <div class="mini-tile" onclick="quickPA('Modul Ajar (Kurikulum Merdeka)','Problem Based Learning (PBL)')">Modul Ajar</div>
+            <div class="mini-tile" onclick="quickPA('RPP Ringkas 1 Lembar','Problem Based Learning (PBL)')">RPP 1 Lembar</div>
+            <div class="mini-tile" onclick="quickPA('Modul Ajar (Kurikulum Merdeka)','Pembelajaran Mendalam (Deep Learning)')">Deep Learning</div>
+            <div class="mini-tile" onclick="quickPA('Modul Ajar (Kurikulum Merdeka)','Project Based Learning (PjBL)')">8 Dimensi Lulusan</div>
           </div>
           <button class="out full" style="margin-top:0" onclick="go('perangkat')">Buka Perangkat Ajar →</button>
         </article>
@@ -1183,11 +1190,25 @@ async function saveProfile(){
     msg("profMsg","Profil Mengajar berhasil disimpan!","ok");toast("Profil tersimpan");
   }catch(x){msg("profMsg","Gagal menyimpan: "+x.message,"err")}finally{b.disabled=false}
 }
+function quickPA(docType,method){
+  if($("paType"))$("paType").value=docType;
+  if($("paMethod"))$("paMethod").value=method;
+  go("perangkat");
+}
+function colorizeLevels(htmlStr){
+  return htmlStr.replace(/(<td[^>]*>)([\s\S]*?)(<\/td>)/g,(_,open,inner,close)=>{
+    const c=inner
+      .replace(/\b(L1\s*\(Mudah\)|L1)\b/g,'<span class="lvl-pill l1">$1</span>')
+      .replace(/\b(L2\s*\(Sedang\)|L2)\b/g,'<span class="lvl-pill l2">$1</span>')
+      .replace(/\b(L3\s*\(HOTS\)|L3)\b/g,'<span class="lvl-pill l3">$1</span>');
+    return open+c+close;
+  });
+}
 function renderPreview(prefix){
   const text=$(prefix+"Out").value||"";
   const box=$(prefix+"Preview");
   if(!box)return;
-  box.innerHTML=text.trim()?textToWordHtml(text).replace(/\b(L1 \(Mudah\)|L1)\b/g,'<span class="lvl-pill l1">$1</span>').replace(/\b(L2 \(Sedang\)|L2)\b/g,'<span class="lvl-pill l2">$1</span>').replace(/\b(L3 \(HOTS\)|L3)\b/g,'<span class="lvl-pill l3">$1</span>'):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
+  box.innerHTML=text.trim()?colorizeLevels(textToWordHtml(text)):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
 }
 function setViewMode(prefix,mode){
   const pv=$(prefix+"Preview"),ed=$(prefix+"Out");
