@@ -2,71 +2,223 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>GURU PINTAR AI</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
 <style>
-:root{--p:#176b55;--pd:#10503f;--ps:#e6f4ef;--bg:#f1f5f9;--bd:#e2e8f0;--t:#172033;--m:#64748b;--err:#b91c1c}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+:root{
+  --p:#176b55;--pd:#0f503f;--ps:#e6f4ef;--navy:#1e3a5f;--navy2:#132a47;
+  --bg:#f4f7f9;--card:#ffffff;--bd:#e2e8f0;--t:#0f172a;--m:#64748b;--err:#b91c1c;
+  --shadow:0 4px 20px rgba(15,23,42,.05);--shadow-h:0 10px 28px rgba(15,23,42,.09);
+  --r:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;-webkit-font-smoothing:antialiased}
 .hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card,.panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.auth-card{width:min(430px,100%);padding:28px}.brand{text-align:center;margin-bottom:20px}
-.brand h1{color:var(--p);margin:6px 0 4px;font-size:25px}.brand p{color:var(--m);margin:0;font-size:14px}
-.badge{display:inline-block;background:var(--ps);color:var(--p);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
-label{display:block;font-size:13px;font-weight:600;margin:11px 0 4px;color:#334155}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(23,107,85,.12)}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+.icon-lg{width:22px;height:22px}
+
+/* Auth Screen */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top left,#e6f4ef 0%,#f4f7f9 48%,#e8eef6 100%)}
+.auth-card{width:min(440px,100%);background:#fff;border:1px solid var(--bd);border-radius:22px;padding:30px;box-shadow:0 18px 50px rgba(15,23,42,.09)}
+.brand{text-align:center;margin-bottom:22px}
+.brand-logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--p));color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 8px 20px rgba(23,107,85,.25)}
+.brand h1{color:var(--navy);margin:6px 0 4px;font-size:24px;letter-spacing:-.02em}
+.brand p{color:var(--m);margin:0;font-size:13.5px}
+
+/* Badges & Pills */
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--ps);color:var(--p);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.badge-navy{background:#e8eff8;color:var(--navy)}
+.badge-amber{background:#fef3c7;color:#92400e}
+
+/* Form Elements */
+label{display:block;font-size:12.5px;font-weight:600;margin:11px 0 5px;color:#334155}
+input,select,textarea{width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;font-size:14px;background:#fff;color:var(--t);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(23,107,85,.14)}
 .manual-in{margin-top:6px;background:#f8fafc;border-style:dashed;border-color:var(--p)}
-textarea{min-height:82px;resize:vertical}
-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 14px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
-button:hover{background:var(--pd)}button:disabled{opacity:.6;cursor:wait}
-button.full{width:100%;margin-top:14px;padding:12px}
-button.sec{background:#e2e8f0;color:var(--t)}button.out{background:#fff;color:var(--p);border:1px solid var(--p)}
-button.docw{background:#1d4ed8}button.xls{background:#15803d}button.ppt{background:#c2410c}
-button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-size:13px}
-.switch{text-align:center;margin-top:14px;font-size:14px;color:var(--m)}.switch a{color:var(--p);font-weight:700;cursor:pointer}
-.msg{margin-top:12px;padding:10px 13px;border-radius:8px;background:#f1f5f9;border:1px solid var(--bd);font-size:13.5px}
+textarea{min-height:84px;resize:vertical}
+
+/* Buttons */
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border:0;border-radius:11px;background:var(--p);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s}
+button:hover{background:var(--pd);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+button.full{width:100%;margin-top:12px;padding:12px}
+button.navy{background:var(--navy)}button.navy:hover{background:var(--navy2)}
+button.sec{background:#eef2f6;color:var(--t)}button.sec:hover{background:#e2e8f0}
+button.out{background:#fff;color:var(--p);border:1px solid #b6dcd0}button.out:hover{background:var(--ps)}
+button.docw{background:#1d4ed8}button.docw:hover{background:#1e40af}
+button.xls{background:#15803d}button.xls:hover{background:#166534}
+button.ppt{background:#c2410c}button.ppt:hover{background:#9a3412}
+button.del{background:#fee2e2;color:var(--err)}button.del:hover{background:#fecaca}
+button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
+
+.switch{text-align:center;margin-top:16px;font-size:13.5px;color:var(--m)}.switch a{color:var(--p);font-weight:700;cursor:pointer}
+.msg{margin-top:12px;padding:10px 13px;border-radius:10px;background:#f8fafc;border:1px solid var(--bd);font-size:13.5px}
 .msg.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.msg.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
-.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:9px 13px;font-size:13px;margin:10px 0 14px}
-.info{background:#f0f9ff;border:1px solid #bae6fd;color:#075985;border-radius:9px;padding:9px 13px;font-size:13px;margin-top:10px}
-.topbar{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
-.tb-in,.tabs,.main{max-width:1040px;margin:0 auto;padding:0 16px}
-.tb-in{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.tb-in strong{color:var(--p);font-size:17px}.tabs{display:flex;gap:6px;padding-bottom:9px;overflow-x:auto}
-.tab{background:transparent;color:var(--m);padding:7px 13px;font-size:13.5px;white-space:nowrap}
-.tab.active{background:var(--ps);color:var(--p)}.main{margin:20px auto 50px}.panel{margin-bottom:16px}
-.panel h2{margin:0 0 4px;font-size:19px}.sub{margin:0 0 14px;color:var(--m);font-size:13.5px}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
-.stat{background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px}
-.stat small{color:var(--m)}.stat div{font-size:20px;font-weight:700;color:var(--p);margin-top:4px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;font-size:13px;margin:10px 0 14px}
+.info{background:#f0f9ff;border:1px solid #bae6fd;color:#075985;border-radius:12px;padding:10px 14px;font-size:12.5px;margin-top:10px}
+
+/* Sticky Top Navigation (Desktop) */
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
+.tb-in{max-width:1160px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.tb-brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.tb-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--p));color:#fff;display:flex;align-items:center;justify-content:center}
+.tb-brand strong{color:var(--navy);font-size:16px;letter-spacing:-.02em}
+.tb-brand span{color:var(--m);font-size:12.5px;display:block;line-height:1.1}
+.nav-pills{display:flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:12px}
+.tab{background:transparent;color:#475569;padding:7px 13px;font-size:13px;font-weight:600;border-radius:9px;white-space:nowrap}
+.tab:hover{background:#e2e8f0;color:var(--t);transform:none}
+.tab.active{background:#fff;color:var(--p);box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.tb-user{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--t)}
+.user-chip{display:inline-flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid var(--bd);padding:5px 12px;border-radius:99px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Main Container */
+.main{max-width:1160px;margin:20px auto 60px;padding:0 18px}
+.panel,.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+.panel h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.sub{margin:0 0 14px;color:var(--m);font-size:13.5px}
+
+/* Bento Hero Banner */
+.hero{background:linear-gradient(120deg,var(--navy) 0%,#15555a 58%,var(--p) 100%);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:18px;box-shadow:0 14px 36px rgba(30,58,95,.18);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero::before{content:"";position:absolute;right:90px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:rgba(167,243,208,.10);pointer-events:none}
+.hero h2{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.88);max-width:680px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.hpill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);color:#fff;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
+
+/* Bento Grid */
+.bento-top{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.bento-bot{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.bcard{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
+.bcard:hover{box-shadow:var(--shadow-h);transform:translateY(-2px)}
+.bcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.bcard-title{display:flex;align-items:center;gap:10px}
+.bcard-title h3{margin:0;font-size:16px;color:var(--navy)}
+.bcard-title small{display:block;font-size:12px;color:var(--m)}
+.ic-box{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ic-green{background:var(--ps);color:var(--p)}
+.ic-navy{background:#e8eff8;color:var(--navy)}
+.ic-amber{background:#fef3c7;color:#b45309}
+
+/* Camera Frame inside AI Foto Bento Card */
+.scan-frame{background:linear-gradient(180deg,#f0fdf7 0%,#f8fafc 100%);border:1.5px dashed #86c8b2;border-radius:14px;padding:18px 14px;text-align:center;margin:4px 0 14px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.scan-frame:hover{background:#e6f4ef}
+.scan-icon{width:54px;height:54px;border-radius:16px;background:#fff;border:1px solid #b6dcd0;color:var(--p);display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 4px 12px rgba(23,107,85,.12)}
+.scan-frame p{margin:0;font-size:12.5px;color:#475569;max-width:240px}
+
+/* Mini Shortcut Grid inside Perangkat Bento Card */
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px;flex:1}
+.mini-tile{background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:10px 11px;font-size:12.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:7px;cursor:pointer;transition:background .15s,border-color .15s}
+.mini-tile:hover{background:var(--ps);border-color:#9cd1be;color:var(--p)}
+
+/* Soal Bento Feature Pills */
+.feat-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;flex:1;align-content:flex-start}
+.fpill{background:#f1f5f9;border:1px solid var(--bd);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600;color:#334155}
+
+/* Recent Docs Mini List */
+.mini-doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:#fcfcfd;margin-bottom:8px}
+.mini-doc-info{min-width:0}
+.mini-doc-info strong{display:block;font-size:13.5px;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:5px}
+.tag-green{background:var(--ps);color:var(--p)}
+.tag-blue{background:#dbeafe;color:#1d4ed8}
+.tag-amber{background:#fef3c7;color:#92400e}
+.empty-mini{padding:18px;text-align:center;font-size:13px;color:var(--m);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px}
+
+/* Grids & Stats */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#f8fafc;border:1px solid var(--bd);border-radius:13px;padding:13px 14px}
+.stat small{color:var(--m);font-size:12px;font-weight:600}
+.stat div{font-size:18px;font-weight:800;color:var(--p);margin-top:3px;word-break:break-word}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.preview-box{min-height:260px;max-height:560px;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;padding:14px 16px;background:#fff;font-size:13.5px;line-height:1.55}.preview-box h2{font-size:15px;color:var(--p);margin:14px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:3px}.preview-box p{margin:3px 0}.preview-box table{border-collapse:collapse;width:100%;min-width:680px;margin:8px 0 12px;font-size:12.5px}.preview-box th{background:var(--ps);color:var(--pd);font-weight:700;border:1px solid #94a3b8;padding:6px 8px;text-align:left}.preview-box td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top}.preview-box tr:nth-child(even) td{background:#f8fafc}.view-tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:8px;margin-bottom:8px}.view-tabs button{padding:5px 11px;font-size:12.5px;background:transparent;color:var(--m)}.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* Preview Box & Table (Official 7 Columns + L1/L2/L3 Badges) */
+.preview-box{min-height:260px;max-height:580px;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;background:#fff;font-size:13.5px;line-height:1.58}
+.preview-box h2{font-size:15px;color:var(--p);margin:14px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:3px}
+.preview-box p{margin:3px 0}
+.preview-box table{border-collapse:collapse;width:100%;min-width:680px;margin:8px 0 14px;font-size:12.5px}
+.preview-box th{background:var(--ps);color:var(--pd);font-weight:700;border:1px solid #94a3b8;padding:7px 8px;text-align:left}
+.preview-box td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}
+.preview-box tr:nth-child(even) td{background:#f8fafc}
+.lvl-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.lvl-pill.l1{background:#dbeafe;color:#1d4ed8}
+.lvl-pill.l2{background:#fef3c7;color:#b45309}
+.lvl-pill.l3{background:#fee2e2;color:#b91c1c}
+.view-tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:10px}
+.view-tabs button{padding:5px 12px;font-size:12.5px;background:transparent;color:var(--m);border-radius:8px}
+.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
 .outbox{min-height:340px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;background:#fcfcfd}
-.doc{border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
-.doc h4{margin:0 0 3px;font-size:14.5px}.doc small{color:var(--m)}
-.preview-img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--bd);margin-top:10px;display:block}
-.toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;font-size:13.5px;z-index:99}
+.doc{border:1px solid var(--bd);border-radius:13px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
+.doc h4{margin:0 0 3px;font-size:14.5px;color:var(--navy)}.doc small{color:var(--m)}
+.preview-img{max-width:100%;max-height:300px;border-radius:12px;border:1px solid var(--bd);margin-top:10px;display:block}
+.toast{position:fixed;bottom:22px;right:22px;background:#0f172a;color:#fff;padding:11px 16px;border-radius:11px;font-size:13.5px;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+
+/* Mobile Bottom Navigation */
+.bnav{display:none}
 #printArea{display:none}
-@media print{body{background:#fff}.topbar,.main,.auth-wrap,.toast{display:none!important}#printArea{display:block!important;padding:18px;font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap}}
+
+@media(max-width:960px){
+  .bento-top{grid-template-columns:1fr 1fr}
+  .bento-top .bcard:first-child{grid-column:1 / -1}
+  .bento-bot{grid-template-columns:1fr}
+  .nav-pills{display:none}
+}
+@media(max-width:720px){
+  .g2,.g3,.bento-top{grid-template-columns:1fr}
+  .hero{padding:22px 20px;border-radius:18px}
+  .hero h2{font-size:21px}
+  .user-chip{display:none}
+  .main{margin:14px auto 96px;padding:0 12px}
+  .panel,.card,.bcard{padding:17px;border-radius:16px}
+  .toast{bottom:80px;left:16px;right:16px;text-align:center}
+  .bnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+    border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;box-shadow:0 -4px 20px rgba(15,23,42,.06)
+  }
+  .bnav-btn{
+    flex:1;flex-direction:column;gap:3px;background:transparent;color:var(--m);
+    padding:6px 4px;font-size:10.5px;font-weight:600;border-radius:10px
+  }
+  .bnav-btn:hover{background:transparent;transform:none;color:var(--p)}
+  .bnav-btn.active{color:var(--p);background:var(--ps)}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.bnav,.main,.auth-wrap,.toast{display:none!important}
+  #printArea{display:block!important;padding:18px;font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap}
+}
 </style>
 </head>
 <body>
+
 <div class="auth-wrap" id="auth">
-  <section class="card auth-card">
-    <div class="brand"><span class="badge">Permendikdasmen 13/2025 • KMA 450/2024</span><h1>GURU PINTAR AI</h1><p>Guru Fokus Mengajar, AI Membantu Selebihnya.</p></div>
+  <section class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div><span class="badge">Permendikdasmen 13/2025 • KMA 450/2024</span></div>
+      <h1>GURU PINTAR AI</h1>
+      <p>Guru Fokus Mengajar, AI Membantu Selebihnya.</p>
+    </div>
     <div id="loginForm">
-      <h2 style="margin:0 0 8px;font-size:18px">Masuk ke Akun</h2>
+      <h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">Masuk ke Akun</h2>
       <label>Email</label><input id="loginEmail" type="email" placeholder="Email guru">
       <label>Password</label><input id="loginPassword" type="password" placeholder="Password">
       <button class="full" id="loginBtn" onclick="login()">Masuk</button>
       <div class="switch">Belum punya akun? <a onclick="toggleAuth(true)">Daftar sekarang</a></div>
     </div>
     <div id="registerForm" class="hidden">
-      <h2 style="margin:0 0 8px;font-size:18px">Daftar Akun Guru</h2>
+      <h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">Daftar Akun Guru</h2>
       <label>Nama lengkap</label><input id="fullName" type="text" placeholder="Contoh: Budi Santoso, S.Pd.">
       <label>Email</label><input id="registerEmail" type="email" placeholder="Email aktif">
       <label>Password</label><input id="registerPassword" type="password" minlength="8" placeholder="Minimal 8 karakter">
@@ -80,46 +232,136 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
 <div id="app" class="hidden">
   <header class="topbar">
     <div class="tb-in">
-      <div><strong>GURU PINTAR AI</strong> <span id="hdrSchool" style="color:var(--m);font-size:13px"></span></div>
-      <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span id="welcome"></span><button class="sec sm" onclick="logout()">Keluar</button></div>
+      <div class="tb-brand" onclick="go('beranda')">
+        <div class="tb-logo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div>
+          <strong>GURU PINTAR AI</strong>
+          <span id="hdrSchool">Ruang Kerja Guru</span>
+        </div>
+      </div>
+      <nav class="nav-pills">
+        <button class="tab active" data-t="beranda" onclick="go('beranda')">Beranda</button>
+        <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
+        <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
+        <button class="tab" data-t="foto" onclick="go('foto')">Foto Materi</button>
+        <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen</button>
+        <button class="tab" data-t="profil" onclick="go('profil')">Profil</button>
+      </nav>
+      <div class="tb-user">
+        <span class="user-chip" id="welcome">Guru</span>
+        <button class="sec sm" onclick="logout()">Keluar</button>
+      </div>
     </div>
-    <nav class="tabs">
-      <button class="tab active" data-t="beranda" onclick="go('beranda')">Beranda</button>
-      <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
-      <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
-      <button class="tab" data-t="foto" onclick="go('foto')">AI Foto Materi</button>
-      <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen Saya</button>
-      <button class="tab" data-t="profil" onclick="go('profil')">Profil Mengajar</button>
-    </nav>
   </header>
 
   <main class="main">
+    <!-- BERANDA: EDTECH BENTO MODERN -->
     <section id="t-beranda">
-      <div class="panel">
-        <h2>Ruang Kerja Guru</h2>
-        <p class="sub">Acuan kurikulum aktif: <b>Permendikdasmen No. 13/2025</b> (Pembelajaran Mendalam &amp; 8 Dimensi Profil Lulusan) dan <b>KMA 450/2024 jo. 1503/2025</b>. Unduh ke <b>Word, Excel, PPT &amp; PDF</b>.</p>
-        <div class="g3">
-          <div class="stat"><small>Dokumen Tersimpan</small><div id="stDocs">0</div></div>
-          <div class="stat"><small>Jenjang / Fase</small><div id="stLevel" style="font-size:16px">Belum diatur</div></div>
-          <div class="stat"><small>Mapel Default</small><div id="stSubj" style="font-size:16px">Belum diatur</div></div>
-        </div>
-        <div class="row">
-          <button onclick="go('perangkat')">+ Perangkat Ajar</button>
-          <button class="out" onclick="go('soal')">+ Soal &amp; Kisi-kisi</button>
-          <button class="out" onclick="go('foto')">+ AI Foto Materi</button>
-          <button class="sec" onclick="go('profil')">Profil Mengajar</button>
+      <div class="hero">
+        <h2 id="heroName">Halo, Ibu &amp; Bapak Guru!</h2>
+        <p>Asisten AI untuk Guru Indonesia — susun Perangkat Ajar, Kisi-kisi 7 Kolom Resmi, Soal, hingga ketik ulang foto buku dalam hitungan detik sesuai <b>Permendikdasmen 13/2025</b> &amp; <b>KMA 450/2024</b>.</p>
+        <div class="hero-pills">
+          <span class="hpill" id="heroLevel">SD / SMP / SMA</span>
+          <span class="hpill" id="heroSubj">Semua Mapel</span>
+          <span class="hpill" id="heroDocs">0 Dokumen</span>
+          <span class="hpill">AI Aktif • Tier Gratis</span>
         </div>
       </div>
-      <div class="g3">
-        <div class="card"><span class="badge">Aktif</span><h3>Perangkat Ajar</h3><p class="sub">Bab resmi SD/MI, SMP/MTs &amp; SMA/SMK terverifikasi, 8 Dimensi Profil Lulusan &amp; manual.</p><button class="sm" onclick="go('perangkat')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>Soal &amp; Kisi-kisi</h3><p class="sub">Jumlah soal bebas (5–100+), kisi-kisi, kunci &amp; rubrik.</p><button class="sm" onclick="go('soal')">Buka</button></div>
-        <div class="card"><span class="badge">Aktif</span><h3>AI Foto Materi</h3><p class="sub">Foto buku/soal → ketik ulang, rangkum &amp; bahas pakai AI.</p><button class="sm" onclick="go('foto')">Buka</button></div>
+
+      <div class="bento-top">
+        <!-- Bento 1: AI Foto Materi -->
+        <article class="bcard">
+          <div class="bcard-head">
+            <div class="bcard-title">
+              <div class="ic-box ic-green">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div><h3>AI Foto Materi</h3><small>Foto buku &amp; bahas soal instan</small></div>
+            </div>
+            <span class="badge">AI</span>
+          </div>
+          <div class="scan-frame" onclick="go('foto')">
+            <div class="scan-icon">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M8 12h8M8 9h5M8 15h6"/></svg>
+            </div>
+            <p>Ambil foto buku paket atau LKS untuk diketik ulang, dirangkum, atau dibahas otomatis.</p>
+          </div>
+          <button class="full" style="margin-top:0" onclick="go('foto')">Ambil / Unggah Foto</button>
+        </article>
+
+        <!-- Bento 2: Perangkat Ajar -->
+        <article class="bcard">
+          <div class="bcard-head">
+            <div class="bcard-title">
+              <div class="ic-box ic-navy">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+              </div>
+              <div><h3>Perangkat Ajar</h3><small>Kurikulum Merdeka &amp; KMA</small></div>
+            </div>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-tile" onclick="go('perangkat')">Modul Ajar</div>
+            <div class="mini-tile" onclick="go('perangkat')">RPP 1 Lembar</div>
+            <div class="mini-tile" onclick="go('perangkat')">Deep Learning</div>
+            <div class="mini-tile" onclick="go('perangkat')">8 Dimensi Lulusan</div>
+          </div>
+          <button class="out full" style="margin-top:0" onclick="go('perangkat')">Buka Perangkat Ajar →</button>
+        </article>
+
+        <!-- Bento 3: Soal & Kisi-kisi -->
+        <article class="bcard">
+          <div class="bcard-head">
+            <div class="bcard-title">
+              <div class="ic-box ic-amber">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              </div>
+              <div><h3>Soal &amp; Kisi-kisi</h3><small>Tabel 7 kolom resmi</small></div>
+            </div>
+          </div>
+          <div class="feat-list">
+            <span class="fpill">Format 7 Kolom Resmi</span>
+            <span class="fpill">Level L1 / L2 / L3</span>
+            <span class="fpill">PG &amp; Uraian</span>
+            <span class="fpill">Jumlah Soal Bebas</span>
+            <span class="fpill">Word, Excel, PPT, PDF</span>
+            <span class="fpill">SD • SMP • SMA/SMK</span>
+          </div>
+          <button class="navy full" style="margin-top:0" onclick="go('soal')">Buat Soal &amp; Kisi-kisi</button>
+        </article>
+      </div>
+
+      <div class="bento-bot">
+        <!-- Bento 4: Dokumen Terbaru -->
+        <article class="bcard">
+          <div class="bcard-head">
+            <div class="bcard-title"><div><h3>Dokumen Tersimpan Terbaru</h3><small>Tersimpan aman di akun pribadimu (RLS aktif)</small></div></div>
+            <button class="sec sm" onclick="go('dokumen')">Lihat Semua</button>
+          </div>
+          <div id="recentDocs"><div class="empty-mini">Memuat dokumen...</div></div>
+        </article>
+
+        <!-- Bento 5: Ringkasan Profil Mengajar -->
+        <article class="bcard">
+          <div class="bcard-head">
+            <div class="bcard-title"><div><h3>Profil Mengajar</h3><small>Default otomatis setiap buat dokumen</small></div></div>
+            <button class="out sm" onclick="go('profil')">Atur</button>
+          </div>
+          <div class="g2" style="gap:10px;margin-bottom:10px">
+            <div class="stat"><small>Total Dokumen</small><div id="stDocs">0</div></div>
+            <div class="stat"><small>Jenjang / Fase</small><div id="stLevel" style="font-size:14.5px">Belum diatur</div></div>
+          </div>
+          <div class="stat"><small>Mapel Default</small><div id="stSubj" style="font-size:14.5px">Belum diatur</div></div>
+        </article>
       </div>
     </section>
 
+    <!-- PERANGKAT AJAR -->
     <section id="t-perangkat" class="hidden">
       <div class="panel">
         <h2>Pembuat Perangkat Ajar (Modul Ajar / RPP)</h2>
+        <p class="sub">Bab resmi SD/MI, SMP/MTs &amp; SMA/SMK sudah terverifikasi. Tetap tersedia opsi tulis manual.</p>
         <div class="warn"><b>Privasi (UU PDP):</b> Jangan masukkan nama lengkap, NISN, atau data pribadi siswa.</div>
         <div class="g2">
           <div><label>Jenis Dokumen</label><select id="paType"><option>Modul Ajar (Kurikulum Merdeka)</option><option>RPP Ringkas 1 Lembar</option></select></div>
@@ -147,9 +389,11 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       </div>
     </section>
 
+    <!-- SOAL & KISI-KISI -->
     <section id="t-soal" class="hidden">
       <div class="panel">
         <h2>Pembuat Soal, Kisi-kisi &amp; Kunci Jawaban</h2>
+        <p class="sub">Format kisi-kisi standar Kurikulum Merdeka <b>7 kolom resmi</b> dengan level kognitif <b>L1 / L2 / L3</b>.</p>
         <div class="warn"><b>Privasi (UU PDP):</b> Hindari nama lengkap siswa atau kasus sensitif sekolah pada contoh soal.</div>
         <div class="g2">
           <div><label>Kelas / Fase</label><select id="sqGradeSel" onchange="onGradeChange('sq')"></select><input id="sqGradeMan" class="manual-in hidden" placeholder="Tulis kelas / fase manual..."></div>
@@ -163,7 +407,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
         <div class="row"><button id="sqGenBtn" onclick="genSoal()">Susun Kisi-kisi &amp; Soal</button><button class="sec" onclick="clearSQ()">Kosongkan</button></div>
       </div>
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <h3 style="margin:0">Hasil Kisi-kisi &amp; Soal</h3>
           <div class="view-tabs">
             <button id="sqBtnPreview" type="button" onclick="setViewMode('sq','preview')">Pratinjau Tabel</button>
@@ -185,6 +429,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       </div>
     </section>
 
+    <!-- AI FOTO MATERI -->
     <section id="t-foto" class="hidden">
       <div class="panel">
         <h2>AI Foto Materi (Ketik Ulang &amp; Kerjakan)</h2>
@@ -210,7 +455,7 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
               <button id="ftBtn" onclick="processFotoAI()">Proses Foto dengan AI</button>
               <button class="sec" onclick="clearFoto()">Reset</button>
             </div>
-            <div class="info">Terhubung ke Supabase Edge Function <b><code>guru-ai</code></b> (Gemini Flash/Flash-Lite gratis, API key aman di server).</div>
+            <div class="info">Terhubung ke Supabase Edge Function <b><code>guru-ai</code></b> (API key aman di server).</div>
           </div>
         </div>
       </div>
@@ -229,10 +474,14 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       </div>
     </section>
 
+    <!-- DOKUMEN SAYA -->
     <section id="t-dokumen" class="hidden">
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Dokumen Saya</h2><button class="sec sm" onclick="loadDocs()">Muat Ulang</button></div>
-        <div class="g2" style="margin:10px 0 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2>Dokumen Saya</h2>
+          <button class="sec sm" onclick="loadDocs()">Muat Ulang</button>
+        </div>
+        <div class="g2" style="margin:12px 0 14px">
           <input id="dSearch" placeholder="Cari judul dokumen..." oninput="renderDocs()">
           <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option><option value="materi_lkpd">AI Foto Materi</option></select>
         </div>
@@ -240,10 +489,11 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       </div>
     </section>
 
+    <!-- PROFIL MENGAJAR -->
     <section id="t-profil" class="hidden">
       <div class="panel">
         <h2>Profil Mengajar Guru</h2>
-        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat (bisa pilih daftar atau tulis manual).</p>
+        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat.</p>
         <div class="g2">
           <div><label>Nama Lengkap &amp; Gelar</label><input id="pName"></div>
           <div><label>Nama Sekolah / Madrasah</label><input id="pSchool"></div>
@@ -257,7 +507,32 @@ button.del{background:#fee2e2;color:var(--err)}button.sm{padding:6px 11px;font-s
       </div>
     </section>
   </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bnav" aria-label="Navigasi utama">
+    <button class="bnav-btn active" data-t="beranda" onclick="go('beranda')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="bnav-btn" data-t="perangkat" onclick="go('perangkat')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Perangkat</span>
+    </button>
+    <button class="bnav-btn" data-t="soal" onclick="go('soal')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      <span>Soal</span>
+    </button>
+    <button class="bnav-btn" data-t="foto" onclick="go('foto')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Foto AI</span>
+    </button>
+    <button class="bnav-btn" data-t="dokumen" onclick="go('dokumen')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Dokumen</span>
+    </button>
+  </nav>
 </div>
+
 <div id="printArea"></div><div id="toast" class="toast hidden"></div>
 
 <script>
@@ -841,7 +1116,7 @@ let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 
 const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2800)};
 const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
 const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
-const go=t=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));["beranda","perangkat","soal","foto","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs()};
+const go=t=>{document.querySelectorAll(".tab,.bnav-btn").forEach(b=>b.classList.toggle("active",b.dataset.t===t));window.scrollTo({top:0,behavior:"smooth"});["beranda","perangkat","soal","foto","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs()};
 const pKey=()=>user?"gpai_"+user.id:"gpai_g";
 
 async function register(){
@@ -876,11 +1151,24 @@ async function loadProfile(){
   setField("pGrade",prof.grade);setField("pSubj",prof.subject);updStats();
 }
 function updStats(){
-  $("welcome").textContent="Halo, "+prof.full_name;
+  const nm=prof.full_name||"Ibu & Bapak Guru";
+  $("welcome").textContent=nm;
+  if($("heroName"))$("heroName").textContent="Halo, "+nm+"!";
   $("hdrSchool").textContent=prof.school_name?"• "+prof.school_name:"";
   $("stDocs").textContent=docs.length;
   $("stLevel").textContent=prof.grade||prof.education_level||"Belum diatur";
   $("stSubj").textContent=prof.subject||"Belum diatur";
+  if($("heroLevel"))$("heroLevel").textContent=prof.grade||prof.education_level||"SD / SMP / SMA";
+  if($("heroSubj"))$("heroSubj").textContent=prof.subject||"Semua Mapel";
+  if($("heroDocs"))$("heroDocs").textContent=docs.length+" Dokumen";
+  renderRecentDocs();
+}
+function renderRecentDocs(){
+  const box=$("recentDocs");if(!box)return;
+  if(!docs.length){box.innerHTML=`<div class="empty-mini">Belum ada dokumen tersimpan. Mulai buat <b>Perangkat Ajar</b> atau <b>Soal &amp; Kisi-kisi</b> pertamamu!</div>`;return}
+  const lbl=t=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":"Perangkat Ajar";
+  const cls=t=>t==="soal_evaluasi"?"tag-blue":t==="materi_lkpd"?"tag-amber":"tag-green";
+  box.innerHTML=docs.slice(0,4).map(d=>`<div class="mini-doc"><div class="mini-doc-info"><strong>${escHtml(d.title)}</strong><div><span class="mini-tag ${cls(d.doc_type)}">${lbl(d.doc_type)}</span> <small>${new Date(d.updated_at||d.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"short"})}</small></div></div><button class="sm out" onclick="openDoc('${d.id}')">Buka</button></div>`).join("");
 }
 function prefill(){["pa","sq"].forEach(p=>{if(prof.grade)setField(p+"Grade",prof.grade);if(prof.subject)setField(p+"Subj",prof.subject);loadTopicOptions(p)})}
 async function saveProfile(){
@@ -899,7 +1187,7 @@ function renderPreview(prefix){
   const text=$(prefix+"Out").value||"";
   const box=$(prefix+"Preview");
   if(!box)return;
-  box.innerHTML=text.trim()?textToWordHtml(text):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
+  box.innerHTML=text.trim()?textToWordHtml(text).replace(/\b(L1 \(Mudah\)|L1)\b/g,'<span class="lvl-pill l1">$1</span>').replace(/\b(L2 \(Sedang\)|L2)\b/g,'<span class="lvl-pill l2">$1</span>').replace(/\b(L3 \(HOTS\)|L3)\b/g,'<span class="lvl-pill l3">$1</span>'):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
 }
 function setViewMode(prefix,mode){
   const pv=$(prefix+"Preview"),ed=$(prefix+"Out");
