@@ -163,7 +163,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 .lvl-pill.l3{background:#fee2e2;color:#b91c1c}
 .view-tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:10px}
 .view-tabs button{padding:5px 12px;font-size:12.5px;background:transparent;color:var(--m);border-radius:8px}
-.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.exam-bar{margin:12px 0 6px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}.exam-toggle{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)}.exam-toggle input{width:16px;height:16px;margin:0;accent-color:var(--p);cursor:pointer}.exam-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}.exam-opts label{margin:0 0 3px;font-size:11.5px}.exam-opts select,.exam-opts input{padding:7px 10px;font-size:13px;border-radius:9px}.priv-foot{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}.priv-foot a{color:var(--p);text-decoration:none;font-weight:600}.priv-foot a:hover{text-decoration:underline}@media(max-width:640px){.exam-opts{grid-template-columns:1fr}}.exam-id-box{width:100%;border-collapse:collapse;margin:6pt 0 8pt;font-family:'Times New Roman',serif;font-size:10pt}.exam-id-box td{border:0.6pt solid #334155!important;padding:4pt 6pt;vertical-align:top}.exam-note{border:0.6pt solid #94a3b8;background:#f8fafc;padding:5pt 8pt;margin:0 0 8pt;font-family:Arial,sans-serif;font-size:8.6pt;color:#1e293b}.exam-sep{page-break-before:always;break-before:page;margin-top:0;padding-top:4pt}.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
 .outbox{min-height:340px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:13px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
@@ -317,6 +317,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       <div class="switch">Sudah punya akun? <a onclick="toggleAuth(false)">Masuk</a></div>
     </div>
     <div id="authMsg" class="msg hidden"></div>
+    <div class="priv-foot">Dengan masuk, Anda menyetujui <a href="privacy.html">Kebijakan Privasi</a> (UU PDP).</div>
   </section>
 </div>
 
@@ -408,9 +409,9 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
                 <span>RPP / RPM</span>
               </div>
-              <div class="mini-tile" onclick="quickPA('Modul Ajar (Kurikulum Merdeka)','Project Based Learning (PjBL)')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                <span>8 Dimensi</span>
+              <div class="mini-tile" onclick="quickPA('LKPD & Rubrik Penilaian','Pembelajaran Mendalam (Deep Learning)')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>LKPD &amp; Rubrik</span>
               </div>
             </div>
           </div>
@@ -470,7 +471,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <p class="sub">Bab resmi SD/MI, SMP/MTs &amp; SMA/SMK sudah terverifikasi. Tetap tersedia opsi tulis manual.</p>
         <div class="warn"><b>Privasi (UU PDP):</b> Jangan masukkan nama lengkap, NISN, atau data pribadi siswa.</div>
         <div class="g2">
-          <div><label>Jenis Dokumen</label><select id="paType"><option>RPP / RPM (Pembelajaran Mendalam • 2026)</option><option>Modul Ajar (Kurikulum Merdeka)</option><option>RPP Ringkas 1 Lembar</option></select></div>
+          <div><label>Jenis Dokumen</label><select id="paType"><option>RPP / RPM (Pembelajaran Mendalam • 2026)</option><option>Modul Ajar (Kurikulum Merdeka)</option><option>RPP Ringkas 1 Lembar</option><option>LKPD &amp; Rubrik Penilaian</option></select></div>
           <div><label>Alokasi Waktu</label><select id="paTimeSel" onchange="toggleManual('paTime')"></select><input id="paTimeMan" class="manual-in hidden" placeholder="Tulis alokasi waktu manual..."></div>
           <div><label>Kelas / Fase</label><select id="paGradeSel" onchange="onGradeChange('pa')"></select><input id="paGradeMan" class="manual-in hidden" placeholder="Tulis kelas / fase manual..."></div>
           <div><label>Mata Pelajaran</label><select id="paSubjSel" onchange="onSubjChange('pa')"></select><input id="paSubjMan" class="manual-in hidden" placeholder="Tulis mata pelajaran manual..."></div>
@@ -524,6 +525,14 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <label>Isi Dokumen</label>
         <div id="sqPreview" class="preview-box hidden"></div>
         <textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..." oninput="if(!$('sqPreview').classList.contains('hidden'))renderPreview('sq')"></textarea>
+        <div class="exam-bar">
+          <label class="exam-toggle"><input type="checkbox" id="sqExamMode" onchange="toggleExamOpts()"> Mode Naskah Ujian siap fotokopi (Word / PDF otomatis pisah lembar siswa &amp; kunci)</label>
+          <div id="sqExamOpts" class="exam-opts hidden">
+            <div><label>Jenis Ujian</label><select id="sqExamType"><option value="Ulangan Harian (UH)">UH (Ulangan Harian)</option><option value="Penilaian Tengah Semester (PTS)">PTS</option><option value="Penilaian Akhir Semester (PAS)">PAS</option><option value="Sumatif Akhir Tahun (SAT)">SAT</option><option value="Sumatif Akhir Bab">Sumatif Akhir Bab</option></select></div>
+            <div><label>Alokasi Waktu</label><input id="sqExamDur" value="60 Menit" placeholder="Misal: 90 Menit"></div>
+            <div><label>Semester / TA</label><input id="sqExamSem" value="Semester Genap 2026/2027" placeholder="Semester / Tahun Ajaran"></div>
+          </div>
+        </div>
         <div class="row">
           <button onclick="saveDoc('soal_evaluasi')">Simpan</button>
           <button class="out" onclick="copyBox('sqOut')">Salin</button>
@@ -623,6 +632,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <div id="profMsg" class="msg hidden"></div>
       </div>
     </section>
+    <div class="priv-foot">&copy; 2026 GURU PINTAR AI &bull; <a href="privacy.html">Kebijakan Privasi (UU PDP)</a></div>
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
@@ -1358,6 +1368,54 @@ function buildKopHtml(title){
   const guru=prof.full_name||"Guru Penyusun";
   return `<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0"><tr><td class="kop-mark-cell"><div class="print-kop-mark"><svg viewBox="0 0 128 128" width="24" height="24" fill="#FFFFFF"><path d="M64 16 C66.2 32 72.5 38.5 87 41 C72.5 43.5 66.2 50 64 66 C61.8 50 55.5 43.5 41 41 C55.5 38.5 61.8 32 64 16 Z"/><path d="M61 62 C54 53 42 49 29 49 L29 83 C42 83 54 87 61 95 Z"/><path d="M67 62 C74 53 86 49 99 49 L99 83 C86 83 74 87 67 95 Z"/><path d="M21 58 L26 58 L26 87 C40 87 54 91 61 100 L67 100 C74 91 88 87 102 87 L102 58 L107 58 L107 93 C92 93 78 97 70 106 L58 106 C50 97 36 93 21 93 Z"/></svg></div></td><td><p class="kop-title">${escHtml(title)}</p><p class="kop-sub">${escHtml(school)}${prof.address?` — ${escHtml(prof.address)}`:""}<br>Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
 }
+function toggleExamOpts(){
+  const on=Boolean($("sqExamMode")?.checked);
+  if($("sqExamOpts"))$("sqExamOpts").classList.toggle("hidden",!on);
+}
+function splitExamSections(raw){
+  const lines=String(raw||"").replace(/\r\n/g,"\n").split("\n");
+  const idxKisi=lines.findIndex(l=>/^\s*(?:[#*>\-\s]*)?(?:A[\.\)]\s*)?KISI[- ]?KISI\b/i.test(l));
+  const idxSoal=lines.findIndex(l=>/^\s*(?:[#*>\-\s]*)?(?:B[\.\)]\s*)?NASKAH\s+SOAL\b/i.test(l));
+  const idxKunci=lines.findIndex(l=>/^\s*(?:[#*>\-\s]*)?(?:C[\.\)]\s*)?KUNCI\s+JAWABAN\b/i.test(l));
+  if(idxSoal===-1)return null;
+  const header=lines.slice(0,idxKisi!==-1&&idxKisi<idxSoal?idxKisi:idxSoal).join("\n").trim();
+  const kisi=idxKisi!==-1&&idxKisi<idxSoal?lines.slice(idxKisi,idxSoal).join("\n").trim():"";
+  const soal=idxKunci>idxSoal?lines.slice(idxSoal,idxKunci).join("\n").trim():lines.slice(idxSoal).join("\n").trim();
+  const kunci=idxKunci>idxSoal?lines.slice(idxKunci).join("\n").trim():"";
+  return {header,kisi,soal,kunci};
+}
+function buildExamHeaderBox(examType,dur,sem,forWord){
+  const mapel=getField("sqSubj")||"-";
+  const kelas=getField("sqGrade")||"-";
+  const tblStyle=forWord?' style="width:100%;border-collapse:collapse;margin:6pt 0 8pt;font-family:\'Times New Roman\',serif;font-size:9.8pt"':'';
+  const tdStyle=forWord?' style="border:0.6pt solid #334155;padding:3.5pt 6pt;vertical-align:top"':'';
+  const noteStyle=forWord?' style="border:0.6pt solid #94a3b8;background:#f8fafc;padding:4pt 7pt;margin:0 0 8pt;font-family:Arial,sans-serif;font-size:8.4pt;color:#1e293b"':'';
+  return `<table class="exam-id-box"${tblStyle}>`+
+    `<tr><td${tdStyle} width="54%"><b>Nama Siswa</b> : ........................................</td><td${tdStyle} width="46%"><b>Jenis</b> : ${escHtml(examType)}</td></tr>`+
+    `<tr><td${tdStyle}><b>Kelas / No. Absen</b> : ${escHtml(kelas)} / ..........</td><td${tdStyle}><b>Mapel</b> : ${escHtml(mapel)}</td></tr>`+
+    `<tr><td${tdStyle}><b>Hari / Tanggal</b> : ........................................</td><td${tdStyle}><b>Waktu</b> : ${escHtml(dur)}</td></tr>`+
+    `<tr><td${tdStyle}><b>Semester / TA</b> : ${escHtml(sem)}</td><td${tdStyle}><b>Nilai</b> : .................</td></tr>`+
+    `</table>`+
+    `<div class="exam-note"${noteStyle}><b>Petunjuk Pengerjaan:</b> Berdoalah sebelum mengerjakan. Bacalah setiap soal dengan teliti, kerjakan soal yang mudah terlebih dahulu, dan periksa kembali jawaban sebelum dikumpulkan.</div>`;
+}
+function buildExamDocBody(raw,forWord){
+  const examType=$("sqExamType")?.value||"Ulangan Harian (UH)";
+  const dur=($("sqExamDur")?.value||"60 Menit").trim();
+  const sem=($("sqExamSem")?.value||"Semester Genap 2026/2027").trim();
+  const parts=splitExamSections(raw);
+  const headBox=buildExamHeaderBox(examType,dur,sem,forWord);
+  if(!parts)return headBox+textToWordHtml(raw,forWord);
+  const studentBody=headBox+textToWordHtml(parts.soal,forWord);
+  const teacherChunks=[parts.kisi,parts.kunci].filter(Boolean).join("\n\n");
+  if(!teacherChunks)return studentBody;
+  const pageBreak=forWord
+    ?'<br clear="all" style="page-break-before:always" />'
+    :'<div class="exam-sep"></div>';
+  const teacherBanner=forWord
+    ?'<p style="margin:0 0 6pt;padding:4pt 6pt;background:#e6f4ef;border-left:3pt solid #176b55;font-family:Arial,sans-serif;font-size:9.5pt;font-weight:bold;color:#0f503f;text-align:left">LAMPIRAN KHUSUS GURU — KISI-KISI &amp; KUNCI JAWABAN (Jangan digandakan untuk siswa)</p>'
+    :'<p style="margin:0 0 6pt;padding:5px 8px;background:#e6f4ef;border-left:3px solid #176b55;font-family:Arial,sans-serif;font-size:9.5pt;font-weight:bold;color:#0f503f;text-align:left">LAMPIRAN KHUSUS GURU — KISI-KISI &amp; KUNCI JAWABAN (Jangan digandakan untuk siswa)</p>';
+  return studentBody+pageBreak+teacherBanner+textToWordHtml(teacherChunks,forWord);
+}
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
@@ -1365,7 +1423,8 @@ function exportWord(titleId,outId){
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
   const kop=`<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 6pt"><tr><td style="border:none;border-bottom:1.8pt solid #0f2942;padding:0 0 6pt;text-align:left"><p style="margin:0;font-family:'Times New Roman',serif;font-size:12pt;font-weight:bold;color:#0f2942;line-height:1.25;text-align:left">${escHtml(title)}</p><p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.6pt;color:#475569;text-align:left;line-height:1.3">${escHtml(school)}${prof.address?` — ${escHtml(prof.address)}`:""}<br>Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
-  const bodyHtml=textToWordHtml(text,true);
+  const isExam=outId==='sqOut'&&Boolean($('sqExamMode')?.checked);
+  const bodyHtml=isExam?buildExamDocBody(text,true):textToWordHtml(text,true);
   const foot=`<p style="margin-top:12pt;padding-top:4pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:7.8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.list-tbl,table.list-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
@@ -1597,9 +1656,9 @@ function updStats(){
 function renderRecentDocs(){
   const box=$("recentDocs");if(!box)return;
   if(!docs.length){box.innerHTML=`<div class="empty-mini">Belum ada dokumen tersimpan. Mulai buat <b>Perangkat Ajar</b> atau <b>Soal &amp; Kisi-kisi</b> pertamamu!</div>`;return}
-  const lbl=t=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":"Perangkat Ajar";
+  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
   const cls=t=>t==="soal_evaluasi"?"tag-blue":t==="materi_lkpd"?"tag-amber":"tag-green";
-  const rows=docs.slice(0,5).map(d=>`<tr><td class="doc-title-cell" title="${escHtml(d.title)}">${escHtml(d.title)}</td><td><span class="mini-tag ${cls(d.doc_type)}">${lbl(d.doc_type)}</span></td><td style="white-space:nowrap;color:var(--m)">${new Date(d.updated_at||d.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</td><td style="text-align:right"><button class="sm out" onclick="openDoc('${d.id}')">Buka</button></td></tr>`).join("");
+  const rows=docs.slice(0,5).map(d=>`<tr><td class="doc-title-cell" title="${escHtml(d.title)}">${escHtml(d.title)}</td><td><span class="mini-tag ${cls(d.doc_type)}">${lbl(d.doc_type,d.title)}</span></td><td style="white-space:nowrap;color:var(--m)">${new Date(d.updated_at||d.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</td><td style="text-align:right"><button class="sm out" onclick="openDoc('${d.id}')">Buka</button></td></tr>`).join("");
   box.innerHTML=`<table class="recent-tbl"><thead><tr><th>Nama Dokumen</th><th>Tipe</th><th>Tanggal</th><th style="text-align:right">Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function quickOpenSoal(){
@@ -1723,7 +1782,7 @@ async function genSoal(){
   }finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
 }
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
-function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");const title=$(tid).value.trim()||"Dokumen GURU PINTAR AI";const body=colorizeLevels(textToWordHtml(t,false));const foot=`<div class="print-foot"><span>Dibuat dengan GURU PINTAR AI</span><span>${escHtml(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}))}</span></div>`;$("printArea").innerHTML=buildKopHtml(title)+body+foot;const oldT=document.title;document.title=title;setTimeout(()=>{window.print();document.title=oldT},80)}
+function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");const title=$(tid).value.trim()||"Dokumen GURU PINTAR AI";const isExam=id==="sqOut"&&Boolean($("sqExamMode")?.checked);const body=colorizeLevels(isExam?buildExamDocBody(t,false):textToWordHtml(t,false));const foot=`<div class="print-foot"><span>Dibuat dengan GURU PINTAR AI</span><span>${escHtml(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}))}</span></div>`;$("printArea").innerHTML=buildKopHtml(title)+body+foot;const oldT=document.title;document.title=title;setTimeout(()=>{window.print();document.title=oldT},80)}
 async function saveDoc(type){
   if(!user)return;
   const map={modul_ajar:["paTitle","paOut","pa"],soal_evaluasi:["sqTitle","sqOut","sq"],materi_lkpd:["ftTitle","ftOut",null]};
@@ -1744,14 +1803,25 @@ function renderDocs(){
   const q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value;
   const list=docs.filter(d=>(f==="all"||d.doc_type===f)&&(!q||(d.title||"").toLowerCase().includes(q)));
   if(!list.length){$("docList").innerHTML=`<div class="msg">Belum ada dokumen tersimpan.</div>`;return}
-  const lbl=t=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":"Perangkat Ajar";
-  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${lbl(d.doc_type)} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
+  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
+  $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${lbl(d.doc_type,d.title)} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm out" onclick="dupDoc('${d.id}')">Duplikat</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
 }
 function openDoc(id){
   const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
   if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq",c.topic||"");$("sqOut").value=t;setViewMode("sq","preview");go("soal")}
   else if(d.doc_type==="materi_lkpd"){editId.materi_lkpd=id;$("ftTitle").value=d.title;$("ftOut").value=t;go("foto")}
   else{editId.modul_ajar=id;$("paTitle").value=d.title;setField("paGrade",c.grade);setField("paSubj",c.subject);loadTopicOptions("pa",c.topic||"");$("paOut").value=t;go("perangkat")}
+}
+async function dupDoc(id){
+  if(!user)return;
+  const d=docs.find(x=>x.id===id);if(!d)return;
+  const base=(d.title||"Dokumen").replace(/\s*\(Salinan(?:\s*\d+)?\)\s*$/i,"").trim();
+  const payload={user_id:user.id,title:base+" (Salinan)",doc_type:d.doc_type,content:d.content};
+  try{
+    const {error}=await db.from("documents").insert(payload);
+    if(error)throw error;
+    toast("Dokumen berhasil diduplikat!");await loadDocs();
+  }catch(x){toast("Gagal duplikat: "+x.message)}
 }
 async function delDoc(id){
   const d=docs.find(x=>x.id===id);if(!d||!confirm(`Hapus "${d.title}"?`))return;
