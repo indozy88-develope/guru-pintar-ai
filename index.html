@@ -605,11 +605,11 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <div class="warn"><b>Privasi (UU PDP):</b> Tulis jumlah hadir/tidak hadir saja (contoh: <code>28 hadir, 2 izin</code>) — jangan menulis nama lengkap siswa.</div>
         <div class="g2">
           <div><label>Tanggal</label><input id="jrDate" type="date"></div>
-          <div><label>Kelas / Rombel</label><input id="jrGrade" placeholder="Contoh: Kelas 5A / Fase C"></div>
-          <div><label>Mata Pelajaran</label><input id="jrSubj" placeholder="Contoh: PAI &amp; Budi Pekerti"></div>
-          <div><label>Jam Ke / Alokasi JP</label><input id="jrJp" placeholder="Contoh: Jam 1–2 (2 JP)"></div>
-          <div><label>Materi Pokok</label><input id="jrTopic" placeholder="Contoh: Al-Qur'an &amp; Hadis"></div>
-          <div><label>Metode Singkat</label><input id="jrMethod" placeholder="Contoh: Diskusi kelompok &amp; tanya jawab"></div>
+          <div><label>Kelas / Fase</label><select id="jrGradeSel" onchange="onGradeChange('jr')"></select><input id="jrGradeMan" class="manual-in hidden" placeholder="Tulis kelas / rombel manual (misal: 5A)..."></div>
+          <div><label>Mata Pelajaran</label><select id="jrSubjSel" onchange="onSubjChange('jr')"></select><input id="jrSubjMan" class="manual-in hidden" placeholder="Tulis mata pelajaran manual..."></div>
+          <div><label>Jam Ke / Alokasi JP</label><select id="jrJpSel" onchange="toggleManual('jrJp')"></select><input id="jrJpMan" class="manual-in hidden" placeholder="Tulis jam / JP manual (misal: Jam 2–4)..."></div>
+          <div><label>Materi Pokok / Bab (atau Manual)</label><select id="jrTopicSel" onchange="toggleManual('jrTopic')"></select><input id="jrTopicMan" class="manual-in hidden" placeholder="Tulis materi pokok manual..."></div>
+          <div><label>Metode Mengajar</label><select id="jrMethodSel" onchange="toggleManual('jrMethod')"></select><input id="jrMethodMan" class="manual-in hidden" placeholder="Tulis metode manual..."></div>
         </div>
         <div class="g2">
           <div><label>Rekap Kehadiran (Opsional, angka saja)</label><input id="jrAttend" placeholder="Contoh: 28 hadir, 1 sakit, 1 izin"></div>
@@ -1165,7 +1165,9 @@ function initDropdowns(){
   fillSelect("pSubjSel",SUBJECTS,"＋ Tulis mapel manual...","PAI & Budi Pekerti");
   fillSelect("paTimeSel",TIMES,"＋ Tulis alokasi waktu manual...");
   fillSelect("sqCountSel",COUNTS,"＋ Tulis jumlah manual (bebas)...","10");
-  ["pa","sq"].forEach(p=>{
+  fillSelect("jrJpSel",["Jam 1–2 (2 JP)","Jam 3–4 (2 JP)","Jam 5–6 (2 JP)","Jam 7–8 (2 JP)","Jam 1–3 (3 JP)","Jam 4–6 (3 JP)","1 JP (35–45 Menit)"],"＋ Tulis jam / JP manual...","Jam 1–2 (2 JP)");
+  fillSelect("jrMethodSel",["Diskusi Kelompok & Tanya Jawab","Problem Based Learning (PBL)","Project Based Learning (PjBL)","Discovery Learning","Pembelajaran Mendalam (Deep Learning)","Ceramah Interaktif & Latihan","Praktik / Demonstrasi","Presentasi & Refleksi"],"＋ Tulis metode manual...","Diskusi Kelompok & Tanya Jawab");
+  ["pa","sq","jr"].forEach(p=>{
     fillSelect(p+"GradeSel",CLASSES,"＋ Tulis kelas / fase manual...","Kelas 3 SD / Fase B");
     fillSelect(p+"SubjSel",SUBJECTS,"＋ Tulis mapel manual...","PAI & Budi Pekerti");
     loadTopicOptions(p);
@@ -1750,7 +1752,7 @@ function quickOpenSoal(){
   if(c)setField("sqCount",c);
   go("soal");
 }
-function prefill(){["pa","sq"].forEach(p=>{if(prof.grade)setField(p+"Grade",prof.grade);if(prof.subject)setField(p+"Subj",prof.subject);loadTopicOptions(p)});if($("qSqGrade")&&prof.grade&&CLASSES.includes(prof.grade))$("qSqGrade").value=prof.grade;if($("qSqSubj")&&prof.subject&&SUBJECTS.includes(prof.subject))$("qSqSubj").value=prof.subject}
+function prefill(){["pa","sq","jr"].forEach(p=>{if(prof.grade)setField(p+"Grade",prof.grade);if(prof.subject)setField(p+"Subj",prof.subject);loadTopicOptions(p)});if($("qSqGrade")&&prof.grade&&CLASSES.includes(prof.grade))$("qSqGrade").value=prof.grade;if($("qSqSubj")&&prof.subject&&SUBJECTS.includes(prof.subject))$("qSqSubj").value=prof.subject}
 async function saveProfile(){
   const b=$("saveProfBtn");b.disabled=true;
   const full_name=$("pName").value.trim(),school_name=$("pSchool").value.trim(),education_level=$("pLevel").value;
@@ -1914,12 +1916,15 @@ function initJurnalDefaults(){
   const today=new Date().toISOString().slice(0,10);
   if($("jrDate")&&!$("jrDate").value)$("jrDate").value=today;
   if($("jrMonth")&&!$("jrMonth").value)$("jrMonth").value=today.slice(0,7);
-  if($("jrGrade")&&!$("jrGrade").value&&prof.grade)$("jrGrade").value=prof.grade;
-  if($("jrSubj")&&!$("jrSubj").value&&prof.subject)$("jrSubj").value=prof.subject;
+  if($("jrGradeSel")&&prof.grade)setField("jrGrade",prof.grade);
+  if($("jrSubjSel")&&prof.subject)setField("jrSubj",prof.subject);
+  if($("jrTopicSel"))loadTopicOptions("jr");
   if($("rfCtx")&&!$("rfCtx").value&&(prof.subject||prof.grade))$("rfCtx").value=[prof.subject,prof.grade].filter(Boolean).join(" — ");
 }
 function clearJurnalForm(){
-  ["jrJp","jrTopic","jrMethod","jrAttend","jrNote"].forEach(id=>{if($(id))$(id).value=""});
+  ["jrAttend","jrNote","jrTopicMan","jrJpMan","jrMethodMan"].forEach(id=>{if($(id))$(id).value=""});
+  if($("jrTopicSel"))$("jrTopicSel").selectedIndex=0;
+  ["jrTopic","jrJp","jrMethod"].forEach(k=>toggleManual(k));
 }
 function getJurnalEntries(){
   const mo=$("jrMonth")?.value||"";
@@ -1951,8 +1956,8 @@ function renderJurnal(){
 async function saveJurnalEntry(){
   if(!user)return toast("Silakan masuk terlebih dahulu.");
   const date=$("jrDate").value||new Date().toISOString().slice(0,10);
-  const grade=$("jrGrade").value.trim(),subject=$("jrSubj").value.trim(),jp=$("jrJp").value.trim();
-  const topic=$("jrTopic").value.trim(),method=$("jrMethod").value.trim(),attend=$("jrAttend").value.trim(),note=$("jrNote").value.trim();
+  const grade=getField("jrGrade"),subject=getField("jrSubj"),jp=getField("jrJp");
+  const topic=getField("jrTopic"),method=getField("jrMethod"),attend=$("jrAttend").value.trim(),note=$("jrNote").value.trim();
   if(!topic)return toast("Isi Materi Pokok terlebih dahulu.");
   const title=`Jurnal ${date} — ${subject||"Mapel"} (${grade||"Kelas"})`;
   const payload={user_id:user.id,doc_type:"administrasi",title,content:{sub_type:"jurnal_harian",date,grade,subject,jp,topic,method,attend,note}};
