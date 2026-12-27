@@ -184,6 +184,12 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
     border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
     justify-content:space-around;box-shadow:0 -4px 20px rgba(15,23,42,.06)
   }
+  .bnav-btn{
+    flex:1;flex-direction:column;gap:3px;background:transparent;color:var(--m);
+    padding:6px 4px;font-size:10.5px;font-weight:600;border-radius:10px
+  }
+  .bnav-btn:hover{background:transparent;transform:none;color:var(--p)}
+  .bnav-btn.active{color:var(--p);background:var(--ps)}
 }
 @media(max-width:720px){
   .g2,.g3,.bento-top{grid-template-columns:1fr}
@@ -201,9 +207,30 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   .bnav-btn.active{color:var(--p);background:var(--ps)}
 }
 @media print{
-  body{background:#fff}
+  @page{size:A4 portrait;margin:14mm 14mm 16mm 14mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important}
   .topbar,.bnav,.main,.auth-wrap,.toast{display:none!important}
-  #printArea{display:block!important;padding:18px;font-family:"Times New Roman",serif;font-size:12pt;white-space:pre-wrap}
+  #printArea{display:block!important;color:#111!important;font-family:"Times New Roman",Georgia,serif;font-size:10.5pt;line-height:1.45;white-space:normal!important;padding:0!important}
+  #printArea .print-kop{display:flex;align-items:center;gap:12px;border-bottom:2.2pt solid #0f2942;padding-bottom:8pt;margin-bottom:11pt}
+  #printArea .print-kop-mark{width:34pt;height:34pt;border-radius:8pt;background:linear-gradient(135deg,#0f2942,#176b55);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #printArea .print-kop-txt h1{margin:0;font-size:13pt;color:#0f2942;line-height:1.2}
+  #printArea .print-kop-txt p{margin:2pt 0 0;font-size:8.8pt;color:#475569;font-family:Arial,sans-serif}
+  #printArea .print-meta{background:#f8fafc;border:0.8pt solid #cbd5e1;border-radius:5pt;padding:6pt 9pt;margin-bottom:10pt;font-size:9.3pt;font-family:Arial,sans-serif;color:#1e293b}
+  #printArea h2{font-size:11.2pt;color:#0f2942;margin:11pt 0 4pt;padding-bottom:2pt;border-bottom:0.8pt solid #cbd5e1;break-after:avoid;page-break-after:avoid}
+  #printArea p{margin:2pt 0 3pt}
+  #printArea .doc-bullet{padding-left:14pt;text-indent:-8pt;margin:1.5pt 0}
+  #printArea table{border-collapse:collapse;width:100%;margin:6pt 0 10pt;font-size:8.4pt;font-family:Arial,sans-serif;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere}
+  #printArea thead{display:table-header-group}
+  #printArea tr{break-inside:avoid;page-break-inside:avoid}
+  #printArea th{background:#e6f4ef!important;color:#0f503f!important;font-weight:bold;border:0.7pt solid #64748b;padding:4pt 4.5pt;text-align:left;vertical-align:middle}
+  #printArea td{border:0.6pt solid #94a3b8;padding:3.8pt 4.5pt;vertical-align:top;line-height:1.3}
+  #printArea tbody tr:nth-child(even) td{background:#f8fafc!important}
+  #printArea .lvl-pill{display:inline-block;padding:1pt 5pt;border-radius:99pt;font-size:7.6pt;font-weight:700;white-space:nowrap}
+  #printArea .lvl-pill.l1{background:#dbeafe!important;color:#1d4ed8!important}
+  #printArea .lvl-pill.l2{background:#fef3c7!important;color:#b45309!important}
+  #printArea .lvl-pill.l3{background:#fee2e2!important;color:#b91c1c!important}
+  #printArea .print-foot{margin-top:14pt;padding-top:6pt;border-top:0.6pt solid #cbd5e1;font-size:8pt;color:#64748b;font-family:Arial,sans-serif;display:flex;justify-content:space-between}
 }
 
 /* Opsi A: Bento Simetris Rapi */
@@ -224,7 +251,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 .quick-form select{padding:7px 10px!important;font-size:12.5px!important;border-radius:9px!important}
 .bcard > button.full{margin-top:0!important;padding:10px 14px!important;background:var(--p)!important;color:#fff!important;border:0!important}
 .bcard > button.full:hover{background:var(--pd)!important}
-.bento-bot{display:grid!important;grid-template-columns:1.85fr 1fr!important;gap:16px!important;align-items:start}
+.bento-bot{display:grid!important;grid-template-columns:1.85fr 1fr!important;gap:16px!important;align-items:stretch}
 .recent-wrap{overflow-x:auto}
 .recent-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
 .recent-tbl th{text-align:left;font-size:11.5px;font-weight:700;color:var(--m);padding:8px 10px;border-bottom:1px solid var(--bd);background:#f8fafc}
@@ -1056,70 +1083,220 @@ function cleanAIOutput(text){
     .replace(/\n{3,}/g,"\n\n")
     .trim();
 }
-function textToWordHtml(text){
-  const lines=String(text||"").split("\n");
-  let out="",inTable=false,isHeader=false;
-  const closeTable=()=>{if(inTable){out+="</table><br>";inTable=false;isHeader=false}};
+function splitPipeCols(line){
+  return line.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>c.trim());
+}
+function isMetaPipeLine(line){
+  const t=line.trim();
+  return /^(Satuan Pendidikan|Mata Pelajaran|Mapel|Topik|Penyusun|Kurikulum|Kelas|Fase|Bentuk|Alokasi|Tanggal)\s*:/i.test(t) && t.includes("|");
+}
+function isTableCandidate(line,inTable){
+  const t=line.trim();
+  if(!t||!t.includes("|")||isSepRow(t)||isMetaPipeLine(t))return false;
+  const cols=splitPipeCols(t);
+  if(t.startsWith("|")&&t.endsWith("|")&&cols.length>=2)return true;
+  if(cols.length>=4)return true;
+  if(/^No\b/i.test(cols[0])&&cols.length>=3)return true;
+  if(inTable&&cols.length>=3)return true;
+  return false;
+}
+function getWordColWidths(headers){
+  const n=headers.length;
+  if(n===7)return ["5%","19%","14%","29%","13%","11%","9%"];
+  if(n===6)return ["6%","22%","16%","30%","14%","12%"];
+  if(n===5)return ["6%","24%","24%","28%","18%"];
+  if(n===4)return ["8%","30%","34%","28%"];
+  return headers.map(()=>Math.floor(100/n)+"%");
+}
+function formatLevelInline(s,forWord){
+  const esc=escHtml(s);
+  if(forWord){
+    return esc
+      .replace(/\b(L1\s*\(Mudah\)|L1)\b/g,'<span style="background:#dbeafe;color:#1d4ed8;font-weight:bold;padding:1pt 4pt;border-radius:6pt">$1</span>')
+      .replace(/\b(L2\s*\(Sedang\)|L2)\b/g,'<span style="background:#fef3c7;color:#b45309;font-weight:bold;padding:1pt 4pt;border-radius:6pt">$1</span>')
+      .replace(/\b(L3\s*\(HOTS\)|L3)\b/g,'<span style="background:#fee2e2;color:#b91c1c;font-weight:bold;padding:1pt 4pt;border-radius:6pt">$1</span>');
+  }
+  return esc;
+}
+function textToWordHtml(text,forWord=false){
+  const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
+  let out="",inTable=false,tableRows=[];
+  const flushTable=()=>{
+    if(!inTable||!tableRows.length){inTable=false;tableRows=[];return}
+    const headers=tableRows[0];
+    const colCount=headers.length;
+    const widths=getWordColWidths(headers);
+    const colGroup=widths.map(w=>`<col style="width:${w}">`).join("");
+    const thHtml="<tr>"+headers.map((c,i)=>`<th style="width:${widths[i]};border:1px solid #64748b;padding:5pt 6pt;text-align:left;background:#e6f4ef;color:#0f503f;font-weight:bold;vertical-align:middle">${escHtml(c)}</th>`).join("")+"</tr>";
+    const tbHtml=tableRows.slice(1).map((r,ri)=>{
+      const padded=Array.from({length:colCount},(_,i)=>r[i]||"");
+      const bg=ri%2===1?"background:#f8fafc;":"";
+      return "<tr>"+padded.map((c,i)=>`<td style="width:${widths[i]};border:1px solid #94a3b8;padding:4.5pt 6pt;vertical-align:top;${bg}">${formatLevelInline(c,forWord)}</td>`).join("")+"</tr>";
+    }).join("");
+    out+=`<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:9pt;margin:6pt 0 12pt;table-layout:fixed;word-wrap:break-word"><colgroup>${colGroup}</colgroup><thead>${thHtml}</thead><tbody>${tbHtml}</tbody></table>`;
+    inTable=false;tableRows=[];
+  };
   lines.forEach(raw=>{
     const line=raw.trim();
-    if(!line){closeTable();out+="<p style='margin:4pt 0'>&nbsp;</p>";return}
+    if(!line){flushTable();out+="<div style='height:4pt'></div>";return}
     if(isSepRow(line))return;
-    const cols=line.split("|").map(c=>c.trim());
-    if(cols.length>=3){
-      if(!inTable){out+="<table border='1' cellspacing='0' cellpadding='5' style='border-collapse:collapse;width:100%;font-size:10.5pt;margin:6pt 0'>";inTable=true;isHeader=true}
-      const tag=isHeader?"th":"td";
-      const bg=isHeader?"background:#e6f4ef;color:#10503f;font-weight:bold;":"";
-      out+="<tr>"+cols.map(c=>`<${tag} style='border:1px solid #94a3b8;padding:4pt 6pt;text-align:left;${bg}'>${escHtml(c)}</${tag}>`).join("")+"</tr>";
-      isHeader=false;
+    if(isTableCandidate(line,inTable)){
+      inTable=true;
+      tableRows.push(splitPipeCols(line));
       return;
     }
-    closeTable();
+    flushTable();
     if(/^[A-Z]\.\s+/.test(line)){
-      out+=`<h2 style='font-size:12pt;color:#176b55;margin:12pt 0 4pt'>${escHtml(line)}</h2>`;
+      out+=`<h2 style="font-size:11.5pt;color:#0f2942;border-bottom:1px solid #cbd5e1;padding-bottom:2pt;margin:12pt 0 5pt">${escHtml(line)}</h2>`;
+    }else if(/^•\s+/.test(line)||/^\-\s+/.test(line)){
+      out+=`<p class="doc-bullet" style="margin:2pt 0 2pt 12pt;text-indent:-8pt;line-height:1.42">• ${escHtml(line.replace(/^[•\-]\s+/,""))}</p>`;
+    }else if(isMetaPipeLine(line)){
+      out+=`<div class="print-meta" style="margin:2pt 0;padding:4pt 8pt;background:#f8fafc;border:1px solid #e2e8f0;font-size:9.5pt">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
     }else{
-      out+=`<p style='margin:2pt 0;line-height:1.45'>${escHtml(line)}</p>`;
+      out+=`<p style="margin:2pt 0;line-height:1.45">${escHtml(line)}</p>`;
     }
   });
-  closeTable();
+  flushTable();
   return out;
+}
+function parseDocBlocks(text){
+  const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
+  const blocks=[];let curTable=null;
+  const flush=()=>{if(curTable&&curTable.length){blocks.push({type:"table",rows:curTable});curTable=null}};
+  lines.forEach(raw=>{
+    const line=raw.trim();
+    if(!line){flush();return}
+    if(isSepRow(line))return;
+    if(isTableCandidate(line,Boolean(curTable))){
+      if(!curTable)curTable=[];
+      curTable.push(splitPipeCols(line));
+    }else{
+      flush();
+      blocks.push({type:/^[A-Z]\.\s+/.test(line)?"heading":"text",text:line});
+    }
+  });
+  flush();
+  return blocks;
+}
+function buildKopHtml(title){
+  const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  const school=prof.school_name||"Satuan Pendidikan";
+  const guru=prof.full_name||"Guru Penyusun";
+  return `<div class="print-kop"><div class="print-kop-mark"><svg viewBox="0 0 128 128" width="26" height="26" fill="#FFFFFF"><path d="M64 16 C66.2 32 72.5 38.5 87 41 C72.5 43.5 66.2 50 64 66 C61.8 50 55.5 43.5 41 41 C55.5 38.5 61.8 32 64 16 Z"/><path d="M61 62 C54 53 42 49 29 49 L29 83 C42 83 54 87 61 95 Z"/><path d="M67 62 C74 53 86 49 99 49 L99 83 C86 83 74 87 67 95 Z"/><path d="M21 58 L26 58 L26 87 C40 87 54 91 61 100 L67 100 C74 91 88 87 102 87 L102 58 L107 58 L107 93 C92 93 78 97 70 106 L58 106 C50 97 36 93 21 93 Z"/></svg></div><div class="print-kop-txt"><h1>${escHtml(title)}</h1><p>${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div></div>`;
 }
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
-  const bodyHtml=textToWordHtml(text);
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;color:#111}h1{font-size:14pt;color:#176b55;border-bottom:1.5pt solid #176b55;padding-bottom:4pt;margin-bottom:10pt}table{border-collapse:collapse;width:100%}</style></head><body><h1>${escHtml(title)}</h1>${bodyHtml}</body></html>`;
+  const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  const school=prof.school_name||"Satuan Pendidikan";
+  const guru=prof.full_name||"Guru Penyusun";
+  const kop=`<div style="border-bottom:2pt solid #0f2942;padding-bottom:6pt;margin-bottom:10pt"><h1 style="font-size:14pt;color:#0f2942;margin:0 0 2pt">${escHtml(title)}</h1><p style="font-family:Arial,sans-serif;font-size:9pt;color:#475569;margin:0">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div>`;
+  const bodyHtml=textToWordHtml(text,true);
+  const foot=`<p style="margin-top:14pt;padding-top:5pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8pt;color:#64748b">Dibuat dengan GURU PINTAR AI</p>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>@page{size:210mm 297mm;margin:1.8cm 1.6cm 1.8cm 1.6cm}body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.42;color:#111}table{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.8pt}th{background:#e6f4ef;color:#0f503f;font-weight:bold}tr{page-break-inside:avoid}</style></head><body>${kop}${bodyHtml}${foot}</body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) diunduh!");
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) rapi diunduh!");
+}
+function autoCols(rows,minW=6,maxW=48){
+  const maxC=Math.max(1,...rows.map(r=>r.length));
+  return Array.from({length:maxC},(_,ci)=>{
+    let len=minW;
+    rows.forEach(r=>{const v=String(r[ci]||"");if(v.length>len)len=v.length});
+    return {wch:Math.min(maxW,Math.max(minW,len+3))};
+  });
 }
 function exportExcel(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
   if(!text.trim())return toast("Belum ada isi dokumen.");
   if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba lagi.");
-  const rows=[[title],["Dibuat dengan GURU PINTAR AI"],[],["No","Bagian / Isi"]];let idx=1;
-  text.split("\n").forEach(line=>{
-    const c=line.trim();if(!c||isSepRow(c))return;
-    const p=c.replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim());
-    rows.push(p.length>=2?p:[idx++,c]);
-  });
-  const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:10},{wch:45},{wch:22},{wch:22},{wch:22},{wch:18}];
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Guru Pintar AI");XLSX.writeFile(wb,safeName(title)+".xlsx");
-  toast("File Excel (.xlsx) diunduh!");
+  const wb=XLSX.utils.book_new();
+  const blocks=parseDocBlocks(text);
+  const tables=blocks.filter(b=>b.type==="table");
+  const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  if(tables.length){
+    tables.forEach((tb,ti)=>{
+      const sheetRows=[[title],[`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"} • ${tgl}`],[],...tb.rows];
+      const ws=XLSX.utils.aoa_to_sheet(sheetRows);
+      ws["!cols"]=autoCols(tb.rows,6,46);
+      ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:Math.max(0,tb.rows[0].length-1)}},{s:{r:1,c:0},e:{r:1,c:Math.max(0,tb.rows[0].length-1)}}];
+      XLSX.utils.book_append_sheet(wb,ws,ti===0?"Kisi-kisi":"Tabel "+(ti+1));
+    });
+  }
+  const docRows=[[title],[`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"} • ${tgl}`],[],["No","Bagian / Isi"]];
+  let idx=1;
+  blocks.filter(b=>b.type!=="table").forEach(b=>docRows.push([b.type==="heading"?"":idx++,b.text]));
+  const wsDoc=XLSX.utils.aoa_to_sheet(docRows);
+  wsDoc["!cols"]=[{wch:7},{wch:92}];
+  wsDoc["!merges"]=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];
+  XLSX.utils.book_append_sheet(wb,wsDoc,"Dokumen");
+  XLSX.writeFile(wb,safeName(title)+".xlsx");
+  toast("File Excel (.xlsx) rapi diunduh!");
 }
 function exportPPT(titleId,outId){
-  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=cleanAIOutput($(outId).value);
-  if(!text.trim())return toast("Belum ada isi dokumen.");
+  const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",rawText=$(outId).value;
+  if(!rawText.trim())return toast("Belum ada isi dokumen.");
   if(typeof PptxGenJS==="undefined")return toast("Library PowerPoint sedang dimuat, coba lagi.");
   const pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";pptx.title=title;
-  const s1=pptx.addSlide();s1.background={color:"176B55"};
-  s1.addText("GURU PINTAR AI",{x:0.7,y:1.0,w:8.6,h:0.4,fontSize:14,bold:true,color:"A7F3D0"});
-  s1.addText(title,{x:0.7,y:1.6,w:8.6,h:1.6,fontSize:26,bold:true,color:"FFFFFF"});
-  s1.addText(`${prof.school_name||"Satuan Pendidikan"} • ${prof.full_name||"Guru"}`,{x:0.7,y:3.5,w:8.6,h:0.5,fontSize:15,color:"E2E8F0"});
-  const lines=text.split("\n").map(l=>l.trim()).filter(Boolean),sections=[];let cur={h:"Ringkasan",b:[]};
-  lines.forEach(l=>{if(/^[A-Z]\.\s+/.test(l)){if(cur.b.length)sections.push(cur);cur={h:l,b:[]}}else cur.b.push(l)});
-  if(cur.b.length)sections.push(cur);
-  sections.forEach(sec=>{for(let i=0;i<sec.b.length;i+=8){const sl=pptx.addSlide();sl.background={color:"F8FAFC"};sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.15,fill:{color:"176B55"}});sl.addText(i===0?sec.h:sec.h+" (lanjutan)",{x:0.6,y:0.4,w:8.8,h:0.6,fontSize:19,bold:true,color:"176B55"});sl.addText(sec.b.slice(i,i+8).join("\n"),{x:0.6,y:1.15,w:8.8,h:3.9,fontSize:13.5,color:"172033",valign:"top",lineSpacingMultiple:1.25})}});
-  pptx.writeFile({fileName:safeName(title)+".pptx"});toast("File PowerPoint (.pptx) diunduh!");
+  const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  const school=prof.school_name||"Satuan Pendidikan",guru=prof.full_name||"Guru Penyusun";
+  let slideNo=1;
+  const addFooter=sl=>{
+    sl.addShape(pptx.ShapeType.line,{x:0.5,y:5.22,w:9.0,h:0,line:{color:"CBD5E1",width:0.75}});
+    sl.addText(`GURU PINTAR AI • ${school}`,{x:0.5,y:5.26,w:7.5,h:0.25,fontSize:8.5,color:"64748B"});
+    sl.addText(`Hal. ${slideNo}`,{x:8.2,y:5.26,w:1.3,h:0.25,fontSize:8.5,color:"64748B",align:"right"});
+  };
+  const addHeader=(sl,heading)=>{
+    sl.background={color:"F8FAFC"};
+    sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:6.2,h:0.14,fill:{color:"0F2942"}});
+    sl.addShape(pptx.ShapeType.rect,{x:6.2,y:0,w:3.8,h:0.14,fill:{color:"176B55"}});
+    sl.addText(heading,{x:0.5,y:0.32,w:9.0,h:0.48,fontSize:16.5,bold:true,color:"0F2942"});
+    sl.addShape(pptx.ShapeType.line,{x:0.5,y:0.84,w:9.0,h:0,line:{color:"176B55",width:1.25}});
+  };
+  // Cover slide
+  const s1=pptx.addSlide();s1.background={color:"0F2942"};
+  s1.addShape(pptx.ShapeType.rect,{x:0,y:5.25,w:10,h:0.375,fill:{color:"176B55"}});
+  s1.addText("GURU PINTAR AI",{x:0.7,y:1.0,w:8.6,h:0.4,fontSize:13,bold:true,color:"6EE7B7"});
+  s1.addText(title,{x:0.7,y:1.55,w:8.6,h:1.8,fontSize:25,bold:true,color:"FFFFFF",valign:"middle"});
+  s1.addText(`${school}  •  ${guru}`,{x:0.7,y:3.65,w:8.6,h:0.45,fontSize:14,color:"E2E8F0"});
+  s1.addText(tgl,{x:0.7,y:4.1,w:8.6,h:0.35,fontSize:11.5,color:"94A3B8"});
+  // Content slides
+  const blocks=parseDocBlocks(cleanAIOutput(rawText));
+  let curHeading="Ringkasan Materi",textBuf=[];
+  const flushText=()=>{
+    if(!textBuf.length)return;
+    for(let i=0;i<textBuf.length;i+=9){
+      slideNo++;
+      const sl=pptx.addSlide();
+      addHeader(sl,i===0?curHeading:curHeading+" (lanjutan)");
+      sl.addText(textBuf.slice(i,i+9).join("\n"),{x:0.55,y:0.98,w:8.9,h:4.1,fontSize:12,color:"1E293B",valign:"top",lineSpacingMultiple:1.28});
+      addFooter(sl);
+    }
+    textBuf=[];
+  };
+  blocks.forEach(b=>{
+    if(b.type==="heading"){flushText();curHeading=b.text;return}
+    if(b.type==="table"){
+      flushText();
+      const hdr=b.rows[0],body=b.rows.slice(1);
+      const chunkSize=Math.max(4,Math.min(7,Math.floor(42/Math.max(1,hdr.length))));
+      for(let i=0;i<body.length;i+=chunkSize){
+        slideNo++;
+        const sl=pptx.addSlide();
+        addHeader(sl,i===0?curHeading+" — Tabel":curHeading+" — Tabel (lanjutan)");
+        const tblRows=[
+          hdr.map(c=>({text:c,options:{bold:true,fill:{color:"E6F4EF"},color:"0F503F",fontSize:8.5,align:"left"}})),
+          ...body.slice(i,i+chunkSize).map((r,ri)=>hdr.map((_,ci)=>({text:String(r[ci]||""),options:{fill:{color:ri%2===1?"F1F5F9":"FFFFFF"},color:"1E293B",fontSize:8,valign:"top"}})))
+        ];
+        sl.addTable(tblRows,{x:0.45,y:0.98,w:9.1,border:{type:"solid",pt:0.5,color:"94A3B8"},autoPage:false,valign:"top"});
+        addFooter(sl);
+      }
+      return;
+    }
+    textBuf.push(b.text);
+  });
+  flushText();
+  pptx.writeFile({fileName:safeName(title)+".pptx"});toast("File PowerPoint (.pptx) rapi diunduh!");
 }
 
 async function callAIEngine(payload){
@@ -1285,7 +1462,7 @@ function renderPreview(prefix){
   const text=$(prefix+"Out").value||"";
   const box=$(prefix+"Preview");
   if(!box)return;
-  box.innerHTML=text.trim()?colorizeLevels(textToWordHtml(text)):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
+  box.innerHTML=text.trim()?colorizeLevels(textToWordHtml(text,false)):"<p style='color:#64748b'>Belum ada isi dokumen.</p>";
 }
 function setViewMode(prefix,mode){
   const pv=$(prefix+"Preview"),ed=$(prefix+"Out");
@@ -1365,7 +1542,7 @@ async function genSoal(){
   }finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
 }
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
-function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");$("printArea").textContent=t;document.title=$(tid).value||"GURU PINTAR AI";window.print();document.title="GURU PINTAR AI"}
+function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");const title=$(tid).value.trim()||"Dokumen GURU PINTAR AI";const body=colorizeLevels(textToWordHtml(t,false));const foot=`<div class="print-foot"><span>Dibuat dengan GURU PINTAR AI</span><span>${escHtml(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}))}</span></div>`;$("printArea").innerHTML=buildKopHtml(title)+body+foot;const oldT=document.title;document.title=title;setTimeout(()=>{window.print();document.title=oldT},80)}
 async function saveDoc(type){
   if(!user)return;
   const map={modul_ajar:["paTitle","paOut","pa"],soal_evaluasi:["sqTitle","sqOut","sq"],materi_lkpd:["ftTitle","ftOut",null]};
