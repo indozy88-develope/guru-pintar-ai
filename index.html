@@ -608,6 +608,17 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
           <div><label>Kelas / Fase Default</label><select id="pGradeSel" onchange="toggleManual('pGrade')"></select><input id="pGradeMan" class="manual-in hidden" placeholder="Tulis kelas / fase manual..."></div>
           <div><label>Mata Pelajaran Default</label><select id="pSubjSel" onchange="toggleManual('pSubj')"></select><input id="pSubjMan" class="manual-in hidden" placeholder="Tulis mapel manual..."></div>
         </div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)">
+          <h3 style="margin:0 0 3px;font-size:15px;color:var(--navy)">Data Kop &amp; Lembar Pengesahan Resmi</h3>
+          <p class="sub" style="margin-bottom:10px">Otomatis mengisi <b>kop dokumen</b> dan <b>kolom tanda tangan</b> setiap unduh Word (.doc) &amp; Cetak/PDF. Disimpan di perangkat (opsional).</p>
+          <div class="g2">
+            <div><label>Nama Kepala Sekolah / Madrasah</label><input id="pPrincipalName" placeholder="Contoh: Drs. H. Ahmad Fauzi, M.Pd."></div>
+            <div><label>NIP Kepala Sekolah</label><input id="pPrincipalNip" placeholder="Contoh: 19750101 200003 1 001"></div>
+            <div><label>NIP Guru</label><input id="pTeacherNip" placeholder="Contoh: 19900202 201903 1 002"></div>
+            <div><label>Kota / Kabupaten (Tanggal Tanda Tangan)</label><input id="pCity" placeholder="Contoh: Bekasi"></div>
+            <div style="grid-column:1 / -1"><label>Alamat Sekolah / Madrasah (Kop Dokumen)</label><input id="pAddress" placeholder="Contoh: Jl. Pendidikan No. 10, Kec. Bekasi Timur, Kota Bekasi"></div>
+          </div>
+        </div>
         <div class="row"><button id="saveProfBtn" onclick="saveProfile()">Simpan Profil Mengajar</button></div>
         <div id="profMsg" class="msg hidden"></div>
       </div>
@@ -1190,8 +1201,12 @@ function listRowHtml(marker,bodyHtml,indentPt,markerW,justify){
 }
 function buildSignatureHtml(sigLines,forWord=false){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-  let leftTop="Mengetahui,",leftRole="Kepala Sekolah",leftName="(__________________________)",leftNip="";
-  let rightTop=tgl,rightRole="Guru Mata Pelajaran,",rightName=cleanPersonName(prof.full_name||""),rightNip="";
+  const dateLine=prof.city?`${prof.city}, ${tgl}`:tgl;
+  const defLeftName=prof.principal_name?cleanPersonName(prof.principal_name):"(__________________________)";
+  const defLeftNip=prof.principal_nip?`NIP. ${prof.principal_nip.replace(/^NIP[.:\s]*/i,"")}`:"";
+  const defRightNip=prof.teacher_nip?`NIP. ${prof.teacher_nip.replace(/^NIP[.:\s]*/i,"")}`:"";
+  let leftTop="Mengetahui,",leftRole=prof.school_name?`Kepala ${prof.school_name}`:"Kepala Sekolah",leftName=defLeftName,leftNip=defLeftNip;
+  let rightTop=dateLine,rightRole="Guru Mata Pelajaran,",rightName=cleanPersonName(prof.full_name||""),rightNip=defRightNip;
   const cleanLines=sigLines.map(x=>x.trim()).filter(Boolean);
   const isStacked=!cleanLines.some(l=>l.split(/\s{3,}/).length>=2);
   if(isStacked){
@@ -1200,9 +1215,9 @@ function buildSignatureHtml(sigLines,forWord=false){
       if(/^Mengetahui/i.test(l)){leftTop=l;side="left";return}
       if(/^Guru\b/i.test(l)){rightRole=l;side="right";return}
       if(/^Kepala\b/i.test(l)){leftRole=l;side="left";return}
-      if(/^NIP\b/i.test(l)){if(side==="left")leftNip=l;else rightNip=l;return}
+      if(/^NIP\b/i.test(l)){if(!/^NIP[.:\s]*$/i.test(l)){if(side==="left"&&!prof.principal_nip)leftNip=l;else if(side==="right"&&!prof.teacher_nip)rightNip=l;}return}
       if(/^[\(\s_\.]+\)$/.test(l)){
-        if(side==="left")leftName="(__________________________)";else rightName="(__________________________)";
+        if(side==="left"){if(!prof.principal_name)leftName="(__________________________)";}else{if(!prof.full_name)rightName="(__________________________)";}
         return;
       }
       if(/^[A-Za-z\s]+,\s*[\d\.\sA-Za-z]*\d{4}\s*$/.test(l)){rightTop=l;return}
@@ -1341,7 +1356,7 @@ function buildKopHtml(title){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
-  return `<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0"><tr><td class="kop-mark-cell"><div class="print-kop-mark"><svg viewBox="0 0 128 128" width="24" height="24" fill="#FFFFFF"><path d="M64 16 C66.2 32 72.5 38.5 87 41 C72.5 43.5 66.2 50 64 66 C61.8 50 55.5 43.5 41 41 C55.5 38.5 61.8 32 64 16 Z"/><path d="M61 62 C54 53 42 49 29 49 L29 83 C42 83 54 87 61 95 Z"/><path d="M67 62 C74 53 86 49 99 49 L99 83 C86 83 74 87 67 95 Z"/><path d="M21 58 L26 58 L26 87 C40 87 54 91 61 100 L67 100 C74 91 88 87 102 87 L102 58 L107 58 L107 93 C92 93 78 97 70 106 L58 106 C50 97 36 93 21 93 Z"/></svg></div></td><td><p class="kop-title">${escHtml(title)}</p><p class="kop-sub">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
+  return `<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0"><tr><td class="kop-mark-cell"><div class="print-kop-mark"><svg viewBox="0 0 128 128" width="24" height="24" fill="#FFFFFF"><path d="M64 16 C66.2 32 72.5 38.5 87 41 C72.5 43.5 66.2 50 64 66 C61.8 50 55.5 43.5 41 41 C55.5 38.5 61.8 32 64 16 Z"/><path d="M61 62 C54 53 42 49 29 49 L29 83 C42 83 54 87 61 95 Z"/><path d="M67 62 C74 53 86 49 99 49 L99 83 C86 83 74 87 67 95 Z"/><path d="M21 58 L26 58 L26 87 C40 87 54 91 61 100 L67 100 C74 91 88 87 102 87 L102 58 L107 58 L107 93 C92 93 78 97 70 106 L58 106 C50 97 36 93 21 93 Z"/></svg></div></td><td><p class="kop-title">${escHtml(title)}</p><p class="kop-sub">${escHtml(school)}${prof.address?` — ${escHtml(prof.address)}`:""}<br>Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
 }
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
@@ -1349,7 +1364,7 @@ function exportWord(titleId,outId){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
-  const kop=`<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 6pt"><tr><td style="border:none;border-bottom:1.8pt solid #0f2942;padding:0 0 6pt;text-align:left"><p style="margin:0;font-family:'Times New Roman',serif;font-size:12pt;font-weight:bold;color:#0f2942;line-height:1.25;text-align:left">${escHtml(title)}</p><p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.6pt;color:#475569;text-align:left">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
+  const kop=`<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 6pt"><tr><td style="border:none;border-bottom:1.8pt solid #0f2942;padding:0 0 6pt;text-align:left"><p style="margin:0;font-family:'Times New Roman',serif;font-size:12pt;font-weight:bold;color:#0f2942;line-height:1.25;text-align:left">${escHtml(title)}</p><p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.6pt;color:#475569;text-align:left;line-height:1.3">${escHtml(school)}${prof.address?` — ${escHtml(prof.address)}`:""}<br>Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
   const bodyHtml=textToWordHtml(text,true);
   const foot=`<p style="margin-top:12pt;padding-top:4pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:7.8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.list-tbl,table.list-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
@@ -1509,7 +1524,7 @@ async function processFotoAI(){
   }finally{btn.disabled=false;btn.textContent="Proses Foto dengan AI"}
 }
 
-let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka (Permendikdasmen 13/2025)"},docs=[],editId={modul_ajar:null,soal_evaluasi:null,materi_lkpd:null};
+let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka (Permendikdasmen 13/2025)",principal_name:"",principal_nip:"",teacher_nip:"",city:"",address:""},docs=[],editId={modul_ajar:null,soal_evaluasi:null,materi_lkpd:null};
 const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2800)};
 const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
 const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
@@ -1557,8 +1572,13 @@ async function checkSession(){
 async function loadProfile(){
   let lp={};try{lp=JSON.parse(localStorage.getItem(pKey())||"{}")}catch{}
   const {data}=await db.from("profiles").select("id,full_name,school_name,education_level").eq("id",user.id).maybeSingle();
-  prof={full_name:data?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"Kelas 3 SD / Fase B",subject:lp.subject||"PAI & Budi Pekerti",curriculum:lp.curriculum||"Kurikulum Merdeka (Permendikdasmen 13/2025)"};
+  prof={full_name:data?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"Kelas 3 SD / Fase B",subject:lp.subject||"PAI & Budi Pekerti",curriculum:lp.curriculum||"Kurikulum Merdeka (Permendikdasmen 13/2025)",principal_name:lp.principal_name||"",principal_nip:lp.principal_nip||"",teacher_nip:lp.teacher_nip||"",city:lp.city||"",address:lp.address||""};
   $("pName").value=prof.full_name;$("pSchool").value=prof.school_name;$("pLevel").value=prof.education_level;$("pCurr").value=prof.curriculum;
+  if($("pPrincipalName"))$("pPrincipalName").value=prof.principal_name;
+  if($("pPrincipalNip"))$("pPrincipalNip").value=prof.principal_nip;
+  if($("pTeacherNip"))$("pTeacherNip").value=prof.teacher_nip;
+  if($("pCity"))$("pCity").value=prof.city;
+  if($("pAddress"))$("pAddress").value=prof.address;
   setField("pGrade",prof.grade);setField("pSubj",prof.subject);updStats();
 }
 function updStats(){
@@ -1595,11 +1615,13 @@ async function saveProfile(){
   const b=$("saveProfBtn");b.disabled=true;
   const full_name=$("pName").value.trim(),school_name=$("pSchool").value.trim(),education_level=$("pLevel").value;
   const grade=getField("pGrade"),subject=getField("pSubj"),curriculum=$("pCurr").value;
+  const principal_name=($("pPrincipalName")?.value||"").trim(),principal_nip=($("pPrincipalNip")?.value||"").trim();
+  const teacher_nip=($("pTeacherNip")?.value||"").trim(),city=($("pCity")?.value||"").trim(),address=($("pAddress")?.value||"").trim();
   try{
     const {error}=await db.from("profiles").upsert({id:user.id,full_name,school_name,education_level},{onConflict:"id"});
     if(error)throw error;
-    localStorage.setItem(pKey(),JSON.stringify({grade,subject,curriculum}));
-    prof={full_name,school_name,education_level,grade,subject,curriculum};updStats();prefill();
+    localStorage.setItem(pKey(),JSON.stringify({grade,subject,curriculum,principal_name,principal_nip,teacher_nip,city,address}));
+    prof={full_name,school_name,education_level,grade,subject,curriculum,principal_name,principal_nip,teacher_nip,city,address};updStats();prefill();
     msg("profMsg","Profil Mengajar berhasil disimpan!","ok");toast("Profil tersimpan");
   }catch(x){msg("profMsg","Gagal menyimpan: "+x.message,"err")}finally{b.disabled=false}
 }
@@ -1738,6 +1760,13 @@ async function delDoc(id){
 }
 initDropdowns();
 db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s)checkSession()});
+(function(){
+  try{
+    const p=new URLSearchParams(location.search||location.hash.replace(/^#/,""));
+    const err=p.get("error_description")||p.get("error");
+    if(err)msg("authMsg","Gagal login Google: "+decodeURIComponent(err.replace(/\+/g," ")),"err");
+  }catch(_){}
+})();
 checkSession();
 </script>
 </body>
