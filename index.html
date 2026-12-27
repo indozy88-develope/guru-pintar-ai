@@ -55,6 +55,7 @@ button.ppt{background:#c2410c}button.ppt:hover{background:#9a3412}
 button.del{background:#fee2e2;color:var(--err)}button.del:hover{background:#fecaca}
 button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 
+.btn-google{width:100%;margin-top:8px;padding:11px 14px;background:#fff;color:#1f2937;border:1px solid #cbd5e1;border-radius:11px;font-size:13.5px;font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.06)}.btn-google:hover{background:#f8fafc;border-color:#94a3b8;transform:translateY(-1px)}.or-div{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:var(--m);font-size:12px;font-weight:600}.or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--bd)}
 .switch{text-align:center;margin-top:16px;font-size:13.5px;color:var(--m)}.switch a{color:var(--p);font-weight:700;cursor:pointer}
 .msg{margin-top:12px;padding:10px 13px;border-radius:10px;background:#f8fafc;border:1px solid var(--bd);font-size:13.5px}
 .msg.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.msg.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
@@ -220,7 +221,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       <h2 style="margin:0 0 8px;font-size:18px;color:var(--navy)">Masuk ke Akun</h2>
       <label>Email</label><input id="loginEmail" type="email" placeholder="Email guru">
       <label>Password</label><input id="loginPassword" type="password" placeholder="Password">
-      <button class="full" id="loginBtn" onclick="login()">Masuk</button>
+      <button class="full" id="loginBtn" onclick="login()">Masuk</button><div class="or-div">atau</div><button type="button" class="btn-google" id="googleLoginBtn" onclick="loginWithGoogle()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Masuk dengan Google</span></button>
       <div class="switch">Belum punya akun? <a onclick="toggleAuth(true)">Daftar sekarang</a></div>
     </div>
     <div id="registerForm" class="hidden">
@@ -228,7 +229,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       <label>Nama lengkap</label><input id="fullName" type="text" placeholder="Contoh: Budi Santoso, S.Pd.">
       <label>Email</label><input id="registerEmail" type="email" placeholder="Email aktif">
       <label>Password</label><input id="registerPassword" type="password" minlength="8" placeholder="Minimal 8 karakter">
-      <button class="full" id="registerBtn" onclick="register()">Buat Akun</button>
+      <button class="full" id="registerBtn" onclick="register()">Buat Akun</button><div class="or-div">atau</div><button type="button" class="btn-google" id="googleRegBtn" onclick="loginWithGoogle()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Daftar dengan Google</span></button>
       <div class="switch">Sudah punya akun? <a onclick="toggleAuth(false)">Masuk</a></div>
     </div>
     <div id="authMsg" class="msg hidden"></div>
@@ -1144,6 +1145,20 @@ async function login(){
   try{const {error}=await db.auth.signInWithPassword({email:e,password:pw});if(error)throw error;await checkSession()}
   catch(x){msg("authMsg","Gagal masuk: "+x.message,"err")}finally{b.disabled=false}
 }
+async function loginWithGoogle(){
+  const b1=$("googleLoginBtn"),b2=$("googleRegBtn");
+  if(b1)b1.disabled=true;if(b2)b2.disabled=true;
+  try{
+    const {error}=await db.auth.signInWithOAuth({
+      provider:"google",
+      options:{redirectTo:location.origin+location.pathname}
+    });
+    if(error)throw error;
+  }catch(x){
+    msg("authMsg","Gagal membuka Login Google: "+x.message+" (Pastikan provider Google sudah diaktifkan di Supabase).","err");
+    if(b1)b1.disabled=false;if(b2)b2.disabled=false;
+  }
+}
 async function logout(){await db.auth.signOut();user=null;docs=[];$("app").classList.add("hidden");$("auth").classList.remove("hidden")}
 async function checkSession(){
   const {data}=await db.auth.getSession();if(!data.session)return;
@@ -1153,7 +1168,7 @@ async function checkSession(){
 async function loadProfile(){
   let lp={};try{lp=JSON.parse(localStorage.getItem(pKey())||"{}")}catch{}
   const {data}=await db.from("profiles").select("id,full_name,school_name,education_level").eq("id",user.id).maybeSingle();
-  prof={full_name:data?.full_name||user.user_metadata?.full_name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"Kelas 3 SD / Fase B",subject:lp.subject||"PAI & Budi Pekerti",curriculum:lp.curriculum||"Kurikulum Merdeka (Permendikdasmen 13/2025)"};
+  prof={full_name:data?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email,school_name:data?.school_name||"",education_level:data?.education_level||"",grade:lp.grade||"Kelas 3 SD / Fase B",subject:lp.subject||"PAI & Budi Pekerti",curriculum:lp.curriculum||"Kurikulum Merdeka (Permendikdasmen 13/2025)"};
   $("pName").value=prof.full_name;$("pSchool").value=prof.school_name;$("pLevel").value=prof.education_level;$("pCurr").value=prof.curriculum;
   setField("pGrade",prof.grade);setField("pSubj",prof.subject);updStats();
 }
