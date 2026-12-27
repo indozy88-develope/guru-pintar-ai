@@ -148,6 +148,8 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 .preview-box p.doc-num{margin:3px 0 3px 22px;text-indent:-22px;text-align:justify}
 .preview-box p.doc-sub,.preview-box p.doc-opt{margin:2px 0 2px 36px;text-indent:-16px;text-align:left}
 .preview-box p.doc-bullet{margin:2px 0 2px 22px;text-indent:-12px;text-align:justify}
+.preview-box table.list-tbl{min-width:0!important;width:100%;border:0!important;margin:2px 0}
+.preview-box table.list-tbl td{border:0!important;background:transparent!important;padding:0 3px 0 0!important}
 .preview-box table.sig-tbl{min-width:0!important;width:100%;border:0!important;margin:18px 0 4px}
 .preview-box table.sig-tbl td{border:0!important;background:transparent!important;text-align:center;width:50%;padding:2px 10px}
 .preview-box table.sig-tbl td.sig-space{height:44px}
@@ -228,6 +230,8 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   #printArea p.sec-head{margin:9pt 0 2pt 0;padding:0;font-size:10.8pt;font-weight:bold;color:#0f2942;text-align:left!important;break-after:avoid;page-break-after:avoid}
   #printArea p.sub-label{margin:5pt 0 2pt;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left!important;break-after:avoid;page-break-after:avoid}
   #printArea table.id-tbl{width:100%;border-collapse:collapse;border:0!important;margin:2pt 0 5pt}
+  #printArea table.list-tbl{width:100%;border-collapse:collapse;border:0!important;margin:0.8pt 0}
+  #printArea table.list-tbl td{border:0!important;background:transparent!important;padding:0!important;vertical-align:top;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.32}
   #printArea table.id-tbl td{border:0!important;background:transparent!important;padding:1.2pt 2pt!important;vertical-align:top;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.3;text-align:left!important}
   #printArea p{margin:1.5pt 0 2.5pt;text-align:justify;text-justify:inter-word}
   #printArea p.doc-num{margin:1.5pt 0 1.5pt 16pt;text-indent:-16pt;text-align:justify;text-justify:inter-word}
@@ -1166,7 +1170,7 @@ function isIdLine(line){
   const m=line.match(/^([A-Za-z][A-Za-z\s\/]{1,26}):\s+(.+)$/);
   if(!m)return null;
   const k=m[1].trim();
-  if(!/^(Nama Guru|Penyusun|Guru|Sekolah|Satuan Pendidikan|Mata Pelajaran|Mapel|Kelas\s*\/?\s*Fase|Kelas|Fase|Materi\s*\/?\s*Bab|Materi|Topik\s*\/?\s*Bab|Topik|Alokasi Waktu|Model Pembelajaran|Model|Pendekatan|Kurikulum|Semester|Tahun Ajaran|Hari\s*\/?\s*Tanggal|Tanggal|Bentuk Soal|Bentuk|Jumlah Soal|Level)/i.test(k))return null;
+  if(!/^(Nama Sekolah|Nama Madrasah|Nama Guru|Penyusun|Guru|Sekolah|Madrasah|Satuan Pendidikan|Mata Pelajaran|Mapel|Kelas\s*\/?\s*Fase|Fase\s*\/?\s*Kelas|Kelas|Fase|Materi Pokok|Materi\s*\/?\s*Bab|Materi|Topik\s*\/?\s*Bab|Topik|Alokasi Waktu|Model Pembelajaran|Model|Pendekatan|Kurikulum|Semester|Tahun Ajaran|Hari\s*\/?\s*Tanggal|Tanggal|Bentuk Soal|Bentuk|Jumlah Soal|Level)/i.test(k))return null;
   return {k,v:m[2].trim()};
 }
 function boldLeadIn(text){
@@ -1175,6 +1179,14 @@ function boldLeadIn(text){
   return esc.replace(/^(\d{1,3}[.)]\s+|[a-e][.)]\s+|•\s+)?([^:]{2,42}:)(\s+)/,(_,pref,lbl,sp)=>{
     return `${pref||""}<strong>${lbl}</strong>${sp}`;
   });
+}
+function listRowHtml(marker,bodyHtml,indentPt,markerW,justify){
+  const padL=indentPt>0?`padding-left:${indentPt}pt;`:"";
+  const align=justify?"justify":"left";
+  return `<table class="list-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:1pt 0;${padL}"><tr>`+
+    `<td valign="top" style="width:${markerW}pt;border:none;padding:0 3pt 0 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.32;text-align:left">${escHtml(marker)}</td>`+
+    `<td valign="top" style="border:none;padding:0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.32;text-align:${align}">${bodyHtml}</td>`+
+    `</tr></table>`;
 }
 function buildSignatureHtml(sigLines,forWord=false){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
@@ -1193,6 +1205,7 @@ function buildSignatureHtml(sigLines,forWord=false){
         if(side==="left")leftName="(__________________________)";else rightName="(__________________________)";
         return;
       }
+      if(/^[A-Za-z\s]+,\s*[\d\.\sA-Za-z]*\d{4}\s*$/.test(l)){rightTop=l;return}
       if(side==="left"&&!/^Mengetahui/i.test(l)&&!/^Kepala/i.test(l))leftName=cleanPersonName(l);
       else if(side==="right")rightName=cleanPersonName(l);
     });
@@ -1233,9 +1246,9 @@ function textToWordHtml(text,forWord=false){
   const flushId=()=>{
     if(!idRows.length)return;
     const tr=idRows.map(x=>`<tr>`+
-      `<td style="width:28%;border:none;padding:0.5pt 2pt 0.5pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.k)}</td>`+
-      `<td style="width:3%;border:none;padding:0.5pt 4pt 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:center">:</td>`+
-      `<td style="width:69%;border:none;padding:0.5pt 0 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.v)}</td>`+
+      `<td valign="top" style="width:28%;border:none;padding:0.5pt 2pt 0.5pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.k)}</td>`+
+      `<td valign="top" style="width:3%;border:none;padding:0.5pt 4pt 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:center">:</td>`+
+      `<td valign="top" style="width:69%;border:none;padding:0.5pt 0 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.v)}</td>`+
       `</tr>`).join("");
     out+=`<table class="id-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:1pt 0 4pt">${tr}</table>`;
     idRows=[];
@@ -1284,14 +1297,19 @@ function textToWordHtml(text,forWord=false){
       out+=`<div class="print-meta" style="margin:2pt 0 4pt;padding:4pt 7pt;background:#f8fafc;border:0.6pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8.8pt;text-align:left">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
     }else if(/^[A-Za-z0-9][A-Za-z0-9\s,&\/()–—]{2,46}:$/.test(line)){
       out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
+    }else if(/^(Pendahuluan|Kegiatan Inti|Penutup|Asesmen Awal|Asesmen Proses|Asesmen Akhir|Pengayaan|Remedial)\b.{0,38}$/i.test(line)&&!line.endsWith(".")){
+      out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
     }else if(/^\d{1,3}[.)]\s+/.test(line)){
-      out+=`<p class="doc-num" style="margin:1.5pt 0 1.5pt 16pt;text-indent:-16pt;line-height:1.35;text-align:justify">${boldLeadIn(line)}</p>`;
+      const m=line.match(/^(\d{1,3}[.)])\s+(.*)$/);
+      out+=listRowHtml(m[1],boldLeadIn(m[2]),0,18,true);
     }else if(/^[a-e][.)]\s+/.test(line)){
-      out+=`<p class="doc-sub" style="margin:1.2pt 0 1.2pt 28pt;text-indent:-13pt;line-height:1.35;text-align:justify">${boldLeadIn(line)}</p>`;
+      const m=line.match(/^([a-e][.)])\s+(.*)$/);
+      out+=listRowHtml(m[1],boldLeadIn(m[2]),16,15,true);
     }else if(inSoalSection&&/^[A-E][.)]\s+/.test(line)){
-      out+=`<p class="doc-opt" style="margin:1pt 0 1pt 28pt;text-indent:-14pt;line-height:1.32;text-align:left">${escHtml(line)}</p>`;
+      const m=line.match(/^([A-E][.)])\s+(.*)$/);
+      out+=listRowHtml(m[1],escHtml(m[2]),16,16,false);
     }else if(/^•\s+/.test(line)||/^\-\s+/.test(line)){
-      out+=`<p class="doc-bullet" style="margin:1.2pt 0 1.2pt 16pt;text-indent:-9pt;line-height:1.35;text-align:justify">• ${boldLeadIn(line.replace(/^[•\-]\s+/,""))}</p>`;
+      out+=listRowHtml("•",boldLeadIn(line.replace(/^[•\-]\s+/,"")),16,12,true);
     }else{
       out+=`<p style="margin:1.5pt 0 2.5pt;line-height:1.35;text-align:justify">${escHtml(line)}</p>`;
     }
@@ -1334,7 +1352,7 @@ function exportWord(titleId,outId){
   const kop=`<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 6pt"><tr><td style="border:none;border-bottom:1.8pt solid #0f2942;padding:0 0 6pt;text-align:left"><p style="margin:0;font-family:'Times New Roman',serif;font-size:12pt;font-weight:bold;color:#0f2942;line-height:1.25;text-align:left">${escHtml(title)}</p><p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.6pt;color:#475569;text-align:left">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
   const bodyHtml=textToWordHtml(text,true);
   const foot=`<p style="margin-top:12pt;padding-top:4pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:7.8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.list-tbl,table.list-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) standar A4 diunduh!");
