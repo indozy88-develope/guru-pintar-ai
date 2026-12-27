@@ -163,7 +163,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 .lvl-pill.l3{background:#fee2e2;color:#b91c1c}
 .view-tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:10px}
 .view-tabs button{padding:5px 12px;font-size:12.5px;background:transparent;color:var(--m);border-radius:8px}
-.exam-bar{margin:12px 0 6px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}.exam-toggle{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)}.exam-toggle input{width:16px;height:16px;margin:0;accent-color:var(--p);cursor:pointer}.exam-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}.exam-opts label{margin:0 0 3px;font-size:11.5px}.exam-opts select,.exam-opts input{padding:7px 10px;font-size:13px;border-radius:9px}.priv-foot{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}.priv-foot a{color:var(--p);text-decoration:none;font-weight:600}.priv-foot a:hover{text-decoration:underline}@media(max-width:640px){.exam-opts{grid-template-columns:1fr}}.exam-id-box{width:100%;border-collapse:collapse;margin:6pt 0 8pt;font-family:'Times New Roman',serif;font-size:10pt}.exam-id-box td{border:0.6pt solid #334155!important;padding:4pt 6pt;vertical-align:top}.exam-note{border:0.6pt solid #94a3b8;background:#f8fafc;padding:5pt 8pt;margin:0 0 8pt;font-family:Arial,sans-serif;font-size:8.6pt;color:#1e293b}.exam-sep{page-break-before:always;break-before:page;margin-top:0;padding-top:4pt}.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.exam-bar{margin:12px 0 6px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}.exam-toggle{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)}.exam-toggle input{width:16px;height:16px;margin:0;accent-color:var(--p);cursor:pointer}.exam-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}.exam-opts label{margin:0 0 3px;font-size:11.5px}.exam-opts select,.exam-opts input{padding:7px 10px;font-size:13px;border-radius:9px}.priv-foot{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}.priv-foot a{color:var(--p);text-decoration:none;font-weight:600}.priv-foot a:hover{text-decoration:underline}@media(max-width:640px){.exam-opts{grid-template-columns:1fr}}.exam-id-box{width:100%;border-collapse:collapse;margin:6pt 0 8pt;font-family:'Times New Roman',serif;font-size:10pt}.exam-id-box td{border:0.6pt solid #334155!important;padding:4pt 6pt;vertical-align:top}.exam-note{border:0.6pt solid #94a3b8;background:#f8fafc;padding:5pt 8pt;margin:0 0 8pt;font-family:Arial,sans-serif;font-size:8.6pt;color:#1e293b}.exam-sep{page-break-before:always;break-before:page;margin-top:0;padding-top:4pt}.jr-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#f0fdf4 0%,#e6f4ef 100%);border:1px solid #b6dcd0;border-radius:16px;padding:14px 18px;margin-bottom:16px}.jr-banner h3{margin:0 0 2px;font-size:15.5px;color:var(--navy)}.jr-banner p{margin:0;font-size:13px;color:#334155}.jr-tbl-wrap{overflow-x:auto;margin-top:10px}.jr-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}.jr-tbl th{background:#f1f5f9;color:var(--navy);text-align:left;padding:8px 10px;border-bottom:2px solid #cbd5e1;font-size:12px}.jr-tbl td{padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;color:#1e293b}.view-tabs button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
 .outbox{min-height:340px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;background:#fcfcfd}
 .doc{border:1px solid var(--bd);border-radius:13px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;background:#fcfcfd}
@@ -338,6 +338,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
         <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
         <button class="tab" data-t="foto" onclick="go('foto')">Foto Materi</button>
+        <button class="tab" data-t="jurnal" onclick="go('jurnal')">Jurnal &amp; Refleksi</button>
         <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen</button>
         <button class="tab" data-t="profil" onclick="go('profil')">Profil</button>
       </nav>
@@ -439,6 +440,13 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         </article>
       </div>
 
+      <div class="jr-banner">
+        <div>
+          <h3>Jurnal Mengajar Harian &amp; Draf Refleksi Guru (Ruang GTK)</h3>
+          <p>Catat kegiatan kelas harian (<b>instan, tanpa kuota AI</b>) &amp; susun refleksi semester sesuai Pasal 15 Permendikdasmen 1/2026.</p>
+        </div>
+        <button onclick="go('jurnal')">Buka Jurnal &amp; Refleksi</button>
+      </div>
       <div class="bento-bot">
         <!-- Bento 4: Dokumen Tersimpan Terbaru (Clean Table) -->
         <article class="bcard">
@@ -589,6 +597,72 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       </div>
     </section>
 
+    <!-- JURNAL MENGAJAR & REFLEKSI GURU -->
+    <section id="t-jurnal" class="hidden">
+      <div class="panel">
+        <h2>Jurnal Mengajar Harian</h2>
+        <p class="sub">Catatan ringkas pelaksanaan kelas (<b>instan &amp; tanpa biaya AI</b>). Tersimpan otomatis di akun pribadimu untuk rekap bulanan / supervisi.</p>
+        <div class="warn"><b>Privasi (UU PDP):</b> Tulis jumlah hadir/tidak hadir saja (contoh: <code>28 hadir, 2 izin</code>) — jangan menulis nama lengkap siswa.</div>
+        <div class="g2">
+          <div><label>Tanggal</label><input id="jrDate" type="date"></div>
+          <div><label>Kelas / Rombel</label><input id="jrGrade" placeholder="Contoh: Kelas 5A / Fase C"></div>
+          <div><label>Mata Pelajaran</label><input id="jrSubj" placeholder="Contoh: PAI &amp; Budi Pekerti"></div>
+          <div><label>Jam Ke / Alokasi JP</label><input id="jrJp" placeholder="Contoh: Jam 1–2 (2 JP)"></div>
+          <div><label>Materi Pokok</label><input id="jrTopic" placeholder="Contoh: Al-Qur'an &amp; Hadis"></div>
+          <div><label>Metode Singkat</label><input id="jrMethod" placeholder="Contoh: Diskusi kelompok &amp; tanya jawab"></div>
+        </div>
+        <div class="g2">
+          <div><label>Rekap Kehadiran (Opsional, angka saja)</label><input id="jrAttend" placeholder="Contoh: 28 hadir, 1 sakit, 1 izin"></div>
+          <div><label>Catatan / Kendala Kelas (Opsional)</label><input id="jrNote" placeholder="Contoh: 2 kelompok masih perlu pendampingan"></div>
+        </div>
+        <div class="row">
+          <button id="jrSaveBtn" onclick="saveJurnalEntry()">Simpan ke Jurnal</button>
+          <button class="sec" onclick="clearJurnalForm()">Kosongkan</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Rekap Jurnal Mengajar</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="jrMonth" type="month" style="width:auto;padding:7px 10px;font-size:13px" onchange="renderJurnal()">
+            <button class="xls sm" onclick="exportJurnalExcel()">Excel</button>
+            <button class="docw sm" onclick="exportJurnalDoc(true)">Word</button>
+            <button class="sec sm" onclick="exportJurnalDoc(false)">PDF</button>
+          </div>
+        </div>
+        <div id="jrList" class="jr-tbl-wrap"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Draf Refleksi Diri Guru (Ruang GTK)</h2>
+        <p class="sub">Sesuai <b>Pasal 15 Permendikdasmen No. 1 Tahun 2026</b> (wajib minimal 1&times; per semester bagi PNS &amp; PPPK). Bisa dibuat instan tanpa AI atau dirapikan dengan AI.</p>
+        <div class="g2">
+          <div><label>Periode / Semester</label><input id="rfPeriod" value="Semester Genap 2026/2027" placeholder="Contoh: Semester Genap 2026/2027"></div>
+          <div><label>Mapel / Kelas yang Diampu</label><input id="rfCtx" placeholder="Contoh: IPAS — Kelas 5A &amp; 5B"></div>
+        </div>
+        <label>1. Apa yang sudah berjalan baik di kelas?</label>
+        <textarea id="rfGood" placeholder="Contoh: Diskusi kelompok membuat siswa lebih aktif bertanya dan berani presentasi."></textarea>
+        <label>2. Apa kendala atau hal yang belum tercapai?</label>
+        <textarea id="rfGap" placeholder="Contoh: Manajemen waktu di akhir sesi masih sering kurang, beberapa siswa butuh bimbingan tambahan."></textarea>
+        <label>3. Rencana perbaikan periode berikutnya?</label>
+        <textarea id="rfNext" placeholder="Contoh: Menyiapkan timer di kelas, lembar latihan bertahap, dan asesmen awal di tiap bab."></textarea>
+        <div class="row">
+          <button onclick="buildRefleksiInstant()">Susun Draf Instan (Tanpa AI)</button>
+          <button id="rfAiBtn" class="out" onclick="buildRefleksiAI()">Rapikan dengan AI</button>
+        </div>
+        <label>Judul Dokumen</label><input id="rfTitle" placeholder="Judul refleksi diri guru">
+        <label>Isi Draf Refleksi (Bisa Diedit Langsung)</label>
+        <textarea id="rfOut" class="outbox" placeholder="Hasil draf refleksi guru akan tampil di sini..."></textarea>
+        <div class="row">
+          <button onclick="saveRefleksiDoc()">Simpan</button>
+          <button class="out" onclick="copyBox('rfOut')">Salin</button>
+          <button class="docw" onclick="exportWord('rfTitle','rfOut')">Word</button>
+          <button class="sec" onclick="printBox('rfTitle','rfOut')">PDF</button>
+        </div>
+      </div>
+    </section>
+
     <!-- DOKUMEN SAYA -->
     <section id="t-dokumen" class="hidden">
       <div class="panel">
@@ -598,7 +672,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         </div>
         <div class="g2" style="margin:12px 0 14px">
           <input id="dSearch" placeholder="Cari judul dokumen..." oninput="renderDocs()">
-          <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option><option value="materi_lkpd">AI Foto Materi</option></select>
+          <select id="dFilter" onchange="renderDocs()"><option value="all">Semua Jenis</option><option value="modul_ajar">Perangkat Ajar</option><option value="soal_evaluasi">Soal &amp; Kisi-kisi</option><option value="materi_lkpd">AI Foto Materi</option><option value="administrasi">Jurnal &amp; Refleksi</option></select>
         </div>
         <div id="docList"></div>
       </div>
@@ -1590,11 +1664,11 @@ async function processFotoAI(){
   }finally{btn.disabled=false;btn.textContent="Proses Foto dengan AI"}
 }
 
-let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka (Permendikdasmen 13/2025)",principal_name:"",principal_nip:"",teacher_nip:"",city:"",address:""},docs=[],editId={modul_ajar:null,soal_evaluasi:null,materi_lkpd:null};
+let user=null,prof={full_name:"",school_name:"",education_level:"",grade:"Kelas 3 SD / Fase B",subject:"PAI & Budi Pekerti",curriculum:"Kurikulum Merdeka (Permendikdasmen 13/2025)",principal_name:"",principal_nip:"",teacher_nip:"",city:"",address:""},docs=[],editId={modul_ajar:null,soal_evaluasi:null,materi_lkpd:null,administrasi:null};
 const toast=t=>{$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2800)};
 const msg=(id,t,c="")=>{const e=$(id);e.textContent=t;e.className="msg "+c;e.classList.remove("hidden")};
 const toggleAuth=r=>{$("loginForm").classList.toggle("hidden",r);$("registerForm").classList.toggle("hidden",!r);$("authMsg").classList.add("hidden")};
-const go=t=>{document.querySelectorAll(".tab,.bnav-btn").forEach(b=>b.classList.toggle("active",b.dataset.t===t));window.scrollTo({top:0,behavior:"smooth"});["beranda","perangkat","soal","foto","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs()};
+const go=t=>{document.querySelectorAll(".tab,.bnav-btn").forEach(b=>b.classList.toggle("active",b.dataset.t===t));window.scrollTo({top:0,behavior:"smooth"});["beranda","perangkat","soal","foto","jurnal","dokumen","profil"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==t));if(t==="dokumen")loadDocs();if(t==="jurnal"){initJurnalDefaults();loadDocs().then(renderJurnal)}};
 const pKey=()=>user?"gpai_"+user.id:"gpai_g";
 
 async function register(){
@@ -1663,7 +1737,7 @@ function updStats(){
 function renderRecentDocs(){
   const box=$("recentDocs");if(!box)return;
   if(!docs.length){box.innerHTML=`<div class="empty-mini">Belum ada dokumen tersimpan. Mulai buat <b>Perangkat Ajar</b> atau <b>Soal &amp; Kisi-kisi</b> pertamamu!</div>`;return}
-  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
+  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":t==="administrasi"?(/^Jurnal/i.test(ti||"")?"Jurnal Harian":"Refleksi Guru"):(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
   const cls=t=>t==="soal_evaluasi"?"tag-blue":t==="materi_lkpd"?"tag-amber":"tag-green";
   const rows=docs.slice(0,5).map(d=>`<tr><td class="doc-title-cell" title="${escHtml(d.title)}">${escHtml(d.title)}</td><td><span class="mini-tag ${cls(d.doc_type)}">${lbl(d.doc_type,d.title)}</span></td><td style="white-space:nowrap;color:var(--m)">${new Date(d.updated_at||d.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</td><td style="text-align:right"><button class="sm out" onclick="openDoc('${d.id}')">Buka</button></td></tr>`).join("");
   box.innerHTML=`<table class="recent-tbl"><thead><tr><th>Nama Dokumen</th><th>Tipe</th><th>Tanggal</th><th style="text-align:right">Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -1810,13 +1884,14 @@ function renderDocs(){
   const q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value;
   const list=docs.filter(d=>(f==="all"||d.doc_type===f)&&(!q||(d.title||"").toLowerCase().includes(q)));
   if(!list.length){$("docList").innerHTML=`<div class="msg">Belum ada dokumen tersimpan.</div>`;return}
-  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
+  const lbl=(t,ti)=>t==="soal_evaluasi"?"Soal & Kisi-kisi":t==="materi_lkpd"?"AI Foto Materi":t==="administrasi"?(/^Jurnal/i.test(ti||"")?"Jurnal Harian":"Refleksi Guru"):(/^LKPD/i.test(ti||"")?"LKPD & Rubrik":"Perangkat Ajar");
   $("docList").innerHTML=list.map(d=>`<div class="doc"><div><h4>${escHtml(d.title)}</h4><small>${lbl(d.doc_type,d.title)} • ${new Date(d.updated_at||d.created_at).toLocaleString("id-ID")}</small></div><div class="row" style="margin:0"><button class="sm" onclick="openDoc('${d.id}')">Buka / Edit</button><button class="sm out" onclick="dupDoc('${d.id}')">Duplikat</button><button class="sm del" onclick="delDoc('${d.id}')">Hapus</button></div></div>`).join("");
 }
 function openDoc(id){
   const d=docs.find(x=>x.id===id);if(!d)return;const c=d.content||{},t=typeof c==="string"?c:(c.text||"");
   if(d.doc_type==="soal_evaluasi"){editId.soal_evaluasi=id;$("sqTitle").value=d.title;setField("sqGrade",c.grade);setField("sqSubj",c.subject);loadTopicOptions("sq",c.topic||"");$("sqOut").value=t;setViewMode("sq","preview");go("soal")}
   else if(d.doc_type==="materi_lkpd"){editId.materi_lkpd=id;$("ftTitle").value=d.title;$("ftOut").value=t;go("foto")}
+  else if(d.doc_type==="administrasi"){if(c.sub_type==="jurnal_harian"){go("jurnal");if(c.date&&$("jrMonth"))$("jrMonth").value=c.date.slice(0,7);renderJurnal()}else{editId.administrasi=id;$("rfTitle").value=d.title;$("rfOut").value=t;go("jurnal")}}
   else{editId.modul_ajar=id;$("paTitle").value=d.title;setField("paGrade",c.grade);setField("paSubj",c.subject);loadTopicOptions("pa",c.topic||"");$("paOut").value=t;go("perangkat")}
 }
 async function dupDoc(id){
@@ -1834,6 +1909,172 @@ async function delDoc(id){
   const d=docs.find(x=>x.id===id);if(!d||!confirm(`Hapus "${d.title}"?`))return;
   const {error}=await db.from("documents").delete().eq("id",id).eq("user_id",user.id);
   if(error)return toast("Gagal hapus: "+error.message);toast("Dokumen dihapus.");await loadDocs();
+}
+function initJurnalDefaults(){
+  const today=new Date().toISOString().slice(0,10);
+  if($("jrDate")&&!$("jrDate").value)$("jrDate").value=today;
+  if($("jrMonth")&&!$("jrMonth").value)$("jrMonth").value=today.slice(0,7);
+  if($("jrGrade")&&!$("jrGrade").value&&prof.grade)$("jrGrade").value=prof.grade;
+  if($("jrSubj")&&!$("jrSubj").value&&prof.subject)$("jrSubj").value=prof.subject;
+  if($("rfCtx")&&!$("rfCtx").value&&(prof.subject||prof.grade))$("rfCtx").value=[prof.subject,prof.grade].filter(Boolean).join(" — ");
+}
+function clearJurnalForm(){
+  ["jrJp","jrTopic","jrMethod","jrAttend","jrNote"].forEach(id=>{if($(id))$(id).value=""});
+}
+function getJurnalEntries(){
+  const mo=$("jrMonth")?.value||"";
+  return docs.filter(d=>{
+    const c=d.content||{};
+    if(d.doc_type!=="administrasi"||c.sub_type!=="jurnal_harian")return false;
+    if(mo&&c.date&&!c.date.startsWith(mo))return false;
+    return true;
+  }).sort((a,b)=>String(a.content?.date||"").localeCompare(String(b.content?.date||"")));
+}
+function renderJurnal(){
+  const box=$("jrList");if(!box)return;
+  const rows=getJurnalEntries();
+  if(!rows.length){box.innerHTML=`<div class="msg">Belum ada catatan jurnal pada bulan ini. Isi form di atas lalu klik <b>Simpan ke Jurnal</b>.</div>`;return}
+  box.innerHTML=`<table class="jr-tbl"><thead><tr><th>Tanggal</th><th>Kelas / Mapel</th><th>JP</th><th>Materi &amp; Metode</th><th>Kehadiran</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody>`+
+    rows.map(d=>{
+      const c=d.content||{};
+      return `<tr>`+
+        `<td style="white-space:nowrap">${escHtml(c.date||"-")}</td>`+
+        `<td><b>${escHtml(c.grade||"-")}</b><br><small style="color:#64748b">${escHtml(c.subject||"-")}</small></td>`+
+        `<td>${escHtml(c.jp||"-")}</td>`+
+        `<td>${escHtml(c.topic||"-")}${c.method?`<br><small style="color:#64748b">${escHtml(c.method)}</small>`:""}</td>`+
+        `<td>${escHtml(c.attend||"-")}</td>`+
+        `<td>${escHtml(c.note||"-")}</td>`+
+        `<td><button class="sm del" onclick="delDoc('${d.id}').then(renderJurnal)">Hapus</button></td>`+
+        `</tr>`;
+    }).join("")+`</tbody></table>`;
+}
+async function saveJurnalEntry(){
+  if(!user)return toast("Silakan masuk terlebih dahulu.");
+  const date=$("jrDate").value||new Date().toISOString().slice(0,10);
+  const grade=$("jrGrade").value.trim(),subject=$("jrSubj").value.trim(),jp=$("jrJp").value.trim();
+  const topic=$("jrTopic").value.trim(),method=$("jrMethod").value.trim(),attend=$("jrAttend").value.trim(),note=$("jrNote").value.trim();
+  if(!topic)return toast("Isi Materi Pokok terlebih dahulu.");
+  const title=`Jurnal ${date} — ${subject||"Mapel"} (${grade||"Kelas"})`;
+  const payload={user_id:user.id,doc_type:"administrasi",title,content:{sub_type:"jurnal_harian",date,grade,subject,jp,topic,method,attend,note}};
+  const btn=$("jrSaveBtn");btn.disabled=true;
+  try{
+    const {error}=await db.from("documents").insert(payload);
+    if(error)throw error;
+    if($("jrMonth"))$("jrMonth").value=date.slice(0,7);
+    clearJurnalForm();toast("Catatan jurnal tersimpan!");await loadDocs();renderJurnal();
+  }catch(x){toast("Gagal simpan jurnal: "+x.message)}finally{btn.disabled=false}
+}
+function buildJurnalText(){
+  const rows=getJurnalEntries();
+  if(!rows.length)return "";
+  const mo=$("jrMonth")?.value||"Semua Bulan";
+  const lines=[
+    "JURNAL MENGAJAR HARIAN GURU",
+    `Nama Sekolah: ${prof.school_name||"-"}`,
+    `Nama Guru: ${prof.full_name||"-"}`,
+    `Periode Bulan: ${mo}`,
+    "",
+    "| No | Tanggal | Kelas / Mapel | Jam / JP | Materi Pokok & Metode | Kehadiran | Catatan / Kendala |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
+  ];
+  rows.forEach((d,i)=>{
+    const c=d.content||{};
+    const mm=[c.topic||"-",c.method?`(${c.method})`:""].filter(Boolean).join(" ");
+    const km=[c.grade||"-",c.subject||"-"].join(" / ");
+    lines.push(`| ${i+1} | ${c.date||"-"} | ${km} | ${c.jp||"-"} | ${mm} | ${c.attend||"-"} | ${c.note||"-"} |`);
+  });
+  lines.push("","Mengetahui,                         Guru Mata Pelajaran,","Kepala Sekolah","","(______________________)             ("+(prof.full_name||"______________________")+")","NIP. ........................        NIP. ........................");
+  return lines.join("\n");
+}
+function exportJurnalDoc(asWord){
+  const txt=buildJurnalText();
+  if(!txt)return toast("Belum ada catatan jurnal pada bulan ini.");
+  const title=`Jurnal Mengajar Harian — ${$("jrMonth")?.value||"Rekap"}`;
+  const prevT=$("paTitle"),prevO=$("paOut");
+  const tVal=prevT.value,oVal=prevO.value;
+  prevT.value=title;prevO.value=txt;
+  if(asWord)exportWord("paTitle","paOut");else printBox("paTitle","paOut");
+  prevT.value=tVal;prevO.value=oVal;
+}
+function exportJurnalExcel(){
+  const rows=getJurnalEntries();
+  if(!rows.length)return toast("Belum ada catatan jurnal pada bulan ini.");
+  if(typeof XLSX==="undefined")return toast("Library Excel sedang dimuat, coba lagi.");
+  const mo=$("jrMonth")?.value||"Rekap";
+  const aoa=[
+    ["JURNAL MENGAJAR HARIAN GURU"],
+    [`Sekolah: ${prof.school_name||"-"} | Guru: ${prof.full_name||"-"} | Bulan: ${mo}`],
+    [],
+    ["No","Tanggal","Kelas","Mata Pelajaran","Jam / JP","Materi Pokok","Metode","Kehadiran","Catatan / Kendala"]
+  ];
+  rows.forEach((d,i)=>{const c=d.content||{};aoa.push([i+1,c.date||"",c.grade||"",c.subject||"",c.jp||"",c.topic||"",c.method||"",c.attend||"",c.note||""])});
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:8}},{s:{r:1,c:0},e:{r:1,c:8}}];
+  ws["!cols"]=autoCols(aoa,6,36);
+  XLSX.utils.book_append_sheet(wb,ws,"Jurnal Mengajar");
+  XLSX.writeFile(wb,safeName(`Jurnal Mengajar ${mo}`)+".xlsx");
+  toast("Excel Jurnal Mengajar diunduh!");
+}
+function buildRefleksiInstant(){
+  const period=($("rfPeriod").value||"Semester Genap 2026/2027").trim();
+  const ctx=($("rfCtx").value||[prof.subject,prof.grade].filter(Boolean).join(" — ")||"-").trim();
+  const good=($("rfGood").value||"[Tuliskan praktik baik yang berhasil di kelas]").trim();
+  const gap=($("rfGap").value||"[Tuliskan kendala atau hal yang belum tercapai]").trim();
+  const next=($("rfNext").value||"[Tuliskan rencana perbaikan untuk periode berikutnya]").trim();
+  editId.administrasi=null;
+  $("rfTitle").value=`Refleksi Diri Guru — ${period}`;
+  $("rfOut").value=[
+    "LAPORAN REFLEKSI DIRI GURU",
+    `Nama Sekolah: ${prof.school_name||"-"}`,
+    `Nama Guru: ${prof.full_name||"-"}`,
+    `Periode: ${period}`,
+    `Mata Pelajaran / Kelas: ${ctx}`,
+    `Dasar Acuan: Pasal 15 Permendikdasmen No. 1 Tahun 2026 (Ruang GTK)`,
+    "",
+    "A. PRAKTIK BAIK YANG SUDAH BERJALAN",
+    good,
+    "",
+    "B. KENDALA DAN ASPEK YANG PERLU DITINGKATKAN",
+    gap,
+    "",
+    "C. RENCANA TINDAK LANJUT & PERBAIKAN",
+    next,
+    "",
+    "Mengetahui,                         Guru Mata Pelajaran,",
+    "Kepala Sekolah",
+    "",
+    "(______________________)             ("+(prof.full_name||"______________________")+")",
+    "NIP. ........................        NIP. ........................"
+  ].join("\n");
+  toast("Draf Refleksi Guru instan siap diedit/diunduh!");
+}
+async function buildRefleksiAI(){
+  const period=($("rfPeriod").value||"Semester Genap 2026/2027").trim();
+  const ctx=($("rfCtx").value||[prof.subject,prof.grade].filter(Boolean).join(" — ")||"-").trim();
+  const good=($("rfGood").value||"").trim(),gap=($("rfGap").value||"").trim(),next=($("rfNext").value||"").trim();
+  if(!good&&!gap&&!next)return toast("Isi minimal satu poin refleksi dulu.");
+  const btn=$("rfAiBtn");btn.disabled=true;btn.textContent="Merapikan dengan AI...";
+  editId.administrasi=null;$("rfTitle").value=`Refleksi Diri Guru — ${period}`;
+  try{
+    const obj=`Susun Laporan Refleksi Diri Guru resmi untuk Ruang GTK (Pasal 15 Permendikdasmen No. 1 Tahun 2026). Periode: ${period}. Mapel/Kelas: ${ctx}. Poin keberhasilan: ${good||"-"}. Kendala: ${gap||"-"}. Rencana perbaikan: ${next||"-"}.`;
+    const aiText=await callAIEngine({task:"perangkat",docType:"Laporan Refleksi Diri Guru (Ruang GTK • Permendikdasmen No. 1/2026)",time:period,subject:prof.subject||ctx,grade:prof.grade||"-",topic:`Refleksi ${period}`,method:"Refleksi Berkelanjutan",objective:obj,profile:prof});
+    $("rfOut").value=aiText;toast("Draf refleksi selesai dirapikan AI!");
+  }catch(x){
+    toast("AI sedang sibuk — memakai draf instan.");
+    buildRefleksiInstant();
+  }finally{btn.disabled=false;btn.textContent="Rapikan dengan AI"}
+}
+async function saveRefleksiDoc(){
+  if(!user)return toast("Silakan masuk terlebih dahulu.");
+  const title=$("rfTitle").value.trim(),text=$("rfOut").value;
+  if(!title||!text.trim())return toast("Susun draf refleksi dulu.");
+  const payload={title,doc_type:"administrasi",content:{sub_type:"refleksi_guru",text,period:$("rfPeriod").value.trim(),ctx:$("rfCtx").value.trim()}};
+  try{
+    if(editId.administrasi){const {error}=await db.from("documents").update(payload).eq("id",editId.administrasi).eq("user_id",user.id);if(error)throw error}
+    else{const {data,error}=await db.from("documents").insert({...payload,user_id:user.id}).select("id").single();if(error)throw error;editId.administrasi=data.id}
+    toast("Refleksi Guru tersimpan!");await loadDocs();
+  }catch(x){toast("Gagal simpan: "+x.message)}
 }
 initDropdowns();
 db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s)checkSession()});
