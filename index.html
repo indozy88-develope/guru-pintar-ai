@@ -144,7 +144,13 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 /* Preview Box & Table (Official 7 Columns + L1/L2/L3 Badges) */
 .preview-box{min-height:260px;max-height:580px;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;background:#fff;font-size:13.5px;line-height:1.58}
 .preview-box h2{font-size:15px;color:var(--p);margin:14px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:3px}
-.preview-box p{margin:3px 0}
+.preview-box p{margin:3px 0;text-align:justify}
+.preview-box p.doc-num{margin:3px 0 3px 22px;text-indent:-22px;text-align:justify}
+.preview-box p.doc-sub,.preview-box p.doc-opt{margin:2px 0 2px 36px;text-indent:-16px;text-align:left}
+.preview-box p.doc-bullet{margin:2px 0 2px 22px;text-indent:-12px;text-align:justify}
+.preview-box table.sig-tbl{min-width:0!important;width:100%;border:0!important;margin:18px 0 4px}
+.preview-box table.sig-tbl td{border:0!important;background:transparent!important;text-align:center;width:50%;padding:2px 10px}
+.preview-box table.sig-tbl td.sig-space{height:44px}
 .preview-box table{border-collapse:collapse;width:100%;min-width:680px;margin:8px 0 14px;font-size:12.5px}
 .preview-box th{background:var(--ps);color:var(--pd);font-weight:700;border:1px solid #94a3b8;padding:7px 8px;text-align:left}
 .preview-box td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}
@@ -207,25 +213,31 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   .bnav-btn.active{color:var(--p);background:var(--ps)}
 }
 @media print{
-  @page{size:A4 portrait;margin:14mm 14mm 16mm 14mm}
+  @page{size:A4 portrait;margin:20mm 20mm 20mm 25mm}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   html,body{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important}
   .topbar,.bnav,.main,.auth-wrap,.toast{display:none!important}
-  #printArea{display:block!important;color:#111!important;font-family:"Times New Roman",Georgia,serif;font-size:10.5pt;line-height:1.45;white-space:normal!important;padding:0!important}
-  #printArea .print-kop{display:flex;align-items:center;gap:12px;border-bottom:2.2pt solid #0f2942;padding-bottom:8pt;margin-bottom:11pt}
+  #printArea{display:block!important;color:#111!important;font-family:"Times New Roman",Georgia,serif;font-size:11pt;line-height:1.48;white-space:normal!important;padding:0!important}
+  #printArea .print-kop{display:flex;align-items:center;gap:12px;border-bottom:2.2pt solid #0f2942;padding-bottom:8pt;margin-bottom:11pt;text-align:left}
   #printArea .print-kop-mark{width:34pt;height:34pt;border-radius:8pt;background:linear-gradient(135deg,#0f2942,#176b55);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  #printArea .print-kop-txt h1{margin:0;font-size:13pt;color:#0f2942;line-height:1.2}
-  #printArea .print-kop-txt p{margin:2pt 0 0;font-size:8.8pt;color:#475569;font-family:Arial,sans-serif}
-  #printArea .print-meta{background:#f8fafc;border:0.8pt solid #cbd5e1;border-radius:5pt;padding:6pt 9pt;margin-bottom:10pt;font-size:9.3pt;font-family:Arial,sans-serif;color:#1e293b}
-  #printArea h2{font-size:11.2pt;color:#0f2942;margin:11pt 0 4pt;padding-bottom:2pt;border-bottom:0.8pt solid #cbd5e1;break-after:avoid;page-break-after:avoid}
-  #printArea p{margin:2pt 0 3pt}
-  #printArea .doc-bullet{padding-left:14pt;text-indent:-8pt;margin:1.5pt 0}
-  #printArea table{border-collapse:collapse;width:100%;margin:6pt 0 10pt;font-size:8.4pt;font-family:Arial,sans-serif;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere}
-  #printArea thead{display:table-header-group}
-  #printArea tr{break-inside:avoid;page-break-inside:avoid}
-  #printArea th{background:#e6f4ef!important;color:#0f503f!important;font-weight:bold;border:0.7pt solid #64748b;padding:4pt 4.5pt;text-align:left;vertical-align:middle}
-  #printArea td{border:0.6pt solid #94a3b8;padding:3.8pt 4.5pt;vertical-align:top;line-height:1.3}
-  #printArea tbody tr:nth-child(even) td{background:#f8fafc!important}
+  #printArea .print-kop-txt h1{margin:0;font-size:13pt;color:#0f2942;line-height:1.2;text-align:left}
+  #printArea .print-kop-txt p{margin:2pt 0 0;font-size:8.8pt;color:#475569;font-family:Arial,sans-serif;text-align:left}
+  #printArea .print-meta{background:#f8fafc;border:0.7pt solid #cbd5e1;border-radius:4pt;padding:6pt 9pt;margin-bottom:8pt;font-size:9.2pt;font-family:Arial,sans-serif;color:#1e293b;text-align:left}
+  #printArea h2{font-size:11.5pt;color:#0f2942;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:0.8pt solid #94a3b8;text-align:left;break-after:avoid;page-break-after:avoid}
+  #printArea p{margin:2pt 0 3.5pt;text-align:justify;text-justify:inter-word}
+  #printArea p.doc-num{margin:2.5pt 0 2.5pt 18pt;text-indent:-18pt;text-align:justify;text-justify:inter-word}
+  #printArea p.doc-sub{margin:1.5pt 0 1.5pt 32pt;text-indent:-14pt;text-align:justify;text-justify:inter-word}
+  #printArea p.doc-opt{margin:1.2pt 0 1.2pt 32pt;text-indent:-15pt;text-align:left}
+  #printArea p.doc-bullet{margin:1.5pt 0 1.5pt 20pt;text-indent:-10pt;text-align:justify;text-justify:inter-word}
+  #printArea table.data-tbl{border-collapse:collapse;width:100%;margin:6pt 0 11pt;font-size:8.3pt;font-family:Arial,sans-serif;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere}
+  #printArea table.data-tbl thead{display:table-header-group}
+  #printArea table.data-tbl tr{break-inside:avoid;page-break-inside:avoid}
+  #printArea table.data-tbl th{background:#e6f4ef!important;color:#0f503f!important;font-weight:bold;border:0.7pt solid #475569;padding:4pt 4.5pt;text-align:left;vertical-align:middle}
+  #printArea table.data-tbl td{border:0.6pt solid #64748b;padding:3.8pt 4.5pt;vertical-align:top;line-height:1.32;text-align:left}
+  #printArea table.data-tbl tbody tr:nth-child(even) td{background:#f8fafc!important}
+  #printArea table.sig-tbl{width:100%;border-collapse:collapse;border:0!important;margin:18pt 0 4pt;break-inside:avoid;page-break-inside:avoid;font-family:"Times New Roman",serif;font-size:10.5pt}
+  #printArea table.sig-tbl td{width:50%;border:0!important;background:transparent!important;padding:2pt 8pt;text-align:center;vertical-align:top;line-height:1.35}
+  #printArea table.sig-tbl td.sig-space{height:44pt}
   #printArea .lvl-pill{display:inline-block;padding:1pt 5pt;border-radius:99pt;font-size:7.6pt;font-weight:700;white-space:nowrap}
   #printArea .lvl-pill.l1{background:#dbeafe!important;color:#1d4ed8!important}
   #printArea .lvl-pill.l2{background:#fef3c7!important;color:#b45309!important}
@@ -1118,44 +1130,115 @@ function formatLevelInline(s,forWord){
   }
   return esc;
 }
+function isSectionHeading(line){
+  if(!/^[A-Z]\.\s+/.test(line))return false;
+  const rest=line.replace(/^[A-Z]\.\s+/,"").trim();
+  if(rest.length<3||rest.endsWith("?"))return false;
+  const letters=rest.replace(/[^A-Za-z]/g,"");
+  if(!letters.length)return false;
+  const uppers=letters.replace(/[^A-Z]/g,"");
+  return (uppers.length/letters.length)>=0.7;
+}
+function isSigStart(line){
+  const t=line.trim();
+  return /^Mengetahui[,.]?/i.test(t) || (/Kepala Sekolah/i.test(t)&&/Guru/i.test(t));
+}
+function buildSignatureHtml(sigLines,forWord=false){
+  let leftTop="Mengetahui,",leftRole="Kepala Sekolah",leftName="(______________________)",leftNip="";
+  let rightTop="",rightRole="Guru Mata Pelajaran,",rightName=`(${prof.full_name||"______________________"})`,rightNip="";
+  sigLines.forEach(raw=>{
+    const l=raw.trim();
+    if(!l)return;
+    const parts=l.split(/\s{3,}/).map(x=>x.trim()).filter(Boolean);
+    if(parts.length>=2){
+      if(/Mengetahui/i.test(parts[0]))leftTop=parts[0];
+      else if(/Kepala Sekolah/i.test(parts[0]))leftRole=parts[0];
+      else if(parts[0].startsWith("(")||parts[0].includes("___"))leftName=parts[0];
+      else if(/^NIP/i.test(parts[0]))leftNip=parts[0];
+      if(/Guru/i.test(parts[1]))rightRole=parts[1];
+      else if(parts[1].startsWith("(")||parts[1].includes("___"))rightName=parts[1];
+      else if(/^NIP/i.test(parts[1]))rightNip=parts[1];
+      else if(!rightTop)rightTop=parts[1];
+    }else{
+      if(/^Mengetahui/i.test(l))leftTop=l;
+      else if(/^Kepala Sekolah/i.test(l))leftRole=l;
+      else if(/Guru/i.test(l))rightRole=l;
+      else if(/^NIP/i.test(l)){if(!leftNip)leftNip=l;else rightNip=l}
+      else if(l.startsWith("(")||l.includes("___")){
+        if(leftName==="(______________________)"&&l.includes("___"))leftName=l;
+        else rightName=l;
+      }
+    }
+  });
+  const tdStyle=forWord?"width:50%;border:none;padding:2pt 8pt;text-align:center;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;":"";
+  const spStyle=forWord?"height:48pt;border:none;":"";
+  const tblStyle=forWord?"width:100%;border-collapse:collapse;border:none;margin-top:20pt;page-break-inside:avoid;":"";
+  const topR=rightTop?escHtml(rightTop):"&nbsp;";
+  const lNip=leftNip?`<br><span style="font-size:9.5pt">${escHtml(leftNip)}</span>`:"";
+  const rNip=rightNip?`<br><span style="font-size:9.5pt">${escHtml(rightNip)}</span>`:"";
+  return `<table class="sig-tbl" border="0" cellspacing="0" cellpadding="0" style="${tblStyle}">`+
+    `<tr><td style="${tdStyle}">${escHtml(leftTop)}<br>${escHtml(leftRole)}</td><td style="${tdStyle}">${topR}<br>${escHtml(rightRole)}</td></tr>`+
+    `<tr><td class="sig-space" style="${spStyle}">&nbsp;</td><td class="sig-space" style="${spStyle}">&nbsp;</td></tr>`+
+    `<tr><td style="${tdStyle}"><strong>${escHtml(leftName)}</strong>${lNip}</td><td style="${tdStyle}"><strong>${escHtml(rightName)}</strong>${rNip}</td></tr>`+
+    `</table>`;
+}
 function textToWordHtml(text,forWord=false){
   const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
-  let out="",inTable=false,tableRows=[];
+  let out="",inTable=false,tableRows=[],i=0;
   const flushTable=()=>{
     if(!inTable||!tableRows.length){inTable=false;tableRows=[];return}
     const headers=tableRows[0];
     const colCount=headers.length;
     const widths=getWordColWidths(headers);
     const colGroup=widths.map(w=>`<col style="width:${w}">`).join("");
-    const thHtml="<tr>"+headers.map((c,i)=>`<th style="width:${widths[i]};border:1px solid #64748b;padding:5pt 6pt;text-align:left;background:#e6f4ef;color:#0f503f;font-weight:bold;vertical-align:middle">${escHtml(c)}</th>`).join("")+"</tr>";
+    const thHtml="<tr>"+headers.map((c,idx)=>`<th style="width:${widths[idx]};border:0.75pt solid #475569;padding:4.5pt 5.5pt;text-align:left;background:#e6f4ef;color:#0f503f;font-weight:bold;vertical-align:middle">${escHtml(c)}</th>`).join("")+"</tr>";
     const tbHtml=tableRows.slice(1).map((r,ri)=>{
-      const padded=Array.from({length:colCount},(_,i)=>r[i]||"");
+      const padded=Array.from({length:colCount},(_,idx)=>r[idx]||"");
       const bg=ri%2===1?"background:#f8fafc;":"";
-      return "<tr>"+padded.map((c,i)=>`<td style="width:${widths[i]};border:1px solid #94a3b8;padding:4.5pt 6pt;vertical-align:top;${bg}">${formatLevelInline(c,forWord)}</td>`).join("")+"</tr>";
+      return "<tr>"+padded.map((c,idx)=>`<td style="width:${widths[idx]};border:0.6pt solid #64748b;padding:4pt 5.5pt;vertical-align:top;text-align:left;${bg}">${formatLevelInline(c,forWord)}</td>`).join("")+"</tr>";
     }).join("");
-    out+=`<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:9pt;margin:6pt 0 12pt;table-layout:fixed;word-wrap:break-word"><colgroup>${colGroup}</colgroup><thead>${thHtml}</thead><tbody>${tbHtml}</tbody></table>`;
+    out+=`<table class="data-tbl" border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.6pt;margin:6pt 0 11pt;table-layout:fixed;word-wrap:break-word"><colgroup>${colGroup}</colgroup><thead>${thHtml}</thead><tbody>${tbHtml}</tbody></table>`;
     inTable=false;tableRows=[];
   };
-  lines.forEach(raw=>{
+  let inSoalSection=false;
+  while(i<lines.length){
+    const raw=lines[i];
     const line=raw.trim();
-    if(!line){flushTable();out+="<div style='height:4pt'></div>";return}
-    if(isSepRow(line))return;
+    if(!line){flushTable();out+="<div style='height:4pt'></div>";i++;continue}
+    if(isSepRow(line)){i++;continue}
     if(isTableCandidate(line,inTable)){
       inTable=true;
       tableRows.push(splitPipeCols(line));
-      return;
+      i++;continue;
     }
     flushTable();
-    if(/^[A-Z]\.\s+/.test(line)){
-      out+=`<h2 style="font-size:11.5pt;color:#0f2942;border-bottom:1px solid #cbd5e1;padding-bottom:2pt;margin:12pt 0 5pt">${escHtml(line)}</h2>`;
-    }else if(/^•\s+/.test(line)||/^\-\s+/.test(line)){
-      out+=`<p class="doc-bullet" style="margin:2pt 0 2pt 12pt;text-indent:-8pt;line-height:1.42">• ${escHtml(line.replace(/^[•\-]\s+/,""))}</p>`;
-    }else if(isMetaPipeLine(line)){
-      out+=`<div class="print-meta" style="margin:2pt 0;padding:4pt 8pt;background:#f8fafc;border:1px solid #e2e8f0;font-size:9.5pt">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
-    }else{
-      out+=`<p style="margin:2pt 0;line-height:1.45">${escHtml(line)}</p>`;
+    if(isSigStart(line)){
+      const sigBlock=[];
+      while(i<lines.length){
+        sigBlock.push(lines[i]);
+        i++;
+      }
+      out+=buildSignatureHtml(sigBlock,forWord);
+      break;
     }
-  });
+    if(isSectionHeading(line)){
+      inSoalSection=/NASKAH SOAL|SOAL EVALUASI|SOAL LATIHAN|PILIHAN GANDA/i.test(line);
+      out+=`<h2 style="font-size:11.5pt;color:#0f2942;border-bottom:1pt solid #94a3b8;padding-bottom:2pt;margin:12pt 0 4pt;text-align:left">${escHtml(line)}</h2>`;
+    }else if(isMetaPipeLine(line)){
+      out+=`<div class="print-meta" style="margin:2pt 0;padding:4.5pt 8pt;background:#f8fafc;border:0.7pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:9.2pt;text-align:left">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
+    }else if(/^\d{1,3}[.)]\s+/.test(line)){
+      out+=`<p class="doc-num" style="margin:2.5pt 0 2.5pt 18pt;text-indent:-18pt;line-height:1.48;text-align:justify">${escHtml(line)}</p>`;
+    }else if(/^[a-e][.)]\s+/.test(line)){
+      out+=`<p class="doc-sub" style="margin:1.5pt 0 1.5pt 32pt;text-indent:-14pt;line-height:1.45;text-align:justify">${escHtml(line)}</p>`;
+    }else if(inSoalSection&&/^[A-E][.)]\s+/.test(line)){
+      out+=`<p class="doc-opt" style="margin:1.2pt 0 1.2pt 32pt;text-indent:-15pt;line-height:1.4;text-align:left">${escHtml(line)}</p>`;
+    }else if(/^•\s+/.test(line)||/^\-\s+/.test(line)){
+      out+=`<p class="doc-bullet" style="margin:1.5pt 0 1.5pt 20pt;text-indent:-10pt;line-height:1.46;text-align:justify">• ${escHtml(line.replace(/^[•\-]\s+/,""))}</p>`;
+    }else{
+      out+=`<p style="margin:2pt 0 3.5pt;line-height:1.48;text-align:justify">${escHtml(line)}</p>`;
+    }
+    i++;
+  }
   flushTable();
   return out;
 }
@@ -1190,13 +1273,13 @@ function exportWord(titleId,outId){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
-  const kop=`<div style="border-bottom:2pt solid #0f2942;padding-bottom:6pt;margin-bottom:10pt"><h1 style="font-size:14pt;color:#0f2942;margin:0 0 2pt">${escHtml(title)}</h1><p style="font-family:Arial,sans-serif;font-size:9pt;color:#475569;margin:0">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div>`;
+  const kop=`<div style="border-bottom:2pt solid #0f2942;padding-bottom:6pt;margin-bottom:10pt;text-align:left"><h1 style="font-size:13.5pt;color:#0f2942;margin:0 0 2pt">${escHtml(title)}</h1><p style="font-family:Arial,sans-serif;font-size:9pt;color:#475569;margin:0">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div>`;
   const bodyHtml=textToWordHtml(text,true);
-  const foot=`<p style="margin-top:14pt;padding-top:5pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8pt;color:#64748b">Dibuat dengan GURU PINTAR AI</p>`;
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><style>@page{size:210mm 297mm;margin:1.8cm 1.6cm 1.8cm 1.6cm}body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.42;color:#111}table{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.8pt}th{background:#e6f4ef;color:#0f503f;font-weight:bold}tr{page-break-inside:avoid}</style></head><body>${kop}${bodyHtml}${foot}</body></html>`;
+  const foot=`<p style="margin-top:14pt;padding-top:5pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.48;color:#111}p{text-align:justify;text-justify:inter-word}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.6pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}table.sig-tbl,table.sig-tbl td{border:none!important;background:transparent!important}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) rapi diunduh!");
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) standar A4 diunduh!");
 }
 function autoCols(rows,minW=6,maxW=48){
   const maxC=Math.max(1,...rows.map(r=>r.length));
@@ -1490,7 +1573,7 @@ async function genPA(){
     return;
   }catch(x){
     toast("AI sedang sibuk — menampilkan template cadangan.");
-    $("paOut").value=`[Info: AI gagal merespons (${x.message}). Di bawah ini adalah template cadangan yang bisa langsung kamu edit atau klik "Susun Perangkat Ajar" lagi.]\n\n${k.toUpperCase()}\nAcuan: ${prof.curriculum}\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri / Bab      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PENDEKATAN & 8 DIMENSI PROFIL LULUSAN (Permendikdasmen No. 13/2025)\n• Pendekatan: Pembelajaran Mendalam (Berkesadaran, Bermakna, Menggembirakan)\n• Dimensi Fokus: Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi\n\nC. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah menjumpai contoh "${tp}" dalam kehidupan sehari-hari?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nD. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m}:\n   • Memahami: eksplorasi masalah/materi "${tp}"\n   • Mengaplikasi: diskusi kelompok & pengerjaan LKPD\n   • Merefleksi: presentasi, tanggapan, dan penguatan konsep oleh guru\n3. Penutup (±10 menit): Kesimpulan, umpan balik, doa.\n\nE. ASESMEN\n• Awal: Tanya jawab lisan.\n• Proses: Observasi diskusi & LKPD.\n• Akhir: Evaluasi singkat sesuai TP.\n\nF. PENGAYAAN & REMEDIAL\n• Pengayaan: Studi kasus lanjutan.\n• Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})`;
+    $("paOut").value=`[Info: AI gagal merespons (${x.message}). Di bawah ini adalah template cadangan yang bisa langsung kamu edit atau klik "Susun Perangkat Ajar" lagi.]\n\n${k.toUpperCase()}\nAcuan: ${prof.curriculum}\nSatuan Pendidikan : ${sc} (${prof.education_level||"-"})\nGuru Penyusun     : ${gr}\nMapel / Kelas     : ${s} / ${g}\nMateri / Bab      : ${tp}\nAlokasi Waktu     : ${tm}\nModel             : ${m}\nTanggal           : ${tgl}\n\nA. TUJUAN PEMBELAJARAN\n${ob}\n\nB. PENDEKATAN & 8 DIMENSI PROFIL LULUSAN (Permendikdasmen No. 13/2025)\n• Pendekatan: Pembelajaran Mendalam (Berkesadaran, Bermakna, Menggembirakan)\n• Dimensi Fokus: Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi\n\nC. PERTANYAAN PEMANTIK\n1. Di mana kalian pernah menjumpai contoh "${tp}" dalam kehidupan sehari-hari?\n2. Mengapa materi "${tp}" penting dipelajari?\n\nD. LANGKAH PEMBELAJARAN\n1. Pendahuluan (±10 menit): Salam, doa, cek kehadiran, apersepsi, penyampaian tujuan.\n2. Kegiatan Inti — ${m}:\n   • Memahami: eksplorasi masalah/materi "${tp}"\n   • Mengaplikasi: diskusi kelompok & pengerjaan LKPD\n   • Merefleksi: presentasi, tanggapan, dan penguatan konsep oleh guru\n3. Penutup (±10 menit): Kesimpulan, umpan balik, doa.\n\nE. ASESMEN\n• Awal: Tanya jawab lisan.\n• Proses: Observasi diskusi & LKPD.\n• Akhir: Evaluasi singkat sesuai TP.\n\nF. PENGAYAAN & REMEDIAL\n• Pengayaan: Studi kasus lanjutan.\n• Remedial: Pendampingan bertahap & latihan ulang.\n\nMengetahui,                          Guru Mata Pelajaran,\nKepala Sekolah\n\n(______________________)             (${gr})\nNIP. ........................        NIP. ........................`;
   }finally{btn.disabled=false;btn.textContent="Susun Perangkat Ajar"}
 }
 async function genSoal(){
