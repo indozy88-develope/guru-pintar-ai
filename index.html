@@ -215,7 +215,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   .bnav-btn.active{color:var(--p);background:var(--ps)}
 }
 @media print{
-  @page{size:A4 portrait;margin:20mm 20mm 20mm 25mm}
+  @page{size:A4 portrait;margin:25mm 25mm 25mm 30mm}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   html,body{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important}
   .topbar,.bnav,.main,.auth-wrap,.toast{display:none!important}
@@ -231,7 +231,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   #printArea p.sub-label{margin:5pt 0 2pt;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left!important;break-after:avoid;page-break-after:avoid}
   #printArea table.id-tbl{width:100%;border-collapse:collapse;border:0!important;margin:2pt 0 5pt}
   #printArea table.list-tbl{width:100%;border-collapse:collapse;border:0!important;margin:0.8pt 0}
-  #printArea table.list-tbl td{border:0!important;background:transparent!important;padding:0!important;vertical-align:top;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.32}
+  #printArea table.list-tbl td{border:0!important;background:transparent!important;vertical-align:top;font-family:"Times New Roman",serif;font-size:11pt;line-height:1.4}
   #printArea table.id-tbl td{border:0!important;background:transparent!important;padding:1.2pt 2pt!important;vertical-align:top;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.3;text-align:left!important}
   #printArea p{margin:1.5pt 0 2.5pt;text-align:justify;text-justify:inter-word}
   #printArea p.doc-num{margin:1.5pt 0 1.5pt 16pt;text-indent:-16pt;text-align:justify;text-justify:inter-word}
@@ -1184,11 +1184,12 @@ function cleanPersonName(n){
 }
 function cleanNip(n){
   const s=String(n||"").trim();
-  if(!s||/^NIP[.:\s]*$/i.test(s))return "NIP. ..................................";
+  if(!s||/^NIP[.:\s\-]*$/i.test(s))return "NIP. ..................................";
   return s;
 }
 function isIdLine(line){
-  const m=line.match(/^([A-Za-z][A-Za-z\s\/]{1,26}):\s+(.+)$/);
+  const cleaned=String(line||"").replace(/^[•\-*]\s+/,"").trim();
+  const m=cleaned.match(/^([A-Za-z][A-Za-z\s\/]{1,26}):\s+(.+)$/);
   if(!m)return null;
   const k=m[1].trim();
   if(!/^(Nama Sekolah|Nama Madrasah|Nama Guru|Penyusun|Guru|Sekolah|Madrasah|Satuan Pendidikan|Mata Pelajaran|Mapel|Kelas\s*\/?\s*Fase|Fase\s*\/?\s*Kelas|Kelas|Fase|Materi Pokok|Materi\s*\/?\s*Bab|Materi|Topik\s*\/?\s*Bab|Topik|Alokasi Waktu|Model Pembelajaran|Model|Pendekatan|Kurikulum|Semester|Tahun Ajaran|Hari\s*\/?\s*Tanggal|Tanggal|Bentuk Soal|Bentuk|Jumlah Soal|Level)/i.test(k))return null;
@@ -1202,12 +1203,13 @@ function boldLeadIn(text){
   });
 }
 function listRowHtml(marker,bodyHtml,indentPt,markerW,justify){
-  const padL=indentPt>0?`padding-left:${indentPt}pt;`:"";
   const align=justify?"justify":"left";
-  return `<table class="list-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:1pt 0;${padL}"><tr>`+
-    `<td valign="top" style="width:${markerW}pt;border:none;padding:0 3pt 0 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.32;text-align:left">${escHtml(marker)}</td>`+
-    `<td valign="top" style="border:none;padding:0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.32;text-align:${align}">${bodyHtml}</td>`+
-    `</tr></table>`;
+  const spacer=indentPt>0?`<td width="${indentPt}" style="width:${indentPt}pt;border:none;padding:0;font-size:1pt;line-height:1">&nbsp;</td>`:"";
+  const mW=Math.max(markerW||18,/^\d{2,}/.test(marker)?24:/^\d/.test(marker)?20:15);
+  return `<tr>`+spacer+
+    `<td valign="top" width="${mW}" style="width:${mW}pt;border:none;padding:1pt 5pt 2pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.38;text-align:left;white-space:nowrap">${escHtml(marker)}</td>`+
+    `<td valign="top" style="border:none;padding:1pt 0 2pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.38;text-align:${align}">${bodyHtml}</td>`+
+    `</tr>`;
 }
 function buildSignatureHtml(sigLines,forWord=false){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
@@ -1240,12 +1242,12 @@ function buildSignatureHtml(sigLines,forWord=false){
       if(parts.length>=2){
         if(/Mengetahui/i.test(parts[0]))leftTop=parts[0];
         else if(/Kepala\b/i.test(parts[0]))leftRole=parts[0];
-        else if(/^NIP/i.test(parts[0]))leftNip=parts[0];
-        else leftName=cleanPersonName(parts[0]);
+        else if(/^NIP/i.test(parts[0])){if(!/^NIP[.:\s\-]*$/i.test(parts[0])&&!prof.principal_nip)leftNip=parts[0];}
+        else if(!/^[\(\s_\.\-]+\)?$/.test(parts[0]))leftName=cleanPersonName(parts[0]);
         if(/Guru\b/i.test(parts[1]))rightRole=parts[1];
-        else if(/^NIP/i.test(parts[1]))rightNip=parts[1];
+        else if(/^NIP/i.test(parts[1])){if(!/^NIP[.:\s\-]*$/i.test(parts[1])&&!prof.teacher_nip)rightNip=parts[1];}
         else if(/\d{4}/.test(parts[1])&&parts[1].length<35)rightTop=parts[1];
-        else rightName=cleanPersonName(parts[1]);
+        else if(!/^[\(\s_\.\-]+\)?$/.test(parts[1]))rightName=cleanPersonName(parts[1]);
       }else{
         if(/^Mengetahui/i.test(l))leftTop=l;
         else if(/^Kepala\b/i.test(l))leftRole=l;
@@ -1259,23 +1261,25 @@ function buildSignatureHtml(sigLines,forWord=false){
   const tblStyle=forWord?"width:100%;border-collapse:collapse;border:none;margin-top:8pt;page-break-inside:avoid;":"";
   const lnStyle=leftName.startsWith("(")?"":";text-decoration:underline";
   const rnStyle=rightName.startsWith("(")?"":";text-decoration:underline";
-  return `<table class="sig-tbl" border="0" cellspacing="0" cellpadding="0" style="${tblStyle}">`+
-    `<tr><td style="${tdStyle}">${escHtml(leftTop)}<br>${escHtml(leftRole)}</td><td style="${tdStyle}">${escHtml(rightTop)}<br>${escHtml(rightRole)}</td></tr>`+
+  return `<table class="sig-tbl" width="100%" border="0" cellspacing="0" cellpadding="0" style="${tblStyle}">`+
+    `<tr><td width="50%" style="${tdStyle}">${escHtml(leftTop)}<br>${escHtml(leftRole)}</td><td width="50%" style="${tdStyle}">${escHtml(rightTop)}<br>${escHtml(rightRole)}</td></tr>`+
     `<tr><td class="sig-space" style="${spStyle}">&nbsp;</td><td class="sig-space" style="${spStyle}">&nbsp;</td></tr>`+
-    `<tr><td style="${tdStyle}"><strong style="font-weight:bold${lnStyle}">${escHtml(leftName)}</strong><br><span style="font-size:9.2pt">${escHtml(cleanNip(leftNip))}</span></td><td style="${tdStyle}"><strong style="font-weight:bold${rnStyle}">${escHtml(rightName)}</strong><br><span style="font-size:9.2pt">${escHtml(cleanNip(rightNip))}</span></td></tr>`+
+    `<tr><td width="50%" style="${tdStyle}"><strong style="font-weight:bold${lnStyle}">${escHtml(leftName)}</strong><br><span style="font-size:9.5pt">${escHtml(cleanNip(leftNip))}</span></td><td width="50%" style="${tdStyle}"><strong style="font-weight:bold${rnStyle}">${escHtml(rightName)}</strong><br><span style="font-size:9.5pt">${escHtml(cleanNip(rightNip))}</span></td></tr>`+
     `</table>`;
 }
 function textToWordHtml(text,forWord=false){
   const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
-  let out="",inTable=false,tableRows=[],idRows=[],i=0,inSoalSection=false;
+  let out="",inTable=false,tableRows=[],idRows=[],listRows=[],listKey=null,i=0,inSoalSection=false,seenSection=false;
+  const flushList=()=>{if(!listRows.length)return;out+=`<table class="list-tbl" width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:1pt 0 3pt 0">${listRows.join("")}</table>`;listRows=[];listKey=null;};
+  const pushList=(key,html)=>{if(listKey!==null&&listKey!==key)flushList();listKey=key;listRows.push(html);};
   const flushId=()=>{
     if(!idRows.length)return;
     const tr=idRows.map(x=>`<tr>`+
-      `<td valign="top" style="width:28%;border:none;padding:0.5pt 2pt 0.5pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.k)}</td>`+
-      `<td valign="top" style="width:3%;border:none;padding:0.5pt 4pt 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:center">:</td>`+
-      `<td valign="top" style="width:69%;border:none;padding:0.5pt 0 0.5pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.22;text-align:left">${escHtml(x.v)}</td>`+
+      `<td valign="top" width="28%" style="width:28%;border:none;padding:1pt 3pt 1pt 0;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;text-align:left">${escHtml(x.k)}</td>`+
+      `<td valign="top" width="4%" style="width:4%;border:none;padding:1pt 6pt 1pt 2pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;text-align:center">:</td>`+
+      `<td valign="top" width="68%" style="width:68%;border:none;padding:1pt 0 1pt 4pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;text-align:left">${escHtml(x.v)}</td>`+
       `</tr>`).join("");
-    out+=`<table class="id-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:1pt 0 4pt">${tr}</table>`;
+    out+=`<table class="id-tbl" width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:2pt 0 6pt">${tr}</table>`;
     idRows=[];
   };
   const flushTable=()=>{
@@ -1295,19 +1299,19 @@ function textToWordHtml(text,forWord=false){
   };
   while(i<lines.length){
     const line=lines[i].trim();
-    if(!line){flushTable();flushId();i++;continue}
+    if(!line){flushTable();flushId();flushList();i++;continue}
     if(isSepRow(line)){i++;continue}
-    if(isTableCandidate(line,inTable)){flushId();inTable=true;tableRows.push(splitPipeCols(line));i++;continue}
+    if(isTableCandidate(line,inTable)){flushId();flushList();inTable=true;tableRows.push(splitPipeCols(line));i++;continue}
     flushTable();
     if(isSigStart(line)){
-      flushId();
+      flushId();flushList();
       const sigBlock=[];
       while(i<lines.length){sigBlock.push(lines[i]);i++}
       out+=buildSignatureHtml(sigBlock,forWord);
       break;
     }
-    const idm=isIdLine(line);
-    if(idm&&!inSoalSection){
+    const idm=!seenSection?isIdLine(line):null;
+    if(idm&&!inSoalSection){flushList();
       idRows.push(idm);
       i++;continue;
     }
@@ -1316,31 +1320,34 @@ function textToWordHtml(text,forWord=false){
     if(i<=2&&/^[A-Z0-9\s,&\/\-()–—]+$/.test(line)&&line.length>=10&&!/^[A-Z]\.\s/.test(line)){
       out+=`<p class="doc-center-title" style="margin:${i===0?"8pt":"0"} 0 2pt;padding:0;text-align:center;font-size:11.5pt;font-weight:bold;color:#0f2942;line-height:1.25">${escHtml(line)}</p>`;
     }else if(isSectionHeading(line,inSoalSection)){
+      flushList();seenSection=true;
       inSoalSection=/NASKAH SOAL|SOAL EVALUASI|SOAL LATIHAN|PILIHAN GANDA/i.test(line);
-      out+=`<p class="sec-head" style="margin:9pt 0 2pt;margin-left:0;padding:0;font-size:10.8pt;font-weight:bold;color:#0f2942;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
+      out+=`<p class="sec-head" style="margin:11pt 0 3pt;margin-left:0;padding:0;font-size:11.5pt;font-weight:bold;color:#0f2942;text-align:left;line-height:1.3;page-break-after:avoid">${escHtml(line)}</p>`;
     }else if(isMetaPipeLine(line)){
-      out+=`<div class="print-meta" style="margin:2pt 0 4pt;padding:4pt 7pt;background:#f8fafc;border:0.6pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8.8pt;text-align:left">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
+      flushList();out+=`<div class="print-meta" style="margin:2pt 0 4pt;padding:4pt 7pt;background:#f8fafc;border:0.6pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8.8pt;text-align:left">${splitPipeCols(line).map(x=>escHtml(x)).join(" &nbsp;|&nbsp; ")}</div>`;
     }else if(/^[A-Za-z0-9][A-Za-z0-9\s,&\/()–—]{2,46}:$/.test(line)){
-      out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
+      flushList();out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
     }else if(/^(Pendahuluan|Kegiatan Inti|Penutup|Asesmen Awal|Asesmen Proses|Asesmen Akhir|Pengayaan|Remedial)\b.{0,38}$/i.test(line)&&!line.endsWith(".")){
-      out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
+      flushList();out+=`<p class="sub-label" style="margin:4pt 0 1.5pt;margin-left:0;padding:0;font-size:10.5pt;font-weight:bold;color:#111;text-align:left;line-height:1.28;page-break-after:avoid">${escHtml(line)}</p>`;
     }else if(/^\d{1,3}[.)]\s+/.test(line)){
       const m=line.match(/^(\d{1,3}[.)])\s+(.*)$/);
-      out+=listRowHtml(m[1],boldLeadIn(m[2]),0,18,true);
+      const shortLine=m[2].length<60&&!m[2].endsWith(".");
+      pushList('num',listRowHtml(m[1],boldLeadIn(m[2]),0,20,!shortLine));
     }else if(/^[a-e][.)]\s+/.test(line)){
       const m=line.match(/^([a-e][.)])\s+(.*)$/);
-      out+=listRowHtml(m[1],boldLeadIn(m[2]),16,15,true);
+      pushList('alpha',listRowHtml(m[1],boldLeadIn(m[2]),20,17,true));
     }else if(inSoalSection&&/^[A-E][.)]\s+/.test(line)){
       const m=line.match(/^([A-E][.)])\s+(.*)$/);
-      out+=listRowHtml(m[1],escHtml(m[2]),16,16,false);
+      pushList('opt',listRowHtml(m[1],escHtml(m[2]),20,18,false));
     }else if(/^•\s+/.test(line)||/^\-\s+/.test(line)){
-      out+=listRowHtml("•",boldLeadIn(line.replace(/^[•\-]\s+/,"")),16,12,true);
+      const txt=line.replace(/^[•\-]\s+/,"");
+      pushList('bul',listRowHtml("•",boldLeadIn(txt),20,14,txt.length>=55));
     }else{
-      out+=`<p style="margin:1.5pt 0 2.5pt;line-height:1.35;text-align:justify">${escHtml(line)}</p>`;
+      flushList();out+=`<p style="margin:2pt 0 3pt;font-size:11pt;line-height:1.4;text-align:justify">${escHtml(line)}</p>`;
     }
     i++;
   }
-  flushTable();flushId();
+  flushTable();flushId();flushList();
   return out;
 }
 function parseDocBlocks(text){
@@ -1422,11 +1429,11 @@ function exportWord(titleId,outId){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
-  const kop=`<table class="kop-tbl" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 6pt"><tr><td style="border:none;border-bottom:1.8pt solid #0f2942;padding:0 0 6pt;text-align:left"><p style="margin:0;font-family:'Times New Roman',serif;font-size:12pt;font-weight:bold;color:#0f2942;line-height:1.25;text-align:left">${escHtml(title)}</p><p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.6pt;color:#475569;text-align:left;line-height:1.3">${escHtml(school)}${prof.address?` — ${escHtml(prof.address)}`:""}<br>Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
+  const kop=`<table class="kop-tbl" width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:none;margin:0 0 8pt"><tr><td style="border:none;border-bottom:2pt solid #0f2942;padding:0 0 6pt;text-align:center"><p style="margin:0;font-family:'Times New Roman',serif;font-size:13pt;font-weight:bold;color:#0f2942;line-height:1.2;text-align:center;text-transform:uppercase">${escHtml(school)}</p>${prof.address?`<p style="margin:1.5pt 0 0;font-family:Arial,sans-serif;font-size:8.5pt;color:#334155;text-align:center;line-height:1.25">${escHtml(prof.address)}</p>`:""}<p style="margin:2pt 0 0;font-family:Arial,sans-serif;font-size:8.5pt;color:#475569;text-align:center;line-height:1.25">${escHtml(title)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></td></tr></table>`;
   const isExam=outId==='sqOut'&&Boolean($('sqExamMode')?.checked);
   const bodyHtml=isExam?buildExamDocBody(text,true):textToWordHtml(text,true);
   const foot=`<p style="margin-top:12pt;padding-top:4pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:7.8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.list-tbl,table.list-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.5cm 2.5cm 2.5cm 3.0cm;mso-header-margin:1.25cm;mso-footer-margin:1.25cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.4;color:#111}p{margin:0;padding:0;text-align:justify;text-justify:inter-word}table.kop-tbl,table.kop-tbl td,table.id-tbl,table.id-tbl td,table.list-tbl,table.list-tbl td,table.sig-tbl,table.sig-tbl td{border:none;background:transparent;margin:0}td p{margin:0!important;padding:0!important}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.4pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
   const blob=new Blob(["\ufeff",html],{type:"application/msword"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=safeName(title)+".doc";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("File Word (.doc) standar A4 diunduh!");
