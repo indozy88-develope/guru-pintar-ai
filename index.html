@@ -1130,46 +1130,62 @@ function formatLevelInline(s,forWord){
   }
   return esc;
 }
-function isSectionHeading(line){
+function isSectionHeading(line,inSoalSection=false){
   if(!/^[A-Z]\.\s+/.test(line))return false;
   const rest=line.replace(/^[A-Z]\.\s+/,"").trim();
   if(rest.length<3||rest.endsWith("?"))return false;
   const letters=rest.replace(/[^A-Za-z]/g,"");
   if(!letters.length)return false;
   const uppers=letters.replace(/[^A-Z]/g,"");
-  return (uppers.length/letters.length)>=0.7;
+  const isAllCaps=(uppers.length/letters.length)>=0.7;
+  if(isAllCaps)return true;
+  if(inSoalSection)return false;
+  return /^(Identitas|Tujuan|Pendekatan|Dimensi|Pemahaman|Pertanyaan|Langkah|Kegiatan|Asesmen|Pengayaan|Remedial|Refleksi|Lampiran|LKPD|Bahan|Media|Glosarium|Daftar|Lembar|Pengesahan|Kisi|Naskah|Kunci|Rubrik|Pedoman|Profil|Komponen|Materi|Ringkasan|Rangkuman|Pembahasan|Latihan)/i.test(rest);
 }
 function isSigStart(line){
   const t=line.trim();
-  return /^Mengetahui[,.]?/i.test(t) || (/Kepala Sekolah/i.test(t)&&/Guru/i.test(t));
+  return /^Mengetahui[,.]?/i.test(t) || (/Kepala\s+(Sekolah|SD|SMP|SMA|SMK|MI|MTs|MA|Madrasah|Satuan)/i.test(t)&&/Guru/i.test(t));
 }
 function buildSignatureHtml(sigLines,forWord=false){
   let leftTop="Mengetahui,",leftRole="Kepala Sekolah",leftName="(______________________)",leftNip="";
   let rightTop="",rightRole="Guru Mata Pelajaran,",rightName=`(${prof.full_name||"______________________"})`,rightNip="";
-  sigLines.forEach(raw=>{
-    const l=raw.trim();
-    if(!l)return;
-    const parts=l.split(/\s{3,}/).map(x=>x.trim()).filter(Boolean);
-    if(parts.length>=2){
-      if(/Mengetahui/i.test(parts[0]))leftTop=parts[0];
-      else if(/Kepala Sekolah/i.test(parts[0]))leftRole=parts[0];
-      else if(parts[0].startsWith("(")||parts[0].includes("___"))leftName=parts[0];
-      else if(/^NIP/i.test(parts[0]))leftNip=parts[0];
-      if(/Guru/i.test(parts[1]))rightRole=parts[1];
-      else if(parts[1].startsWith("(")||parts[1].includes("___"))rightName=parts[1];
-      else if(/^NIP/i.test(parts[1]))rightNip=parts[1];
-      else if(!rightTop)rightTop=parts[1];
-    }else{
-      if(/^Mengetahui/i.test(l))leftTop=l;
-      else if(/^Kepala Sekolah/i.test(l))leftRole=l;
-      else if(/Guru/i.test(l))rightRole=l;
-      else if(/^NIP/i.test(l)){if(!leftNip)leftNip=l;else rightNip=l}
-      else if(l.startsWith("(")||l.includes("___")){
-        if(leftName==="(______________________)"&&l.includes("___"))leftName=l;
-        else rightName=l;
+  const cleanLines=sigLines.map(x=>x.trim()).filter(Boolean);
+  const isStacked=!cleanLines.some(l=>l.split(/\s{3,}/).length>=2);
+  if(isStacked){
+    let side="left";
+    cleanLines.forEach(l=>{
+      if(/^Mengetahui/i.test(l)){leftTop=l;side="left";return}
+      if(/^Guru\b/i.test(l)){rightRole=l;side="right";return}
+      if(/^Kepala\b/i.test(l)){leftRole=l;side="left";return}
+      if(/^NIP\b/i.test(l)){if(side==="left")leftNip=l;else rightNip=l;return}
+      if(/^[\(\s_\.]+\)$/.test(l)){
+        const fixed="(______________________)";
+        if(side==="left")leftName=fixed;else rightName=fixed;
+        return;
       }
-    }
-  });
+      if(side==="left"&&!/^Mengetahui/i.test(l)&&!/^Kepala/i.test(l))leftName=l;
+      else if(side==="right")rightName=l;
+    });
+  }else{
+    cleanLines.forEach(l=>{
+      const parts=l.split(/\s{3,}/).map(x=>x.trim()).filter(Boolean);
+      if(parts.length>=2){
+        if(/Mengetahui/i.test(parts[0]))leftTop=parts[0];
+        else if(/Kepala\b/i.test(parts[0]))leftRole=parts[0];
+        else if(parts[0].startsWith("(")||parts[0].includes("_"))leftName=parts[0].includes("_")?"(______________________)":parts[0];
+        else if(/^NIP/i.test(parts[0]))leftNip=parts[0];
+        if(/Guru\b/i.test(parts[1]))rightRole=parts[1];
+        else if(parts[1].startsWith("(")||parts[1].includes("_"))rightName=parts[1].includes("_")?"(______________________)":parts[1];
+        else if(/^NIP/i.test(parts[1]))rightNip=parts[1];
+        else if(!rightTop)rightTop=parts[1];
+      }else{
+        if(/^Mengetahui/i.test(l))leftTop=l;
+        else if(/^Kepala\b/i.test(l))leftRole=l;
+        else if(/^Guru\b/i.test(l))rightRole=l;
+        else if(/^NIP/i.test(l)){if(!leftNip)leftNip=l;else rightNip=l}
+      }
+    });
+  }
   const tdStyle=forWord?"width:50%;border:none;padding:2pt 8pt;text-align:center;vertical-align:top;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;":"";
   const spStyle=forWord?"height:48pt;border:none;":"";
   const tblStyle=forWord?"width:100%;border-collapse:collapse;border:none;margin-top:20pt;page-break-inside:avoid;":"";
@@ -1221,7 +1237,7 @@ function textToWordHtml(text,forWord=false){
       out+=buildSignatureHtml(sigBlock,forWord);
       break;
     }
-    if(isSectionHeading(line)){
+    if(isSectionHeading(line,inSoalSection)){
       inSoalSection=/NASKAH SOAL|SOAL EVALUASI|SOAL LATIHAN|PILIHAN GANDA/i.test(line);
       out+=`<h2 style="font-size:11.5pt;color:#0f2942;border-bottom:1pt solid #94a3b8;padding-bottom:2pt;margin:12pt 0 4pt;text-align:left">${escHtml(line)}</h2>`;
     }else if(isMetaPipeLine(line)){
@@ -1273,7 +1289,7 @@ function exportWord(titleId,outId){
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
-  const kop=`<div style="border-bottom:2pt solid #0f2942;padding-bottom:6pt;margin-bottom:10pt;text-align:left"><h1 style="font-size:13.5pt;color:#0f2942;margin:0 0 2pt">${escHtml(title)}</h1><p style="font-family:Arial,sans-serif;font-size:9pt;color:#475569;margin:0">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div>`;
+  const kop=`<div style="border-bottom:2pt solid #0f2942;padding-bottom:6pt;margin-bottom:10pt;text-align:left"><h1 style="font-size:13pt;color:#0f2942;margin:0 0 3pt;border:none;text-decoration:none;line-height:1.25">${escHtml(title)}</h1><p style="font-family:Arial,sans-serif;font-size:9pt;color:#475569;margin:0">${escHtml(school)} &nbsp;•&nbsp; Penyusun: ${escHtml(guru)} &nbsp;•&nbsp; ${escHtml(tgl)}</p></div>`;
   const bodyHtml=textToWordHtml(text,true);
   const foot=`<p style="margin-top:14pt;padding-top:5pt;border-top:0.5pt solid #cbd5e1;font-family:Arial,sans-serif;font-size:8pt;color:#64748b;text-align:left">Dibuat dengan GURU PINTAR AI</p>`;
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escHtml(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.0cm 2.5cm;mso-header-margin:1.0cm;mso-footer-margin:1.0cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.48;color:#111}p{text-align:justify;text-justify:inter-word}table.data-tbl{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:8.6pt}table.data-tbl th{background:#e6f4ef;color:#0f503f;font-weight:bold}table.data-tbl tr{page-break-inside:avoid}table.sig-tbl,table.sig-tbl td{border:none!important;background:transparent!important}</style></head><body><div class="Section1">${kop}${bodyHtml}${foot}</div></body></html>`;
