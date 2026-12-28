@@ -1501,7 +1501,7 @@ function buildExamDocBody(raw,forWord){
 }
 function exportWord(titleId,outId){
   const title=$(titleId).value.trim()||"Dokumen GURU PINTAR AI",text=$(outId).value;
-  if(!text.trim())return toast("Belum ada isi dokumen.");
+  if(!text.trim())return toast("Belum ada isi dokumen.");if(outId==="sqOut"&&$("sqExamMode").checked&&!splitExamSections(text)?.kunci)return toast("Judul NASKAH SOAL / KUNCI JAWABAN tidak terbaca. Periksa teksnya.");
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const school=prof.school_name||"Satuan Pendidikan";
   const guru=prof.full_name||"Guru Penyusun";
@@ -1705,7 +1705,7 @@ async function loginWithGoogle(){
     if(b1)b1.disabled=false;if(b2)b2.disabled=false;
   }
 }
-async function logout(){await db.auth.signOut();user=null;docs=[];$("app").classList.add("hidden");$("auth").classList.remove("hidden")}
+async function logout(){await db.auth.signOut();location.reload()}
 async function checkSession(){
   const {data}=await db.auth.getSession();if(!data.session)return;
   user=data.session.user;$("auth").classList.add("hidden");$("app").classList.remove("hidden");
@@ -1865,7 +1865,7 @@ async function genSoal(){
   }finally{btn.disabled=false;btn.textContent="Susun Kisi-kisi & Soal"}
 }
 async function copyBox(id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");try{await navigator.clipboard.writeText(t)}catch{$(id).select();document.execCommand("copy")}toast("Teks disalin!")}
-function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");const title=$(tid).value.trim()||"Dokumen GURU PINTAR AI";const isExam=id==="sqOut"&&Boolean($("sqExamMode")?.checked);const body=colorizeLevels(isExam?buildExamDocBody(t,false):textToWordHtml(t,false));const foot=`<div class="print-foot"><span>Dibuat dengan GURU PINTAR AI</span><span>${escHtml(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}))}</span></div>`;$("printArea").innerHTML=buildKopHtml(title)+body+foot;const oldT=document.title;document.title=title;setTimeout(()=>{window.print();document.title=oldT},80)}
+function printBox(tid,id){const t=$(id).value;if(!t.trim())return toast("Belum ada isi.");if(id==="sqOut"&&$("sqExamMode").checked&&!splitExamSections(t)?.kunci)return toast("Judul NASKAH SOAL / KUNCI JAWABAN tidak terbaca. Periksa teksnya.");const title=$(tid).value.trim()||"Dokumen GURU PINTAR AI";const isExam=id==="sqOut"&&Boolean($("sqExamMode")?.checked);const body=colorizeLevels(isExam?buildExamDocBody(t,false):textToWordHtml(t,false));const foot=`<div class="print-foot"><span>Dibuat dengan GURU PINTAR AI</span><span>${escHtml(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}))}</span></div>`;$("printArea").innerHTML=buildKopHtml(title)+body+foot;const oldT=document.title;document.title=title;setTimeout(()=>{window.print();document.title=oldT},80)}
 async function saveDoc(type){
   if(!user)return;
   const map={modul_ajar:["paTitle","paOut","pa"],soal_evaluasi:["sqTitle","sqOut","sq"],materi_lkpd:["ftTitle","ftOut",null]};
@@ -1910,10 +1910,10 @@ async function dupDoc(id){
 async function delDoc(id){
   const d=docs.find(x=>x.id===id);if(!d||!confirm(`Hapus "${d.title}"?`))return;
   const {error}=await db.from("documents").delete().eq("id",id).eq("user_id",user.id);
-  if(error)return toast("Gagal hapus: "+error.message);toast("Dokumen dihapus.");await loadDocs();
+  if(error)return toast("Gagal hapus: "+error.message);Object.keys(editId).forEach(k=>{if(editId[k]===id)editId[k]=null});toast("Dokumen dihapus.");await loadDocs();
 }
 function initJurnalDefaults(){
-  const today=new Date().toISOString().slice(0,10);
+  const today=new Date().toLocaleDateString("en-CA");
   if($("jrDate")&&!$("jrDate").value)$("jrDate").value=today;
   if($("jrMonth")&&!$("jrMonth").value)$("jrMonth").value=today.slice(0,7);
   if($("jrGradeSel")&&prof.grade)setField("jrGrade",prof.grade);
@@ -1955,7 +1955,7 @@ function renderJurnal(){
 }
 async function saveJurnalEntry(){
   if(!user)return toast("Silakan masuk terlebih dahulu.");
-  const date=$("jrDate").value||new Date().toISOString().slice(0,10);
+  const date=$("jrDate").value||new Date().toLocaleDateString("en-CA");
   const grade=getField("jrGrade"),subject=getField("jrSubj"),jp=getField("jrJp");
   const topic=getField("jrTopic"),method=getField("jrMethod"),attend=$("jrAttend").value.trim(),note=$("jrNote").value.trim();
   if(!topic)return toast("Isi Materi Pokok terlebih dahulu.");
@@ -2082,7 +2082,7 @@ async function saveRefleksiDoc(){
   }catch(x){toast("Gagal simpan: "+x.message)}
 }
 initDropdowns();
-db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s)checkSession()});
+db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s&&s.user.id!==user?.id)setTimeout(checkSession,0)});
 (function(){
   try{
     const p=new URLSearchParams(location.search||location.hash.replace(/^#/,""));
