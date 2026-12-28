@@ -287,6 +287,14 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   .bento-top{grid-template-columns:1fr!important}
   .bento-bot{grid-template-columns:1fr!important}
 }
+.greet{margin:4px 0 16px}.greet h2{margin:0;font-size:24px;color:var(--navy)}.greet p{margin:2px 0 0;color:var(--m)}
+.act{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px}.act h3{margin:4px 0 0;font-size:18px}.act p{margin:0 0 8px;font-size:13.5px;color:#334155;flex:1}
+.act button{min-height:44px}.act-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff}
+.a-green{background:#e3f3ec}.a-green .act-ic,.a-green button{background:#176b55}
+.a-blue{background:#e6eefb}.a-blue .act-ic,.a-blue button{background:#1e4e9c}
+.a-amber{background:#fdf0d5}.a-amber .act-ic,.a-amber button{background:#8a5200}
+.ai-note{margin:8px 0 0;font-size:12.5px;color:#92400e}
+@media(max-width:720px){.act{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:14px}.act h3{margin:0;font-size:16px}.act p{grid-column:2;margin:0 0 6px}.act-ic{grid-row:1/span 2}.act button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -335,16 +343,12 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       </div>
       <nav class="nav-pills">
         <button class="tab active" data-t="beranda" onclick="go('beranda')">Beranda</button>
-        <button class="tab" data-t="perangkat" onclick="go('perangkat')">Perangkat Ajar</button>
-        <button class="tab" data-t="soal" onclick="go('soal')">Soal &amp; Kisi-kisi</button>
-        <button class="tab" data-t="foto" onclick="go('foto')">Foto Materi</button>
-        <button class="tab" data-t="jurnal" onclick="go('jurnal')">Jurnal &amp; Refleksi</button>
+        <button class="tab" data-t="jurnal" onclick="go('jurnal')">Jurnal</button>
         <button class="tab" data-t="dokumen" onclick="go('dokumen')">Dokumen</button>
         <button class="tab" data-t="profil" onclick="go('profil')">Profil</button>
       </nav>
       <div class="tb-user">
         <span class="user-chip" id="welcome">Guru</span>
-        <button class="out sm mob-prof-btn" onclick="go('profil')" title="Profil Mengajar" aria-label="Profil Mengajar">Profil</button>
         <button class="sec sm" onclick="logout()">Keluar</button>
       </div>
     </div>
@@ -353,97 +357,33 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
   <main class="main">
     <!-- BERANDA: EDTECH BENTO MODERN -->
     <section id="t-beranda">
-      <div class="hero">
+      <div class="greet">
         <h2 id="heroName">Halo, Ibu &amp; Bapak Guru!</h2>
-        <p>Asisten AI untuk Guru Indonesia — susun Perangkat Ajar, Kisi-kisi 7 Kolom Resmi, Soal, hingga ketik ulang foto buku dalam hitungan detik sesuai <b>Permendikdasmen 13/2025</b> &amp; <b>KMA 450/2024</b>.</p>
-        <div class="hero-pills">
-          <span class="hpill" id="heroLevel">SD / SMP / SMA</span>
-          <span class="hpill" id="heroSubj">Semua Mapel</span>
-          <span class="hpill" id="heroDocs">0 Dokumen</span>
-          <span class="hpill">AI Aktif • Tier Gratis</span>
-        </div>
+        <p>Mau buat apa hari ini?</p>
       </div>
 
       <div class="bento-top">
-        <!-- Bento 1: AI Foto Materi -->
-        <article class="bcard">
-          <div class="bcard-head">
-            <div class="bcard-title">
-              <div class="ic-box ic-green">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </div>
-              <div><h3>AI Foto Materi</h3><small>Ubah foto buku jadi materi &amp; soal</small></div>
-            </div>
-          </div>
-          <div class="bcard-body">
-            <div class="scan-frame" onclick="go('foto')">
-              <div class="scan-icon">
-                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M8 12h8M8 9h5M8 15h6"/></svg>
-              </div>
-              <p>Foto halaman buku paket atau LKS untuk diketik ulang, dirangkum, atau dibahas otomatis.</p>
-            </div>
-          </div>
-          <button class="full" onclick="go('foto')">Pindai &amp; Proses AI</button>
+        <article class="act a-green">
+          <div class="act-ic"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div>
+          <h3>Perangkat Ajar</h3><p>RPP ringkas, modul ajar, dan LKPD</p>
+          <button onclick="go('perangkat')">Buat Perangkat</button>
         </article>
-
-        <!-- Bento 2: Perangkat Ajar -->
-        <article class="bcard">
-          <div class="bcard-head">
-            <div class="bcard-title">
-              <div class="ic-box ic-green">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-              </div>
-              <div><h3>Perangkat Ajar</h3><small>Buat administrasi ajar otomatis</small></div>
-            </div>
-          </div>
-          <div class="bcard-body">
-            <div class="mini-grid">
-              <div class="mini-tile" onclick="quickPA('Modul Ajar (Kurikulum Merdeka)','Problem Based Learning (PBL)')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Modul Ajar</span>
-              </div>
-              <div class="mini-tile" onclick="quickPA('RPP Ringkas 1 Lembar','Problem Based Learning (PBL)')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <span>RPP 1 Lembar</span>
-              </div>
-              <div class="mini-tile" onclick="quickPA('RPP / RPM (Pembelajaran Mendalam • 2026)','Pembelajaran Mendalam (Deep Learning)')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
-                <span>RPP / RPM</span>
-              </div>
-              <div class="mini-tile" onclick="quickPA('LKPD & Rubrik Penilaian','Pembelajaran Mendalam (Deep Learning)')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                <span>LKPD &amp; Rubrik</span>
-              </div>
-            </div>
-          </div>
-          <button class="full" onclick="go('perangkat')">Buat Perangkat Baru</button>
+        <article class="act a-blue">
+          <div class="act-ic"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div>
+          <h3>Soal &amp; Kisi-kisi</h3><p>Soal, kisi-kisi, dan kunci jawaban</p>
+          <button onclick="go('soal')">Buat Soal</button>
         </article>
-
-        <!-- Bento 3: Soal & Kisi-kisi (Quick Dropdowns) -->
-        <article class="bcard">
-          <div class="bcard-head">
-            <div class="bcard-title">
-              <div class="ic-box ic-green">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 11 12 14 22 4"/></svg>
-              </div>
-              <div><h3>Soal &amp; Kisi-kisi</h3><small>Tabel 7 kolom resmi &amp; L1/L2/L3</small></div>
-            </div>
-          </div>
-          <div class="bcard-body">
-            <div class="quick-form">
-              <div><label>Kelas / Fase</label><select id="qSqGrade"></select></div>
-              <div><label>Mata Pelajaran</label><select id="qSqSubj"></select></div>
-              <div><label>Jumlah Soal</label><select id="qSqCount"></select></div>
-            </div>
-          </div>
-          <button class="full" onclick="quickOpenSoal()">Generate Soal AI</button>
+        <article class="act a-amber">
+          <div class="act-ic"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <h3>Foto Materi</h3><p>Foto buku, lalu diketik ulang</p>
+          <button onclick="go('foto')">Ambil Foto</button>
         </article>
       </div>
 
       <div class="jr-banner">
         <div>
           <h3>Jurnal Mengajar Harian &amp; Draf Refleksi Guru (Ruang GTK)</h3>
-          <p>Catat kegiatan kelas harian (<b>instan, tanpa kuota AI</b>) &amp; susun refleksi semester sesuai Pasal 15 Permendikdasmen 1/2026.</p>
+          <p>Catat kegiatan kelas harian (<b>instan, tanpa kuota AI</b>) &amp; susun refleksi semester.</p>
         </div>
         <button onclick="go('jurnal')">Buka Jurnal &amp; Refleksi</button>
       </div>
@@ -451,7 +391,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <!-- Bento 4: Dokumen Tersimpan Terbaru (Clean Table) -->
         <article class="bcard">
           <div class="bcard-head" style="margin-bottom:10px!important">
-            <div class="bcard-title"><div><h3>Dokumen Tersimpan Terbaru</h3><small>Tersimpan aman di akun pribadimu (RLS aktif)</small></div></div>
+            <div class="bcard-title"><div><h3>Dokumen Tersimpan Terbaru</h3><small>Tersimpan aman di akun pribadimu</small></div></div>
             <button class="sec sm" onclick="go('dokumen')">Lihat Semua</button>
           </div>
           <div id="recentDocs" class="recent-wrap"><div class="empty-mini">Memuat dokumen...</div></div>
@@ -476,10 +416,10 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
     <section id="t-perangkat" class="hidden">
       <div class="panel">
         <h2>Pembuat Perangkat Ajar (Modul Ajar / RPP)</h2>
-        <p class="sub">Bab resmi SD/MI, SMP/MTs &amp; SMA/SMK sudah terverifikasi. Tetap tersedia opsi tulis manual.</p>
+        <p class="sub">Periksa kembali nama bab dengan buku yang dipakai sekolah. Bisa juga ditulis manual.</p>
         <div class="warn"><b>Privasi (UU PDP):</b> Jangan masukkan nama lengkap, NISN, atau data pribadi siswa.</div>
         <div class="g2">
-          <div><label>Jenis Dokumen</label><select id="paType"><option>RPP / RPM (Pembelajaran Mendalam • 2026)</option><option>Modul Ajar (Kurikulum Merdeka)</option><option>RPP Ringkas 1 Lembar</option><option>LKPD &amp; Rubrik Penilaian</option></select></div>
+          <div><label>Jenis Dokumen</label><select id="paType"><option>RPP Ringkas 1 Lembar</option><option>RPP / RPM (Pembelajaran Mendalam • 2026)</option><option>Modul Ajar (Kurikulum Merdeka)</option><option>LKPD &amp; Rubrik Penilaian</option></select></div>
           <div><label>Alokasi Waktu</label><select id="paTimeSel" onchange="toggleManual('paTime')"></select><input id="paTimeMan" class="manual-in hidden" placeholder="Tulis alokasi waktu manual..."></div>
           <div><label>Kelas / Fase</label><select id="paGradeSel" onchange="onGradeChange('pa')"></select><input id="paGradeMan" class="manual-in hidden" placeholder="Tulis kelas / fase manual..."></div>
           <div><label>Mata Pelajaran</label><select id="paSubjSel" onchange="onSubjChange('pa')"></select><input id="paSubjMan" class="manual-in hidden" placeholder="Tulis mata pelajaran manual..."></div>
@@ -493,6 +433,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <h3>Hasil Draf (Bisa Diedit Langsung)</h3>
         <label>Judul Dokumen</label><input id="paTitle" placeholder="Judul perangkat ajar">
         <label>Isi Dokumen</label><textarea id="paOut" class="outbox" placeholder="Hasil draf akan tampil di sini..."></textarea>
+        <p class="ai-note">Periksa kembali isi dan kunci jawaban sebelum digunakan.</p>
         <div class="row">
           <button onclick="saveDoc('modul_ajar')">Simpan</button>
           <button class="out" onclick="copyBox('paOut')">Salin</button>
@@ -533,6 +474,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <label>Isi Dokumen</label>
         <div id="sqPreview" class="preview-box hidden"></div>
         <textarea id="sqOut" class="outbox" placeholder="Hasil kisi-kisi & soal akan tampil di sini..." oninput="if(!$('sqPreview').classList.contains('hidden'))renderPreview('sq')"></textarea>
+        <p class="ai-note">Periksa kembali isi dan kunci jawaban sebelum digunakan.</p>
         <div class="exam-bar">
           <label class="exam-toggle"><input type="checkbox" id="sqExamMode" onchange="toggleExamOpts()"> Mode Naskah Ujian siap fotokopi (Word / PDF otomatis pisah lembar siswa &amp; kunci)</label>
           <div id="sqExamOpts" class="exam-opts hidden">
@@ -578,7 +520,6 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
               <button id="ftBtn" onclick="processFotoAI()">Proses Foto dengan AI</button>
               <button class="sec" onclick="clearFoto()">Reset</button>
             </div>
-            <div class="info">Terhubung ke Supabase Edge Function <b><code>guru-ai</code></b> (API key aman di server).</div>
           </div>
         </div>
       </div>
@@ -586,6 +527,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <h3>Hasil Baca &amp; Olahan AI (Bisa Diedit Langsung)</h3>
         <label>Judul Dokumen</label><input id="ftTitle" placeholder="Contoh: Ketik Ulang Materi Halaman 12">
         <label>Hasil Teks</label><textarea id="ftOut" class="outbox" placeholder="Hasil ketik ulang / pembahasan AI akan tampil di sini..."></textarea>
+        <p class="ai-note">Periksa kembali isi dan kunci jawaban sebelum digunakan.</p>
         <div class="row">
           <button onclick="saveDoc('materi_lkpd')">Simpan</button>
           <button class="out" onclick="copyBox('ftOut')">Salin</button>
@@ -636,7 +578,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
 
       <div class="panel">
         <h2>Draf Refleksi Diri Guru (Ruang GTK)</h2>
-        <p class="sub">Sesuai <b>Pasal 15 Permendikdasmen No. 1 Tahun 2026</b> (wajib minimal 1&times; per semester bagi PNS &amp; PPPK). Bisa dibuat instan tanpa AI atau dirapikan dengan AI.</p>
+        <p class="sub">Catat refleksi tiap semester. Bisa dibuat instan tanpa AI atau dirapikan dengan AI.</p>
         <div class="g2">
           <div><label>Periode / Semester</label><input id="rfPeriod" value="Semester Genap 2026/2027" placeholder="Contoh: Semester Genap 2026/2027"></div>
           <div><label>Mapel / Kelas yang Diampu</label><input id="rfCtx" placeholder="Contoh: IPAS — Kelas 5A &amp; 5B"></div>
@@ -654,6 +596,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
         <label>Judul Dokumen</label><input id="rfTitle" placeholder="Judul refleksi diri guru">
         <label>Isi Draf Refleksi (Bisa Diedit Langsung)</label>
         <textarea id="rfOut" class="outbox" placeholder="Hasil draf refleksi guru akan tampil di sini..."></textarea>
+        <p class="ai-note">Periksa kembali isi dan kunci jawaban sebelum digunakan.</p>
         <div class="row">
           <button onclick="saveRefleksiDoc()">Simpan</button>
           <button class="out" onclick="copyBox('rfOut')">Salin</button>
@@ -682,7 +625,7 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
     <section id="t-profil" class="hidden">
       <div class="panel">
         <h2>Profil Mengajar Guru</h2>
-        <p class="sub">Identitas sekolah &amp; jenjang disimpan di Supabase (<code>profiles</code>). Kelas/fase, mapel, dan kurikulum disimpan di perangkat.</p>
+        <p class="sub">Identitas sekolah dan jenjang tersimpan di akun. Kelas, mapel, dan kurikulum tersimpan di perangkat ini.</p>
         <div class="g2">
           <div><label>Nama Lengkap &amp; Gelar</label><input id="pName"></div>
           <div><label>Nama Sekolah / Madrasah</label><input id="pSchool"></div>
@@ -715,22 +658,12 @@ button.sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Beranda</span>
     </button>
-    <button class="bnav-btn" data-t="perangkat" onclick="go('perangkat')">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span>Perangkat</span>
-    </button>
-    <button class="bnav-btn" data-t="soal" onclick="go('soal')">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-      <span>Soal</span>
-    </button>
-    <button class="bnav-btn" data-t="foto" onclick="go('foto')">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      <span>Foto AI</span>
-    </button>
     <button class="bnav-btn" data-t="dokumen" onclick="go('dokumen')">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       <span>Dokumen</span>
     </button>
+    <button class="bnav-btn" data-t="jurnal" onclick="go('jurnal')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Jurnal</span></button>
+    <button class="bnav-btn" data-t="profil" onclick="go('profil')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profil</span></button>
   </nav>
 </div>
 
@@ -2035,7 +1968,6 @@ function buildRefleksiInstant(){
     `Nama Guru: ${prof.full_name||"-"}`,
     `Periode: ${period}`,
     `Mata Pelajaran / Kelas: ${ctx}`,
-    `Dasar Acuan: Pasal 15 Permendikdasmen No. 1 Tahun 2026 (Ruang GTK)`,
     "",
     "A. PRAKTIK BAIK YANG SUDAH BERJALAN",
     good,
@@ -2062,8 +1994,8 @@ async function buildRefleksiAI(){
   const btn=$("rfAiBtn");btn.disabled=true;btn.textContent="Merapikan dengan AI...";
   editId.administrasi=null;$("rfTitle").value=`Refleksi Diri Guru — ${period}`;
   try{
-    const obj=`Susun Laporan Refleksi Diri Guru resmi untuk Ruang GTK (Pasal 15 Permendikdasmen No. 1 Tahun 2026). Periode: ${period}. Mapel/Kelas: ${ctx}. Poin keberhasilan: ${good||"-"}. Kendala: ${gap||"-"}. Rencana perbaikan: ${next||"-"}.`;
-    const aiText=await callAIEngine({task:"perangkat",docType:"Laporan Refleksi Diri Guru (Ruang GTK • Permendikdasmen No. 1/2026)",time:period,subject:prof.subject||ctx,grade:prof.grade||"-",topic:`Refleksi ${period}`,method:"Refleksi Berkelanjutan",objective:obj,profile:prof});
+    const obj=`Susun Laporan Refleksi Diri Guru resmi untuk Ruang GTK. Periode: ${period}. Mapel/Kelas: ${ctx}. Poin keberhasilan: ${good||"-"}. Kendala: ${gap||"-"}. Rencana perbaikan: ${next||"-"}.`;
+    const aiText=await callAIEngine({task:"perangkat",docType:"Laporan Refleksi Diri Guru (Ruang GTK)",time:period,subject:prof.subject||ctx,grade:prof.grade||"-",topic:`Refleksi ${period}`,method:"Refleksi Berkelanjutan",objective:obj,profile:prof});
     $("rfOut").value=aiText;toast("Draf refleksi selesai dirapikan AI!");
   }catch(x){
     toast("AI sedang sibuk — memakai draf instan.");
