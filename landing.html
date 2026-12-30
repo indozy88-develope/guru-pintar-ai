@@ -1,1 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>GURU PINTAR AI — Asisten Kerja Guru Indonesia</title>
+<meta name="description" content="Ruang kerja AI gratis untuk guru Indonesia: bantu menyusun draf RPP/RPM 2026, LKPD &amp; Rubrik, Soal &amp; Kisi-kisi 7 Kolom, Jurnal Mengajar Harian, Refleksi Guru, dan AI Foto Materi.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20128%20128%22%20width=%22128%22%20height=%22128%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gpGrad%22%20x1=%220%25%22%20y1=%220%25%22%20x2=%22100%25%22%20y2=%22100%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%230F2942%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23176B55%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x=%224%22%20y=%224%22%20width=%22120%22%20height=%22120%22%20rx=%2228%22%20fill=%22url%28%23gpGrad%29%22/%3E%3Cg%20fill=%22%23FFFFFF%22%3E%3Cpath%20d=%22M64%2020%20C65.8%2034%2071.5%2039.8%2084%2042%20C71.5%2044.2%2065.8%2050%2064%2064%20C62.2%2050%2056.5%2044.2%2044%2042%20C56.5%2039.8%2062.2%2034%2064%2020%20Z%22/%3E%3Cpath%20d=%22M61%2062%20C55%2054%2044%2050%2032%2050%20L32%2082%20C44%2082%2055%2086%2061%2094%20Z%22/%3E%3Cpath%20d=%22M67%2062%20C73%2054%2084%2050%2096%2050%20L96%2082%20C84%2082%2073%2086%2067%2094%20Z%22/%3E%3Cpath%20d=%22M24%2059%20L29%2059%20L29%2086%20C42%2086%2055%2090%2061%2098%20L67%2098%20C73%2090%2086%2086%2099%2086%20L99%2059%20L104%2059%20L104%2091%20C90%2091%2077%2095%2070%20103%20L58%20103%20C51%2095%2038%2091%2024%2091%20Z%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0f2942;
+  --navy2:#173d60;
+  --em:#176b55;
+  --em2:#115342;
+  --em-soft:#e6f4ef;
+  --amber:#b45309;
+  --amber-bg:#fef3c7;
+  --amber-bd:#fcd34d;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --bd:#e2e8f0;
+  --text:#0f172a;
+  --muted:#475569;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
 
+/* Top Nav */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);
+}
+.nav-in{
+  max-width:1080px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.logo{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--navy),var(--em));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 4px 12px rgba(15,41,66,.2);
+}
+.brand small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.1}
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-links a.txt{font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a.txt:hover{color:var(--navy)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:12px;font-size:14.5px;font-weight:700;
+  transition:transform .14s,box-shadow .16s,background .16s;
+  border:0;cursor:pointer;white-space:nowrap;
+}
+.btn-primary{
+  background:var(--em);color:#fff;
+  box-shadow:0 8px 20px rgba(23,107,85,.24);
+}
+.btn-primary:hover{background:var(--em2);transform:translateY(-1px)}
+.btn-outline{
+  background:#fff;color:var(--navy);border:1.5px solid #cbd5e1;
+}
+.btn-outline:hover{background:#f8fafc;border-color:var(--navy)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn-light{
+  background:#10b981;color:#06281e;font-weight:800;
+  box-shadow:0 8px 22px rgba(16,185,129,.28);
+}
+.btn-light:hover{background:#34d399;transform:translateY(-1px)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(145deg,#0b1f33 0%,var(--navy) 46%,var(--em) 100%);
+  color:#fff;padding:56px 20px 64px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(52,211,153,.22),transparent 42%),
+             radial-gradient(circle at 12% 85%,rgba(255,255,255,.08),transparent 36%);
+  pointer-events:none;
+}
+.hero-in{
+  max-width:1080px;margin:0 auto;position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;
+}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:800;letter-spacing:.03em;
+  padding:5px 12px;border-radius:99px;
+}
+.pill-em{background:rgba(16,185,129,.2);border:1px solid rgba(52,211,153,.55);color:#a7f3d0}
+.pill-beta{background:rgba(251,191,36,.16);border:1px solid rgba(252,211,77,.55);color:#fde68a}
+.hero h1{
+  margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);
+  line-height:1.12;letter-spacing:-.03em;
+}
+.hero h1 span{color:#6ee7b7}
+.hero p.lead{
+  margin:0 0 24px;font-size:clamp(15px,1.7vw,17.5px);
+  color:#e2e8f0;max-width:560px;
+}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{margin:14px 0 0;font-size:12.5px;color:#cbd5e1}
+
+/* Hero Preview Card */
+.mock{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:20px;padding:18px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.mock-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mock-dots{display:flex;gap:5px}
+.mock-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);display:block}
+.mock-top span{font-size:11.5px;font-weight:700;color:#a7f3d0}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock-tile{
+  background:rgba(255,255,255,.95);color:var(--navy);
+  border-radius:14px;padding:13px 12px;
+}
+.mock-tile strong{display:block;font-size:13.5px;margin-bottom:2px}
+.mock-tile small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.mock-bar{
+  margin-top:10px;background:rgba(230,244,239,.96);color:var(--navy);
+  border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.mock-bar span{color:var(--em);font-weight:800}
+
+/* Sections */
+.sec{max-width:1080px;margin:0 auto;padding:54px 20px}
+.sec-head{text-align:center;max-width:650px;margin:0 auto 30px}
+.sec-head .eyebrow{
+  display:inline-block;font-size:12px;font-weight:800;color:var(--em);
+  background:var(--em-soft);padding:4px 12px;border-radius:99px;margin-bottom:10px;
+}
+.sec-head h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px);color:var(--navy);letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* Feature Grid */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fcard{
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;
+  box-shadow:0 4px 18px rgba(15,23,42,.04);
+  transition:transform .15s,box-shadow .15s;
+}
+.fcard:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.fic{
+  width:42px;height:42px;border-radius:12px;background:var(--em-soft);color:var(--em);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.fic.blue{background:#e0e7ff;color:#1e40af}
+.fic.amber{background:#fef3c7;color:#92400e}
+.fcard h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.fcard p{margin:0;font-size:14px;color:var(--muted)}
+.tag-free{
+  display:inline-block;margin-top:10px;font-size:11px;font-weight:700;
+  color:var(--em);background:var(--em-soft);padding:2px 9px;border-radius:99px;
+}
+
+/* Steps */
+.steps-wrap{background:#fff;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{
+  background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:20px;
+}
+.step-num{
+  width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;
+  font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;
+}
+.step h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+
+/* Trust / Beta Note */
+.trust{
+  background:var(--card);border:1px solid var(--bd);border-radius:20px;
+  padding:26px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
+  box-shadow:0 6px 24px rgba(15,23,42,.04);
+}
+.trust h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.trust p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.trust-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.trust-list li{font-size:14px;color:#1e293b;display:flex;align-items:flex-start;gap:8px}
+.trust-list li::before{content:"✓";color:var(--em);font-weight:900;flex-shrink:0}
+.beta-box{
+  background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:16px;
+  padding:18px;color:#78350f;font-size:13.5px;
+}
+.beta-box strong{display:block;font-size:14.5px;margin-bottom:4px;color:#78350f}
+
+/* Final CTA */
+.cta-end{
+  margin:0 auto 44px;max-width:1040px;padding:0 20px;
+}
+.cta-card{
+  background:linear-gradient(125deg,var(--navy) 0%,var(--em) 100%);
+  color:#fff;border-radius:22px;padding:38px 26px;text-align:center;
+  box-shadow:0 16px 40px rgba(15,41,66,.2);
+}
+.cta-card h2{margin:0 0 8px;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+.cta-card p{margin:0 0 22px;color:#e2e8f0;font-size:15px}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--bd);background:#fff;padding:22px 20px;
+  text-align:center;font-size:13px;color:var(--muted);
+}
+footer a{color:var(--em);font-weight:600}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:860px){
+  .hero-in,.trust{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .nav-links a.txt{display:none}
+}
+@media(max-width:560px){
+  .fgrid{grid-template-columns:1fr}
+  .mock-grid{grid-template-columns:1fr}
+  .hero{padding:40px 16px 48px}
+  .sec{padding:40px 16px}
+  .hero-cta .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">
+      <div class="logo">
+        <svg viewBox="0 0 128 128" width="22" height="22" fill="#FFFFFF" aria-hidden="true">
+          <path d="M64 16 C66.2 32 72.5 38.5 87 41 C72.5 43.5 66.2 50 64 66 C61.8 50 55.5 43.5 41 41 C55.5 38.5 61.8 32 64 16 Z"/>
+          <path d="M61 62 C54 53 42 49 29 49 L29 83 C42 83 54 87 61 95 Z"/>
+          <path d="M67 62 C74 53 86 49 99 49 L99 83 C86 83 74 87 67 95 Z"/>
+          <path d="M21 58 L26 58 L26 87 C40 87 54 91 61 100 L67 100 C74 91 88 87 102 87 L102 58 L107 58 L107 93 C92 93 78 97 70 106 L58 106 C50 97 36 93 21 93 Z"/>
+        </svg>
+      </div>
+      <div>GURU PINTAR AI<small>Asisten Kerja Guru Indonesia</small></div>
+    </a>
+    <nav class="nav-links">
+      <a class="txt" href="#fitur">Fitur</a>
+      <a class="txt" href="#cara-pakai">Cara Pakai</a>
+      <a class="txt" href="privacy.html">Privasi</a>
+      <a class="btn btn-primary btn-sm" href="./">Buka Aplikasi</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="badges">
+        <span class="pill pill-em">GRATIS &bull; LOGIN GOOGLE</span>
+        <span class="pill pill-beta">TAHAP PENGEMBANGAN</span>
+      </div>
+      <h1>Bantu Kerja Guru, <span>Tanpa Ribet!</span></h1>
+      <p class="lead">Ruang kerja AI praktis untuk membantu menyusun draf <strong>RPP / RPM 2026</strong>, <strong>LKPD &amp; Rubrik</strong>, <strong>Soal &amp; Kisi-kisi</strong>, <strong>Jurnal Mengajar</strong>, hingga olah <strong>Foto Materi</strong> — cukup pilih menu dan sesuaikan seperlunya.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="./">Coba Gratis Sekarang &rarr;</a>
+        <a class="btn btn-outline" href="#fitur" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.32)">Lihat Isi Aplikasi</a>
+      </div>
+      <p class="hero-note">Tanpa instal aplikasi tambahan &bull; Bisa dibuka di HP &amp; laptop &bull; Masukan guru sangat kami tunggu</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top">
+        <div class="mock-dots"><i></i><i></i><i></i></div>
+        <span>Menu Utama GURU PINTAR AI</span>
+      </div>
+      <div class="mock-grid">
+        <div class="mock-tile"><strong>Perangkat Ajar</strong><small>RPP / RPM 2026, Modul Ajar &amp; LKPD</small></div>
+        <div class="mock-tile"><strong>Soal &amp; Kisi-kisi</strong><small>Tabel 7 kolom, L1/L2/L3 &amp; Mode Ujian</small></div>
+        <div class="mock-tile"><strong>Foto Materi</strong><small>Foto materi, rangkum &amp; olah sesuai perintah</small></div>
+        <div class="mock-tile"><strong>Arsip &amp; Ekspor</strong><small>Simpan online, duplikat, Word / Excel / PDF</small></div>
+      </div>
+      <div class="mock-bar">
+        <div>Jurnal Harian &amp; Refleksi Guru (Ruang GTK)</div>
+        <span>Instan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fitur">
+  <div class="sec-head">
+    <span class="eyebrow">ISI APLIKASI</span>
+    <h2>Ada Apa Saja di Dalam GURU PINTAR AI?</h2>
+    <p>Dirancang khusus untuk alur kerja guru di Indonesia — tidak perlu pusing merangkai prompt panjang.</p>
+  </div>
+
+  <div class="fgrid">
+    <article class="fcard">
+      <div class="fic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <h3>Perangkat Ajar</h3>
+      <p>Bantu susun draf <strong>RPP / RPM 2026</strong>, Modul Ajar, dan RPP Ringkas sesuai acuan Pembelajaran Mendalam &amp; 8 Dimensi Profil Lulusan.</p>
+    </article>
+
+    <article class="fcard">
+      <div class="fic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <h3>LKPD &amp; Rubrik</h3>
+      <p>Buat draf Lembar Kerja Peserta Didik lengkap dengan langkah aktivitas siswa serta rubrik kriteria penilaian yang bisa diedit bebas.</p>
+    </article>
+
+    <article class="fcard">
+      <div class="fic blue">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 11 12 14 22 4"/></svg>
+      </div>
+      <h3>Soal &amp; Kisi-kisi</h3>
+      <p>Susun tabel <strong>kisi-kisi 7 kolom</strong>, soal PG/uraian dengan level <strong>L1 / L2 / L3</strong>, kunci jawaban, serta opsi <strong>Mode Naskah Ujian</strong>.</p>
+    </article>
+
+    <article class="fcard">
+      <div class="fic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <h3>Jurnal &amp; Refleksi</h3>
+      <p>Catat kegiatan kelas harian dengan dropdown cepat (rekap bulanan Excel/Word/PDF) dan buat draf Refleksi Guru sesuai aturan <strong>Ruang GTK</strong>.</p>
+      <span class="tag-free">Jurnal instan tanpa kuota AI</span>
+    </article>
+
+    <article class="fcard">
+      <div class="fic amber">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <h3>AI Foto Materi</h3>
+      <p>Foto materi, rangkum, atau olah sesuai perintah — mulai dari ketik ulang rapi, pembahasan soal, sampai membuat kuis latihan dari foto buku.</p>
+    </article>
+
+    <article class="fcard">
+      <div class="fic blue">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3>Arsip &amp; Ekspor</h3>
+      <p>Simpan dokumen di akun pribadimu, gandakan dengan 1 klik untuk kelas paralel, lalu unduh ke <strong>Word, Excel, PPT, atau PDF</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="steps-wrap" id="cara-pakai">
+  <div class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">CARA PAKAI</span>
+      <h2>3 Langkah Sederhana</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Masuk dengan Google</h3>
+        <p>Cukup pakai akun Google atau email untuk membuka ruang kerja pribadimu (tidak perlu instal aplikasi).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Pilih Menu &amp; Isi Singkat</h3>
+        <p>Pilih kelas, mata pelajaran, dan bab dari daftar yang tersedia — tetap tersedia opsi tulis manual untuk semua kolom.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Sesuaikan, Simpan &amp; Unduh</h3>
+        <p>Periksa dan rapikan hasil draf sesuai kondisi kelas, simpan ke arsip pribadi, lalu ekspor ke Word, Excel, PPT, atau PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="trust">
+    <div>
+      <h3>Aman &amp; Ramah Privasi (UU PDP)</h3>
+      <p>Kami menjaga agar dokumen guru tetap menjadi milik pribadi masing-masing akun.</p>
+      <ul class="trust-list">
+        <li>Setiap akun hanya bisa melihat dan mengedit dokumennya sendiri.</li>
+        <li>Data kop sekolah &amp; NIP disimpan lokal di perangkatmu untuk pengisian otomatis saat ekspor.</li>
+        <li>Pengingat aktif agar tidak memasukkan nama lengkap, NISN, atau data sensitif siswa.</li>
+        <li>Baca selengkapnya di <a href="privacy.html" style="color:var(--em);font-weight:700;text-decoration:underline">Kebijakan Privasi</a>.</li>
+      </ul>
+    </div>
+    <div class="beta-box">
+      <strong>Catatan Tahap Pengembangan</strong>
+      Saat ini <strong>GURU PINTAR AI</strong> masih terus disempurnakan — terutama pada kerapian hasil ekspor Word/PDF dan kelengkapan fitur. Saran, kritik, serta masukan dari Bapak/Ibu guru sangat kami hargai supaya aplikasi ini makin membantu di kelas.
+    </div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="cta-card">
+    <h2>Siap Mencoba GURU PINTAR AI?</h2>
+    <p>Gratis dicoba langsung dari HP maupun laptop tanpa perlu instal apa pun.</p>
+    <a class="btn btn-light" href="./">Masuk &amp; Coba Gratis Sekarang &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 <strong>GURU PINTAR AI</strong> &bull;
+  <a href="./">Buka Aplikasi</a> &bull;
+  <a href="privacy.html">Kebijakan Privasi (UU PDP)</a>
+</footer>
+
+</body>
+</html>
